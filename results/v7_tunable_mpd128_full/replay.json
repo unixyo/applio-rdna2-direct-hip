@@ -1,0 +1,1475 @@
+{
+  "phase": "replay",
+  "torch": "2.11.0+rocm10.0.0",
+  "hip": "7.15.26333",
+  "device": "AMD Radeon RX 6900 XT",
+  "cases": [
+    {
+      "family": "mpd",
+      "b": 8,
+      "ci": 128,
+      "co": 512,
+      "h": 712,
+      "q": 2,
+      "k": 5,
+      "d": 1,
+      "s": 3,
+      "upstream_stride": 9,
+      "direction": "fwd",
+      "padding": 2,
+      "output_height": 238,
+      "input_shape": [
+        8,
+        128,
+        712,
+        2
+      ],
+      "weight_shape": [
+        512,
+        128,
+        5,
+        1
+      ],
+      "output_shape": [
+        8,
+        512,
+        238,
+        2
+      ],
+      "baseline_nrmse": [
+        0.00029309611135865164
+      ],
+      "tuned_nrmse": [
+        0.00029309611135865164
+      ],
+      "on_vs_off_nrmse": [
+        0.0
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.10687883694966634,
+          "on": 0.10021233558654785,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.09732983509699504,
+          "off": 0.10527316729227702,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.10378641883532207,
+          "on": 0.09886483351389568,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.09736650188763936,
+          "off": 0.10533649722735088,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.10530483225981395,
+      "on_ms": 0.09811566770076752,
+      "speedup": 1.0732723399587096,
+      "saved_ms": 0.007189164559046432
+    },
+    {
+      "family": "mpd",
+      "b": 8,
+      "ci": 128,
+      "co": 512,
+      "h": 712,
+      "q": 2,
+      "k": 5,
+      "d": 1,
+      "s": 3,
+      "upstream_stride": 9,
+      "direction": "dx",
+      "padding": 2,
+      "output_height": 238,
+      "input_shape": [
+        8,
+        128,
+        712,
+        2
+      ],
+      "weight_shape": [
+        512,
+        128,
+        5,
+        1
+      ],
+      "output_shape": [
+        8,
+        512,
+        238,
+        2
+      ],
+      "baseline_nrmse": [
+        0.0002891184734031286
+      ],
+      "tuned_nrmse": [
+        0.0002891184734031286
+      ],
+      "on_vs_off_nrmse": [
+        0.0
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.11201049884160359,
+          "on": 0.1114198366800944,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.11115983128547668,
+          "off": 0.11146316925684611,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.11209983627001445,
+          "on": 0.11154974500338237,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.11152649919191997,
+          "off": 0.1119165023167928,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.1119635005791982,
+      "on_ms": 0.11147316793600719,
+      "speedup": 1.0043986607025692,
+      "saved_ms": 0.0004903326431910104
+    },
+    {
+      "family": "mpd",
+      "b": 8,
+      "ci": 128,
+      "co": 512,
+      "h": 475,
+      "q": 3,
+      "k": 5,
+      "d": 1,
+      "s": 3,
+      "upstream_stride": 9,
+      "direction": "fwd",
+      "padding": 2,
+      "output_height": 159,
+      "input_shape": [
+        8,
+        128,
+        475,
+        3
+      ],
+      "weight_shape": [
+        512,
+        128,
+        5,
+        1
+      ],
+      "output_shape": [
+        8,
+        512,
+        159,
+        3
+      ],
+      "baseline_nrmse": [
+        0.00029107968013616074
+      ],
+      "tuned_nrmse": [
+        0.00029107968013616074
+      ],
+      "on_vs_off_nrmse": [
+        0.0
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.10617066423098247,
+          "on": 0.10155399640401204,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.10020316640535991,
+          "off": 0.10569316148757935,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.10539900263150533,
+          "on": 0.1023081640402476,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.09922316670417786,
+          "off": 0.10693400104840596,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.10593191285928091,
+      "on_ms": 0.10087858140468597,
+      "speedup": 1.0500932049621408,
+      "saved_ms": 0.005053331454594939
+    },
+    {
+      "family": "mpd",
+      "b": 8,
+      "ci": 128,
+      "co": 512,
+      "h": 475,
+      "q": 3,
+      "k": 5,
+      "d": 1,
+      "s": 3,
+      "upstream_stride": 9,
+      "direction": "dx",
+      "padding": 2,
+      "output_height": 159,
+      "input_shape": [
+        8,
+        128,
+        475,
+        3
+      ],
+      "weight_shape": [
+        512,
+        128,
+        5,
+        1
+      ],
+      "output_shape": [
+        8,
+        512,
+        159,
+        3
+      ],
+      "baseline_nrmse": [
+        0.0002892978328992827
+      ],
+      "tuned_nrmse": [
+        0.0002892978328992827
+      ],
+      "on_vs_off_nrmse": [
+        0.0
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.11359233657519023,
+          "on": 0.11203649640083313,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.11225983500480652,
+          "off": 0.11215650041898091,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.11293224493662517,
+          "on": 0.11265650391578674,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.11220317085584004,
+          "off": 0.11208649476369222,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.11254437267780304,
+      "on_ms": 0.11223150293032327,
+      "speedup": 1.002787717702346,
+      "saved_ms": 0.0003128697474797659
+    },
+    {
+      "family": "mpd",
+      "b": 8,
+      "ci": 128,
+      "co": 512,
+      "h": 285,
+      "q": 5,
+      "k": 5,
+      "d": 1,
+      "s": 3,
+      "upstream_stride": 9,
+      "direction": "fwd",
+      "padding": 2,
+      "output_height": 95,
+      "input_shape": [
+        8,
+        128,
+        285,
+        5
+      ],
+      "weight_shape": [
+        512,
+        128,
+        5,
+        1
+      ],
+      "output_shape": [
+        8,
+        512,
+        95,
+        5
+      ],
+      "baseline_nrmse": [
+        0.0002929480256958488
+      ],
+      "tuned_nrmse": [
+        0.0002929465911894221
+      ],
+      "on_vs_off_nrmse": [
+        1.3555193113402929e-05
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.10801382859547932,
+          "on": 0.09938650329907735,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.0983631710211436,
+          "off": 0.10571316878000896,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.10430317123730977,
+          "on": 0.09883316357930501,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.09809316198031108,
+          "off": 0.1069415012995402,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.10632733503977458,
+      "on_ms": 0.0985981673002243,
+      "speedup": 1.0783905822104738,
+      "saved_ms": 0.007729167739550277
+    },
+    {
+      "family": "mpd",
+      "b": 8,
+      "ci": 128,
+      "co": 512,
+      "h": 285,
+      "q": 5,
+      "k": 5,
+      "d": 1,
+      "s": 3,
+      "upstream_stride": 9,
+      "direction": "dx",
+      "padding": 2,
+      "output_height": 95,
+      "input_shape": [
+        8,
+        128,
+        285,
+        5
+      ],
+      "weight_shape": [
+        512,
+        128,
+        5,
+        1
+      ],
+      "output_shape": [
+        8,
+        512,
+        95,
+        5
+      ],
+      "baseline_nrmse": [
+        0.0002888876963718978
+      ],
+      "tuned_nrmse": [
+        0.0002888876963718978
+      ],
+      "on_vs_off_nrmse": [
+        0.0
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.115447332461675,
+          "on": 0.1129914124806722,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.11289067069689433,
+          "off": 0.11263641715049744,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.11362399657567342,
+          "on": 0.11351308226585388,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.11467983325322469,
+          "off": 0.11620974540710449,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.11453566451867421,
+      "on_ms": 0.11325224737326303,
+      "speedup": 1.0113323768417701,
+      "saved_ms": 0.0012834171454111781
+    },
+    {
+      "family": "mpd",
+      "b": 8,
+      "ci": 128,
+      "co": 512,
+      "h": 204,
+      "q": 7,
+      "k": 5,
+      "d": 1,
+      "s": 3,
+      "upstream_stride": 9,
+      "direction": "fwd",
+      "padding": 2,
+      "output_height": 68,
+      "input_shape": [
+        8,
+        128,
+        204,
+        7
+      ],
+      "weight_shape": [
+        512,
+        128,
+        5,
+        1
+      ],
+      "output_shape": [
+        8,
+        512,
+        68,
+        7
+      ],
+      "baseline_nrmse": [
+        0.00029320826324656933
+      ],
+      "tuned_nrmse": [
+        0.00029320826324656933
+      ],
+      "on_vs_off_nrmse": [
+        0.0
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.11023558179537456,
+          "on": 0.10227983196576436,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.1019564966360728,
+          "off": 0.1117614209651947,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.11016316215197246,
+          "on": 0.10480983058611552,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.10512650012969971,
+          "off": 0.11262641350428264,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.11099850138028464,
+      "on_ms": 0.10354483127593994,
+      "speedup": 1.0719849558157197,
+      "saved_ms": 0.007453670104344695
+    },
+    {
+      "family": "mpd",
+      "b": 8,
+      "ci": 128,
+      "co": 512,
+      "h": 204,
+      "q": 7,
+      "k": 5,
+      "d": 1,
+      "s": 3,
+      "upstream_stride": 9,
+      "direction": "dx",
+      "padding": 2,
+      "output_height": 68,
+      "input_shape": [
+        8,
+        128,
+        204,
+        7
+      ],
+      "weight_shape": [
+        512,
+        128,
+        5,
+        1
+      ],
+      "output_shape": [
+        8,
+        512,
+        68,
+        7
+      ],
+      "baseline_nrmse": [
+        0.0002882179207804195
+      ],
+      "tuned_nrmse": [
+        0.0002882179207804195
+      ],
+      "on_vs_off_nrmse": [
+        0.0
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.11776049931844075,
+          "on": 0.11796650290489197,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.11867392063140869,
+          "off": 0.11874641974767049,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.11918650070826213,
+          "on": 0.12004558245340984,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.11932650208473206,
+          "off": 0.12040974696477254,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.11896646022796631,
+      "on_ms": 0.11900021135807037,
+      "speedup": 0.9997163775616961,
+      "saved_ms": -3.375113010406494e-05
+    },
+    {
+      "family": "mpd",
+      "b": 8,
+      "ci": 128,
+      "co": 512,
+      "h": 130,
+      "q": 11,
+      "k": 5,
+      "d": 1,
+      "s": 3,
+      "upstream_stride": 9,
+      "direction": "fwd",
+      "padding": 2,
+      "output_height": 44,
+      "input_shape": [
+        8,
+        128,
+        130,
+        11
+      ],
+      "weight_shape": [
+        512,
+        128,
+        5,
+        1
+      ],
+      "output_shape": [
+        8,
+        512,
+        44,
+        11
+      ],
+      "baseline_nrmse": [
+        0.0002938287457616164
+      ],
+      "tuned_nrmse": [
+        0.0002938287457616164
+      ],
+      "on_vs_off_nrmse": [
+        0.0
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.11950308084487915,
+          "on": 0.1194089949131012,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.11898983518282573,
+          "off": 0.12034641702969869,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.11938650409380595,
+          "on": 0.12052975098292033,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.12748307983080545,
+          "off": 0.12640316287676492,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.11992474893728891,
+      "on_ms": 0.11996937294801077,
+      "speedup": 0.999628038309901,
+      "saved_ms": -4.462401072186095e-05
+    },
+    {
+      "family": "mpd",
+      "b": 8,
+      "ci": 128,
+      "co": 512,
+      "h": 130,
+      "q": 11,
+      "k": 5,
+      "d": 1,
+      "s": 3,
+      "upstream_stride": 9,
+      "direction": "dx",
+      "padding": 2,
+      "output_height": 44,
+      "input_shape": [
+        8,
+        128,
+        130,
+        11
+      ],
+      "weight_shape": [
+        512,
+        128,
+        5,
+        1
+      ],
+      "output_shape": [
+        8,
+        512,
+        44,
+        11
+      ],
+      "baseline_nrmse": [
+        0.00028822750537548316
+      ],
+      "tuned_nrmse": [
+        0.00028822750537548316
+      ],
+      "on_vs_off_nrmse": [
+        0.0
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.11796975135803223,
+          "on": 0.11812650163968404,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.11895649631818135,
+          "off": 0.1198330819606781,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.1199964980284373,
+          "on": 0.12034974495569865,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.12100317080815633,
+          "off": 0.12143974502881368,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.11991478999455771,
+      "on_ms": 0.11965312063694,
+      "speedup": 1.0021868995662193,
+      "saved_ms": 0.0002616693576177054
+    },
+    {
+      "family": "mpd",
+      "b": 8,
+      "ci": 128,
+      "co": 512,
+      "h": 84,
+      "q": 17,
+      "k": 5,
+      "d": 1,
+      "s": 3,
+      "upstream_stride": 9,
+      "direction": "fwd",
+      "padding": 2,
+      "output_height": 28,
+      "input_shape": [
+        8,
+        128,
+        84,
+        17
+      ],
+      "weight_shape": [
+        512,
+        128,
+        5,
+        1
+      ],
+      "output_shape": [
+        8,
+        512,
+        28,
+        17
+      ],
+      "baseline_nrmse": [
+        0.00029125698754916586
+      ],
+      "tuned_nrmse": [
+        0.00029125698754916586
+      ],
+      "on_vs_off_nrmse": [
+        0.0
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.11123133699099223,
+          "on": 0.10460233688354492,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.10562650362650554,
+          "off": 0.1127530833085378,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.11246650417645772,
+          "on": 0.10686649878819783,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.10551650325457256,
+          "off": 0.11565316716829936,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.11260979374249776,
+      "on_ms": 0.10557150344053905,
+      "speedup": 1.0666684670823399,
+      "saved_ms": 0.007038290301958711
+    },
+    {
+      "family": "mpd",
+      "b": 8,
+      "ci": 128,
+      "co": 512,
+      "h": 84,
+      "q": 17,
+      "k": 5,
+      "d": 1,
+      "s": 3,
+      "upstream_stride": 9,
+      "direction": "dx",
+      "padding": 2,
+      "output_height": 28,
+      "input_shape": [
+        8,
+        128,
+        84,
+        17
+      ],
+      "weight_shape": [
+        512,
+        128,
+        5,
+        1
+      ],
+      "output_shape": [
+        8,
+        512,
+        28,
+        17
+      ],
+      "baseline_nrmse": [
+        0.00028737625674058625
+      ],
+      "tuned_nrmse": [
+        0.00028737625674058625
+      ],
+      "on_vs_off_nrmse": [
+        0.0
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.1196673313776652,
+          "on": 0.1199055810769399,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.12041650215784709,
+          "off": 0.11930975317955017,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.12052650252978007,
+          "on": 0.12045307954152425,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.12100317080815633,
+          "off": 0.1215464174747467,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.12009691695372264,
+      "on_ms": 0.12043479084968567,
+      "speedup": 0.9971945490702538,
+      "saved_ms": -0.0003378738959630284
+    },
+    {
+      "family": "mpd",
+      "b": 8,
+      "ci": 128,
+      "co": 512,
+      "h": 62,
+      "q": 23,
+      "k": 5,
+      "d": 1,
+      "s": 3,
+      "upstream_stride": 9,
+      "direction": "fwd",
+      "padding": 2,
+      "output_height": 21,
+      "input_shape": [
+        8,
+        128,
+        62,
+        23
+      ],
+      "weight_shape": [
+        512,
+        128,
+        5,
+        1
+      ],
+      "output_shape": [
+        8,
+        512,
+        21,
+        23
+      ],
+      "baseline_nrmse": [
+        0.0002927959057605105
+      ],
+      "tuned_nrmse": [
+        0.0002927959057605105
+      ],
+      "on_vs_off_nrmse": [
+        0.0
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.1212773323059082,
+          "on": 0.12035233775774638,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.1203814148902893,
+          "off": 0.12052650252978007,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.12635308504104614,
+          "on": 0.12720816334088644,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.12864316503206888,
+          "off": 0.1276864210764567,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.12381520867347717,
+      "on_ms": 0.12379478911558787,
+      "speedup": 1.0001649468288218,
+      "saved_ms": 2.0419557889297946e-05
+    },
+    {
+      "family": "mpd",
+      "b": 8,
+      "ci": 128,
+      "co": 512,
+      "h": 62,
+      "q": 23,
+      "k": 5,
+      "d": 1,
+      "s": 3,
+      "upstream_stride": 9,
+      "direction": "dx",
+      "padding": 2,
+      "output_height": 21,
+      "input_shape": [
+        8,
+        128,
+        62,
+        23
+      ],
+      "weight_shape": [
+        512,
+        128,
+        5,
+        1
+      ],
+      "output_shape": [
+        8,
+        512,
+        21,
+        23
+      ],
+      "baseline_nrmse": [
+        0.00028724945798183106
+      ],
+      "tuned_nrmse": [
+        0.00028724945798183106
+      ],
+      "on_vs_off_nrmse": [
+        0.0
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.11837383111317952,
+          "on": 0.11841649810473125,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.11956308285395305,
+          "off": 0.12015649676322937,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.12064307928085327,
+          "on": 0.12148316701253255,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.12159308791160583,
+          "off": 0.1229597528775533,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.12039978802204132,
+      "on_ms": 0.1205231249332428,
+      "speedup": 0.9989766535569851,
+      "saved_ms": -0.00012333691120147705
+    },
+    {
+      "family": "mpd",
+      "b": 8,
+      "ci": 128,
+      "co": 512,
+      "h": 39,
+      "q": 37,
+      "k": 5,
+      "d": 1,
+      "s": 3,
+      "upstream_stride": 9,
+      "direction": "fwd",
+      "padding": 2,
+      "output_height": 13,
+      "input_shape": [
+        8,
+        128,
+        39,
+        37
+      ],
+      "weight_shape": [
+        512,
+        128,
+        5,
+        1
+      ],
+      "output_shape": [
+        8,
+        512,
+        13,
+        37
+      ],
+      "baseline_nrmse": [
+        0.00029083422524624485
+      ],
+      "tuned_nrmse": [
+        0.00029083422524624485
+      ],
+      "on_vs_off_nrmse": [
+        0.0
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.11985649665196736,
+          "on": 0.119183083375295,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.12008316318194072,
+          "off": 0.12379975120226543,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.12784316142400107,
+          "on": 0.12736975153287253,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.12783641616503397,
+          "off": 0.12927808364232382,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.12582145631313324,
+      "on_ms": 0.12372645735740662,
+      "speedup": 1.016932505791181,
+      "saved_ms": 0.0020949989557266235
+    },
+    {
+      "family": "mpd",
+      "b": 8,
+      "ci": 128,
+      "co": 512,
+      "h": 39,
+      "q": 37,
+      "k": 5,
+      "d": 1,
+      "s": 3,
+      "upstream_stride": 9,
+      "direction": "dx",
+      "padding": 2,
+      "output_height": 13,
+      "input_shape": [
+        8,
+        128,
+        39,
+        37
+      ],
+      "weight_shape": [
+        512,
+        128,
+        5,
+        1
+      ],
+      "output_shape": [
+        8,
+        512,
+        13,
+        37
+      ],
+      "baseline_nrmse": [
+        0.0002860371650737691
+      ],
+      "tuned_nrmse": [
+        0.0002860371650737691
+      ],
+      "on_vs_off_nrmse": [
+        0.0
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.1190989116827647,
+          "on": 0.11806649963061015,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.12041641275087993,
+          "off": 0.11990983287493388,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.12049641211827596,
+          "on": 0.12112316489219666,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.12118308742841084,
+          "off": 0.12132983406384786,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.12020312249660492,
+      "on_ms": 0.1207697888215383,
+      "speedup": 0.9953078801373848,
+      "saved_ms": -0.0005666663249333792
+    }
+  ],
+  "comparison": "same existing full allocating CPP call; TunableOp off versus on",
+  "numerical_check": {
+    "enabled": true,
+    "atol": 0.001,
+    "rtol": 0.001
+  },
+  "candidate_screen": {
+    "comparison": "elementwise allclose against the default Half GEMM output",
+    "enabled": true,
+    "atol": 0.001,
+    "rtol": 0.001,
+    "default_atol": 1e-05,
+    "default_rtol": 1e-05,
+    "explicitly_broadened": true,
+    "purpose": "candidate search only; broader explicit screening admits Half last-bit rounding differences",
+    "compute_dtype_unchanged": "FP32 accumulation with Half inputs/outputs",
+    "final_fp32_convolution_nrmse_limit": 0.002,
+    "official_mpd_dstep_nrmse_limit": 0.0007,
+    "mpd_gate_executed_by_this_bench": false
+  },
+  "candidate_screen_executed": false,
+  "rotating_buffer": 0,
+  "hipblaslt_enabled": false,
+  "compute_contract": "Half input/output; installed GemmRocblas.h Half compute_type=f32",
+  "validators": [
+    [
+      "PT_VERSION",
+      "2.11.0"
+    ],
+    [
+      "HIP_VERSION",
+      "715"
+    ],
+    [
+      "HIPBLASLT_VERSION",
+      "100401-8d1ae90e"
+    ],
+    [
+      "GCN_ARCH_NAME",
+      "gfx1030"
+    ],
+    [
+      "ROCBLAS_VERSION",
+      "5.6.0.8d1ae90e"
+    ]
+  ],
+  "source_sha256": {
+    "src/applio_autograd_cpp.h": "d5efef086eab55b60a4351e7ba0da0776a65b6b4e91749de48274e9c55de17df",
+    "src/applio_cast_fusion.py": "deb61ec0757137589e9cb38fd75eecb93aab2872cc70c1fd5d591b0aa6ead36c",
+    "src/applio_cast_fusion_cpp.h": "56343834934e498ddd5467fb5adde37c11ef9de3128072ad9da8e57173e197fe",
+    "src/applio_gemm_tuning.py": "6092eb33af8a8cf7cc365d387801e5a6fd67c98fc81c7803b3b7566c497d7111",
+    "src/applio_hip_cpp.cpp": "8c65499bce40f1109394be01cc0a1d5b42537df34a8c9bd827cd8e0cadbe6d99",
+    "src/applio_hip_cpp.cpython-312-x86_64-linux-gnu.so": "8125f6c5bc5afdfa7b88533d2be6410e78cfdc3a1947864e758b70398ad3db30",
+    "src/applio_hip_hook.py": "37afd4e0a54949ea2ae712538461a854b6afa43f9f7944b0d1ad0b05eaf8d95e",
+    "src/hip_inject/sitecustomize.py": "96a7aed06240b6a060c4e264caf4d3f542630e76cd392d7bd3c9b9721b4b3975",
+    "src/librdna2_applio_full.so": "e9383eaf79b5a8e13af1f39e4e97f74c389bf0a429bd19152896c675c56f5101",
+    "src/rdna2_applio_full.hip": "a6da0965faea6cd5f6cfdd49c8999a044dfd49b56bd4a8a9001f898b2cda4cc5",
+    "src/rdna2_cast_fusion.hip": "7166b345789eb5540030a265f3e7b58bd8135d16934bf0b3d4d9af9dbda54ae9",
+    "src/v7_dw_multir.hip": "488c0375d4b1495149a3f7ab505ad928e60a234ac5b52f582755defb04e8cf79",
+    "src/v7_gemm_layout.hip": "4216e6898dce5a4e6f14816422e1f8ed3f16ddb2ca5335a306d84da6ed302f2d",
+    "src/v7_gemm_layout_cpp.h": "8497de5ad289a5a3d1eff26320c4e28ff207772fedb3304c8b7bcd78feabeb03",
+    "src/v7_gemm_padded.hip": "6c627b5607fc5f9a562d3d7a3066ebbe5b959ef17f64313ac52da10da5e7ed72",
+    "src/v7_gemm_padded_cpp.h": "be6df6b974f6b00eb5ca294faccbf260dd734f08e9b8d459dc3fb98cbe3fc30a",
+    "src/v7_gemm_split_cpp.h": "142b22954648702680a875ed6ef797f060e7b4d216c5d4ca6807af02e1ccf9b8",
+    "src/v7_implicit.hip": "bb3f8f271d6f518b9551465d6fe0ec865bf0dd460076e8d4096ebbc49f46e034",
+    "src/v7_implicit_packedx.hip": "c5244290e4fd8e60c7fdd2ec20a3dbc2746ea66c10a55161a28340c4dbb7f82d"
+  },
+  "csv_selection_screen": {
+    "comparison": "elementwise allclose against the default Half GEMM output",
+    "enabled": true,
+    "atol": 0.001,
+    "rtol": 0.001,
+    "default_atol": 1e-05,
+    "default_rtol": 1e-05,
+    "explicitly_broadened": true,
+    "purpose": "candidate search only; broader explicit screening admits Half last-bit rounding differences",
+    "compute_dtype_unchanged": "FP32 accumulation with Half inputs/outputs",
+    "final_fp32_convolution_nrmse_limit": 0.002,
+    "official_mpd_dstep_nrmse_limit": 0.0007,
+    "mpd_gate_executed_by_this_bench": false
+  },
+  "selected_results": [
+    [
+      "GemmTunableOp_Half_NN",
+      "nn_3872_512_640_ld_3872_640_3872",
+      "Default",
+      0.09708946973085408
+    ],
+    [
+      "GemmTunableOp_Half_NN",
+      "nn_3864_512_640_ld_3864_640_3864",
+      "Default",
+      0.09650466971099382
+    ],
+    [
+      "GemmTunableOp_Half_NN",
+      "nn_3848_512_640_ld_3848_640_3848",
+      "Default",
+      0.09941705964505673
+    ],
+    [
+      "GemmTunableOp_Half_NN",
+      "nn_3816_512_640_ld_3816_640_3816",
+      "Gemm_Rocblas_-1086328769",
+      0.08588027954101568
+    ],
+    [
+      "GemmTunableOp_Half_NN",
+      "nn_3808_512_640_ld_3808_640_3808",
+      "Gemm_Rocblas_-1086328757",
+      0.07946435995399953
+    ],
+    [
+      "GemmTunableOp_Half_NN",
+      "nn_3800_512_640_ld_3800_640_3800",
+      "Gemm_Rocblas_-1086328988",
+      0.08198669023811814
+    ],
+    [
+      "GemmTunableOp_Half_NT",
+      "nt_3864_640_512_ld_3864_640_3864",
+      "Default",
+      0.0851778794080019
+    ],
+    [
+      "GemmTunableOp_Half_NT",
+      "nt_3848_640_512_ld_3848_640_3848",
+      "Default",
+      0.08535626992583277
+    ],
+    [
+      "GemmTunableOp_Half_NT",
+      "nt_3872_640_512_ld_3872_640_3872",
+      "Default",
+      0.08530187979340553
+    ],
+    [
+      "GemmTunableOp_Half_NT",
+      "nt_3816_640_512_ld_3816_640_3816",
+      "Default",
+      0.0830411198735237
+    ],
+    [
+      "GemmTunableOp_Half_NT",
+      "nt_3808_640_512_ld_3808_640_3808",
+      "Default",
+      0.07808110974729059
+    ],
+    [
+      "GemmTunableOp_Half_NT",
+      "nt_3800_640_512_ld_3800_640_3800",
+      "Default",
+      0.08329748950898654
+    ]
+  ]
+}

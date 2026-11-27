@@ -1,0 +1,20 @@
+{
+  "schema": "v7_cpp_dispatch_verification",
+  "complete": true,
+  "pass": true,
+  "mode1_flag_invariant": true,
+  "children": {
+    "off": {
+      "path": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/results/v7_dispatch_verification_off.json",
+      "cases": 29,
+      "needs_masks": 45,
+      "production_retention_pass": true
+    },
+    "on": {
+      "path": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/results/v7_dispatch_verification_on.json",
+      "cases": 29,
+      "needs_masks": 45,
+      "production_retention_pass": true
+    }
+  }
+}

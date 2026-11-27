@@ -1,0 +1,170 @@
+{
+  "schema": "applio_v6_leaf_gpu_profile_summary",
+  "steps_profiled": 5,
+  "approx_step_wall_ms": 229.4,
+  "leaf_gpu_total_ms_per_step": 189.1,
+  "approx_host_gap_ms_per_step": 40.3,
+  "categories_ms_per_step": {
+    "rocBLAS/Tensile GEMM": 70.6,
+    "PyTorch elementwise/reduce": 29.2,
+    "DirectHIP Im2Col/Col2Im/Misc": 28.86,
+    "DirectHIP Conv dW/dX/Fwd": 23.32,
+    "Other GPU kernels": 18.74,
+    "DirectHIP AdamW (FP64)": 7.48,
+    "PyTorch weight_norm": 6.54,
+    "MIOpen Conv": 4.33,
+    "rocFFT/STFT": 0.03
+  },
+  "top30_leaf_gpu_kernels": [
+    {
+      "name": "Cijk_Ailk_Bljk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_16_1_WGM4",
+      "ms_per_step": 13.115,
+      "calls_per_step": 28.0
+    },
+    {
+      "name": "void rdna2_conv1d_dw_128x128x32_partial<false>(__half const*, __half const*, float*, __half*, int, int, int, int, int, int, int, int)",
+      "ms_per_step": 11.796,
+      "calls_per_step": 58.0
+    },
+    {
+      "name": "Cijk_Ailk_Bjlk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_16_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM1",
+      "ms_per_step": 8.093,
+      "calls_per_step": 25.2
+    },
+    {
+      "name": "rdna2_exact_adamw_chunked_f4(float**, float const* const*, float**, float**, long const*, int const*, long const*, float const*, double const*, int, double, double, double, double, double)",
+      "ms_per_step": 7.466,
+      "calls_per_step": 2.0
+    },
+    {
+      "name": "Cijk_Ailk_Bljk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT8_16_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM4",
+      "ms_per_step": 7.344,
+      "calls_per_step": 32.0
+    },
+    {
+      "name": "Cijk_Alik_Bljk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT8_16_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM8",
+      "ms_per_step": 5.924,
+      "calls_per_step": 16.0
+    },
+    {
+      "name": "void at::native::(anonymous namespace)::weight_norm_fwd_first_dim_kernel<float, float>(float*, float*, float const*, float const*, int)",
+      "ms_per_step": 4.099,
+      "calls_per_step": 247.0
+    },
+    {
+      "name": "void at::native::elementwise_kernel_manual_unroll<128, 8, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#10}::operator()() const::{lambda(c10::Half)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#10}::operator()() const::{lambda(c10::Half)#1} const&)::{lambda(int, bool)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#10}::operator()() const::{lambda(c10::Half)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#10}::operator()() const::{lambda(c10::Half)#1} const&)::{lambda(int, bool)#1})",
+      "ms_per_step": 3.995,
+      "calls_per_step": 431.0
+    },
+    {
+      "name": "Cijk_Ailk_Bjlk_HHS_BH_MT128x128x8_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_16_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM4",
+      "ms_per_step": 3.99,
+      "calls_per_step": 21.0
+    },
+    {
+      "name": "Cijk_Ailk_Bjlk_HHS_BH_MT128x128x8_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_16_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM1",
+      "ms_per_step": 3.799,
+      "calls_per_step": 32.6
+    },
+    {
+      "name": "void rdna2_conv1d_fwd_dx_kernel<64, true, false>(__half const*, __half const*, __half const*, __half*, int, int, int, int, int, int, int)",
+      "ms_per_step": 3.49,
+      "calls_per_step": 24.0
+    },
+    {
+      "name": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul> >(int, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>)",
+      "ms_per_step": 3.333,
+      "calls_per_step": 433.0
+    },
+    {
+      "name": "rdna2_conv1d_dw_64x64x64_partial(__half const*, __half const*, float*, int, int, int, int, int, int, int, int)",
+      "ms_per_step": 3.248,
+      "calls_per_step": 18.0
+    },
+    {
+      "name": "_backward_data_phase",
+      "ms_per_step": 3.141,
+      "calls_per_step": 32.0
+    },
+    {
+      "name": "Cijk_Alik_Bljk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT8_16_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM4",
+      "ms_per_step": 3.085,
+      "calls_per_step": 16.0
+    },
+    {
+      "name": "rdna2_conv1d_dw_32x32x32_partial(__half const*, __half const*, float*, int, int, int, int, int, int, int, int)",
+      "ms_per_step": 2.909,
+      "calls_per_step": 18.0
+    },
+    {
+      "name": "Im2d2Col_v2",
+      "ms_per_step": 2.907,
+      "calls_per_step": 168.0
+    },
+    {
+      "name": "void at::native::vectorized_elementwise_kernel<8, at::native::(anonymous namespace)::leaky_relu_backward_kernel(at::TensorIteratorBase&, c10::Scalar const&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half, c10::Half)#1}, std::array<char*, 3ul> >(int, at::native::(anonymous namespace)::leaky_relu_backward_kernel(at::TensorIteratorBase&, c10::Scalar const&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half, c10::Half)#1}, std::array<char*, 3ul>)",
+      "ms_per_step": 2.858,
+      "calls_per_step": 216.0
+    },
+    {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<float>, std::array<char*, 3ul> >(int, at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>)",
+      "ms_per_step": 2.808,
+      "calls_per_step": 830.0
+    },
+    {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::float16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(float)#1}, std::array<char*, 2ul> >(int, at::native::float16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(float)#1}, std::array<char*, 2ul>)",
+      "ms_per_step": 2.706,
+      "calls_per_step": 899.0
+    },
+    {
+      "name": "void at::native::(anonymous namespace)::weight_norm_bwd_first_dim_kernel<float, float>(float*, float*, float const*, float const*, float const*, float const*, int)",
+      "ms_per_step": 2.444,
+      "calls_per_step": 192.0
+    },
+    {
+      "name": "rdna2_batched_im2col_c1d_vec8(__half const*, __half*, int, int, int, int, int, int, int, int)",
+      "ms_per_step": 2.315,
+      "calls_per_step": 94.0
+    },
+    {
+      "name": "rdna2_gconv1d_ci4_dw_partial(__half const*, __half const*, float*, int, int, int, int, int, int, int, int, int, int)",
+      "ms_per_step": 2.255,
+      "calls_per_step": 4.0
+    },
+    {
+      "name": "miopenSp3AsmConv_v30_3_1_gfx10_fp16_dot2_f3x2_stride1",
+      "ms_per_step": 2.228,
+      "calls_per_step": 8.0
+    },
+    {
+      "name": "Cijk_Ailk_Bljk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_16_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM4",
+      "ms_per_step": 2.19,
+      "calls_per_step": 12.0
+    },
+    {
+      "name": "rdna2_conv2d_kx1_dw_64x64x32_partial(__half const*, __half const*, float*, int, int, int, int, int, int, int, int, int, int)",
+      "ms_per_step": 2.183,
+      "calls_per_step": 32.0
+    },
+    {
+      "name": "_fwd",
+      "ms_per_step": 2.091,
+      "calls_per_step": 21.0
+    },
+    {
+      "name": "void rdna2_conv2d_kx1_fwd_64x128x32<true>(__half const*, __half const*, __half const*, __half*, int, int, int, int, int, int, int, int, int, int)",
+      "ms_per_step": 2.01,
+      "calls_per_step": 64.0
+    },
+    {
+      "name": "rdna2_gconv1d_ci4_dx(__half const*, __half const*, __half*, int, int, int, int, int, int, int, int, int)",
+      "ms_per_step": 1.983,
+      "calls_per_step": 12.0
+    },
+    {
+      "name": "void rdna2_conv1d_fwd_dx_kernel<64, false, true>(__half const*, __half const*, __half const*, __half*, int, int, int, int, int, int, int)",
+      "ms_per_step": 1.974,
+      "calls_per_step": 18.0
+    }
+  ]
+}

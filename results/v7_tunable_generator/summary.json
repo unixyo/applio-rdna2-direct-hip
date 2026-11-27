@@ -1,0 +1,219 @@
+{
+  "cases_requested": [
+    {
+      "family": "c1d",
+      "b": 8,
+      "ci": 128,
+      "co": 128,
+      "h": 3200,
+      "q": 1,
+      "k": 7,
+      "d": 1
+    },
+    {
+      "family": "c1d",
+      "b": 8,
+      "ci": 128,
+      "co": 128,
+      "h": 3200,
+      "q": 1,
+      "k": 11,
+      "d": 1
+    },
+    {
+      "family": "c1d",
+      "b": 8,
+      "ci": 256,
+      "co": 256,
+      "h": 320,
+      "q": 1,
+      "k": 3,
+      "d": 1
+    },
+    {
+      "family": "c1d",
+      "b": 8,
+      "ci": 256,
+      "co": 256,
+      "h": 320,
+      "q": 1,
+      "k": 7,
+      "d": 1
+    },
+    {
+      "family": "c1d",
+      "b": 8,
+      "ci": 256,
+      "co": 256,
+      "h": 320,
+      "q": 1,
+      "k": 11,
+      "d": 1
+    },
+    {
+      "family": "k1",
+      "b": 8,
+      "ci": 192,
+      "co": 192,
+      "h": 148,
+      "q": 1,
+      "k": 1,
+      "d": 1
+    },
+    {
+      "family": "k1",
+      "b": 8,
+      "ci": 192,
+      "co": 384,
+      "h": 148,
+      "q": 1,
+      "k": 1,
+      "d": 1
+    }
+  ],
+  "phases": {
+    "tune": {
+      "rc": 0,
+      "log": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/results/v7_tunable_generator/tune.log"
+    },
+    "replay": {
+      "rc": 0,
+      "log": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/results/v7_tunable_generator/replay.log"
+    }
+  },
+  "csv": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/results/v7_tunable_generator/selected.csv",
+  "tuning_log_summary": {
+    "groups": [
+      {
+        "op": "GemmTunableOp_Half_NN",
+        "signature": "nn_25600_128_896_ld_25600_896_25600",
+        "registered": 817,
+        "unsupported": 513,
+        "slow_skipped": 292,
+        "numerics_rejected": 5,
+        "numerics_passed": 7
+      },
+      {
+        "op": "GemmTunableOp_Half_NT",
+        "signature": "nt_25600_896_128_ld_25600_896_25600",
+        "registered": 817,
+        "unsupported": 673,
+        "slow_skipped": 130,
+        "numerics_rejected": 7,
+        "numerics_passed": 7
+      },
+      {
+        "op": "GemmTunableOp_Half_NN",
+        "signature": "nn_25600_128_1408_ld_25600_1408_25600",
+        "registered": 817,
+        "unsupported": 513,
+        "slow_skipped": 254,
+        "numerics_rejected": 23,
+        "numerics_passed": 27
+      },
+      {
+        "op": "GemmTunableOp_Half_NT",
+        "signature": "nt_25600_1408_128_ld_25600_1408_25600",
+        "registered": 817,
+        "unsupported": 673,
+        "slow_skipped": 105,
+        "numerics_rejected": 15,
+        "numerics_passed": 24
+      },
+      {
+        "op": "GemmTunableOp_Half_NN",
+        "signature": "nn_2560_256_768_ld_2560_768_2560",
+        "registered": 817,
+        "unsupported": 513,
+        "slow_skipped": 216,
+        "numerics_rejected": 70,
+        "numerics_passed": 18
+      },
+      {
+        "op": "GemmTunableOp_Half_NT",
+        "signature": "nt_2560_768_256_ld_2560_768_2560",
+        "registered": 817,
+        "unsupported": 673,
+        "slow_skipped": 85,
+        "numerics_rejected": 38,
+        "numerics_passed": 21
+      },
+      {
+        "op": "GemmTunableOp_Half_NN",
+        "signature": "nn_2560_256_1792_ld_2560_1792_2560",
+        "registered": 817,
+        "unsupported": 493,
+        "slow_skipped": 218,
+        "numerics_rejected": 86,
+        "numerics_passed": 20
+      },
+      {
+        "op": "GemmTunableOp_Half_NT",
+        "signature": "nt_2560_1792_256_ld_2560_1792_2560",
+        "registered": 817,
+        "unsupported": 673,
+        "slow_skipped": 91,
+        "numerics_rejected": 32,
+        "numerics_passed": 21
+      },
+      {
+        "op": "GemmTunableOp_Half_NN",
+        "signature": "nn_2560_256_2816_ld_2560_2816_2560",
+        "registered": 817,
+        "unsupported": 493,
+        "slow_skipped": 246,
+        "numerics_rejected": 41,
+        "numerics_passed": 37
+      },
+      {
+        "op": "GemmTunableOp_Half_NT",
+        "signature": "nt_2560_2816_256_ld_2560_2816_2560",
+        "registered": 817,
+        "unsupported": 673,
+        "slow_skipped": 94,
+        "numerics_rejected": 30,
+        "numerics_passed": 20
+      },
+      {
+        "op": "GemmStridedBatchedTunableOp_Half_NN",
+        "signature": "nn_148_192_192_B_8_ld_148_192_148",
+        "registered": 817,
+        "unsupported": 513,
+        "slow_skipped": 83,
+        "numerics_rejected": 216,
+        "numerics_passed": 5
+      },
+      {
+        "op": "GemmStridedBatchedTunableOp_Half_NT",
+        "signature": "nt_148_192_192_B_8_ld_148_192_148",
+        "registered": 817,
+        "unsupported": 673,
+        "slow_skipped": 92,
+        "numerics_rejected": 20,
+        "numerics_passed": 32
+      },
+      {
+        "op": "GemmStridedBatchedTunableOp_Half_NN",
+        "signature": "nn_148_384_192_B_8_ld_148_192_148",
+        "registered": 817,
+        "unsupported": 513,
+        "slow_skipped": 246,
+        "numerics_rejected": 25,
+        "numerics_passed": 33
+      },
+      {
+        "op": "GemmStridedBatchedTunableOp_Half_NT",
+        "signature": "nt_148_192_384_B_8_ld_148_192_148",
+        "registered": 817,
+        "unsupported": 673,
+        "slow_skipped": 59,
+        "numerics_rejected": 78,
+        "numerics_passed": 7
+      }
+    ],
+    "verbose_candidate_log_available": true,
+    "note": "Numerical rejection under allclose 1e-5 is not evidence of no faster FP32-compute solution."
+  },
+  "csv_unchanged_after_replay": true,
+  "replay_untuned_rows": []
+}

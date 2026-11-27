@@ -1,0 +1,11 @@
+*.so
+*.o
+*.log
+*.bak
+__pycache__/
+*.pyc
+build*/
+.env
+results/applio_train_ab/
+results/haruka_v62_200e/
+results/tunable_runtime_*/

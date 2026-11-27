@@ -1,0 +1,389 @@
+{
+  "schema": "applio_v7_training_stage_ledger",
+  "note": "Each stage retains its original harness evidence and timing. The final ABBA has full 238-file, source/binary/CSV, CPU-loaded model and finite-loss gates. Earlier single-arm stages are observations, not independently repeated causal estimates.",
+  "stages": [
+    {
+      "label": "fresh_v62",
+      "tag": "v7_v62_baseline_20261127",
+      "source": "results/applio_train_ab/v7_v62_baseline_20261127/summary.json",
+      "runs": {
+        "hip_full": {
+          "arm": "hip_full",
+          "rc": 0,
+          "saved_model_ok": true,
+          "hip_so_sha256": "9c1ad5f5514b6352eab3ad6062f964159f942e1526f43d97da9f006eba76f2a1",
+          "cpp_so_sha256": "daa1334caa8b842adafe56c8ba3da885909e8a5d52a9b398ec321ce08395bc55",
+          "hook_py_sha256": "9d2338a862ca44fa3de64ccf2b67bb57367f4319b0db670ed22ec5b3064a1bdf",
+          "wall_s": 68.39,
+          "epochs_completed": 6,
+          "epoch_seconds_raw": [
+            11.192936420440674,
+            7.092977046966553,
+            7.089940309524536,
+            7.035762548446655,
+            7.013423442840576,
+            7.630230188369751
+          ],
+          "steady_median_s": 7.063,
+          "projected_100ep_min_steady_only": 11.77,
+          "nonfinite_losses_total": 0,
+          "d_nonfinite_grads_total": 5,
+          "g_nonfinite_grads_total": 11,
+          "final_scale": 32,
+          "peak_vram_gb": 4.923
+        }
+      },
+      "artifact_manifest": {
+        "hip_src_sha256": "57dca967d5da06c8cc535ab6c9aa5ce35d8c601a5b0e14ad9e0f06a724ed715c",
+        "hip_so_sha256": "9c1ad5f5514b6352eab3ad6062f964159f942e1526f43d97da9f006eba76f2a1",
+        "cpp_src_sha256": "68ae86e4ff0eb7ae3952d4a031aed477845ee3f5e6ab16ec5fc49cacae17a411",
+        "cpp_so_sha256": "daa1334caa8b842adafe56c8ba3da885909e8a5d52a9b398ec321ce08395bc55",
+        "hook_py_sha256": "9d2338a862ca44fa3de64ccf2b67bb57367f4319b0db670ed22ec5b3064a1bdf",
+        "sitecustomize_sha256": "96a7aed06240b6a060c4e264caf4d3f542630e76cd392d7bd3c9b9721b4b3975",
+        "harness_sha256": "fb706687a9d2e06fb8aa3964c6ad2c4705dc5fb417a446ea6927a016c06f0543"
+      },
+      "applio_lab_unchanged": true,
+      "artifacts_unchanged_during_run": true,
+      "tracked_manifest_count": null
+    },
+    {
+      "label": "four_flags",
+      "tag": "v7_fourflags_20261127",
+      "source": "results/applio_train_ab/v7_fourflags_20261127/summary.json",
+      "runs": {
+        "hip_full": {
+          "arm": "hip_full",
+          "candidate_env_effective": {
+            "APPLIO_HIP_IMPLICIT": "1",
+            "APPLIO_HIP_DW_MULTIR": "1",
+            "APPLIO_HIP_WN_FUSED": "1",
+            "APPLIO_HIP_CAST_FUSED": "1"
+          },
+          "rc": 0,
+          "saved_model_ok": true,
+          "saved_models": [
+            {
+              "filename": "hipab_hip_full_1795754148_6e_186s.pth",
+              "sha256": "c6407ffd4603ad0f63acb80813a0f9271b27c28cc266032b388eb0857bc5ab75",
+              "bytes": 55181363,
+              "weight_tensors": 457,
+              "epoch": 6,
+              "step": 186,
+              "loaded_on_cpu": true,
+              "all_weights_finite": true
+            }
+          ],
+          "hip_so_sha256": "81933e39c2db39f5fb10fbd9d467370fcda42e2a0777bdfe124ca36b6256935d",
+          "cpp_so_sha256": "a3f622bfb16d9cb1defadd1a7c1482e09ca6d6717474ca200438dae26ecdb2a8",
+          "hook_py_sha256": "fa3f96492261566e7851160622b25725ca60a35baae59c177b04b167eeea8a64",
+          "wall_s": 65.44,
+          "epochs_completed": 6,
+          "epoch_seconds_raw": [
+            10.321075201034546,
+            6.708214998245239,
+            6.790023565292358,
+            6.742593765258789,
+            6.830386161804199,
+            6.789775609970093
+          ],
+          "steady_median_s": 6.79,
+          "projected_100ep_min_steady_only": 11.32,
+          "nonfinite_losses_total": 0,
+          "d_nonfinite_grads_total": 5,
+          "g_nonfinite_grads_total": 10,
+          "final_scale": 64,
+          "peak_vram_gb": 4.787
+        }
+      },
+      "artifact_manifest": {
+        "hip_src_sha256": "190e96a1f38a79fb73d72d6c3a989487d03c951d157598e1ce9946b70e5d147d",
+        "hip_so_sha256": "81933e39c2db39f5fb10fbd9d467370fcda42e2a0777bdfe124ca36b6256935d",
+        "cpp_src_sha256": "42d214c46ac0462962e795879a2367a4aadf952e7b260fbf2a9440fe8467395e",
+        "cpp_so_sha256": "a3f622bfb16d9cb1defadd1a7c1482e09ca6d6717474ca200438dae26ecdb2a8",
+        "hook_py_sha256": "fa3f96492261566e7851160622b25725ca60a35baae59c177b04b167eeea8a64",
+        "sitecustomize_sha256": "96a7aed06240b6a060c4e264caf4d3f542630e76cd392d7bd3c9b9721b4b3975",
+        "harness_sha256": "cc1bbad8230690da87882c037b5fb2b2dd357ac9a801f97a2a378b6ad6a99793",
+        "source_files": {
+          "src/applio_cast_fusion.py": "deb61ec0757137589e9cb38fd75eecb93aab2872cc70c1fd5d591b0aa6ead36c",
+          "src/applio_cast_fusion_cpp.h": "56343834934e498ddd5467fb5adde37c11ef9de3128072ad9da8e57173e197fe",
+          "src/applio_hip_cpp.cpp": "42d214c46ac0462962e795879a2367a4aadf952e7b260fbf2a9440fe8467395e",
+          "src/applio_hip_hook.py": "fa3f96492261566e7851160622b25725ca60a35baae59c177b04b167eeea8a64",
+          "src/hip_inject/sitecustomize.py": "96a7aed06240b6a060c4e264caf4d3f542630e76cd392d7bd3c9b9721b4b3975",
+          "src/rdna2_applio_full.hip": "190e96a1f38a79fb73d72d6c3a989487d03c951d157598e1ce9946b70e5d147d",
+          "src/rdna2_cast_fusion.hip": "7166b345789eb5540030a265f3e7b58bd8135d16934bf0b3d4d9af9dbda54ae9",
+          "src/v7_dw_multir.hip": "488c0375d4b1495149a3f7ab505ad928e60a234ac5b52f582755defb04e8cf79",
+          "src/v7_gemm_layout.hip": "4216e6898dce5a4e6f14816422e1f8ed3f16ddb2ca5335a306d84da6ed302f2d",
+          "src/v7_gemm_layout_cpp.h": "8497de5ad289a5a3d1eff26320c4e28ff207772fedb3304c8b7bcd78feabeb03",
+          "src/v7_implicit.hip": "4d6dba2a4d704cefd47996fb444734df2bb9badcdecc77dbf25d50769a2f4e00",
+          "src/v7_implicit_packedx.hip": "c5244290e4fd8e60c7fdd2ec20a3dbc2746ea66c10a55161a28340c4dbb7f82d"
+        },
+        "build_script_sha256": "62421e308e01e58594dd859de4f16341c23a74e804f0c9425978b770b265fd64"
+      },
+      "applio_lab_unchanged": true,
+      "artifacts_unchanged_during_run": true,
+      "tracked_manifest_count": 238
+    },
+    {
+      "label": "five_flags",
+      "tag": "v7_fiveflags_20261127",
+      "source": "results/applio_train_ab/v7_fiveflags_20261127/summary.json",
+      "runs": {
+        "hip_full": {
+          "arm": "hip_full",
+          "candidate_env_effective": {
+            "APPLIO_HIP_IMPLICIT": "1",
+            "APPLIO_HIP_DW_MULTIR": "1",
+            "APPLIO_HIP_WN_FUSED": "1",
+            "APPLIO_HIP_CAST_FUSED": "1",
+            "APPLIO_HIP_CPP_AUTOGRAD": "1"
+          },
+          "rc": 0,
+          "saved_model_ok": true,
+          "saved_models": [
+            {
+              "filename": "hipab_hip_full_1795755451_6e_186s.pth",
+              "sha256": "6005fc15f63056a953fba1f917e34e1697eed186346ffe55b2355573feef7397",
+              "bytes": 55181363,
+              "weight_tensors": 457,
+              "epoch": 6,
+              "step": 186,
+              "loaded_on_cpu": true,
+              "all_weights_finite": true
+            }
+          ],
+          "hip_so_sha256": "e9383eaf79b5a8e13af1f39e4e97f74c389bf0a429bd19152896c675c56f5101",
+          "cpp_so_sha256": "8125f6c5bc5afdfa7b88533d2be6410e78cfdc3a1947864e758b70398ad3db30",
+          "hook_py_sha256": "37afd4e0a54949ea2ae712538461a854b6afa43f9f7944b0d1ad0b05eaf8d95e",
+          "wall_s": 66.87,
+          "epochs_completed": 6,
+          "epoch_seconds_raw": [
+            10.508362770080566,
+            6.876939535140991,
+            6.8084986209869385,
+            6.7277233600616455,
+            6.77482533454895,
+            6.743492603302002
+          ],
+          "steady_median_s": 6.759,
+          "projected_100ep_min_steady_only": 11.27,
+          "nonfinite_losses_total": 0,
+          "d_nonfinite_grads_total": 5,
+          "g_nonfinite_grads_total": 10,
+          "final_scale": 64,
+          "peak_vram_gb": 4.794
+        }
+      },
+      "artifact_manifest": {
+        "hip_src_sha256": "a6da0965faea6cd5f6cfdd49c8999a044dfd49b56bd4a8a9001f898b2cda4cc5",
+        "hip_so_sha256": "e9383eaf79b5a8e13af1f39e4e97f74c389bf0a429bd19152896c675c56f5101",
+        "cpp_src_sha256": "8c65499bce40f1109394be01cc0a1d5b42537df34a8c9bd827cd8e0cadbe6d99",
+        "cpp_so_sha256": "8125f6c5bc5afdfa7b88533d2be6410e78cfdc3a1947864e758b70398ad3db30",
+        "hook_py_sha256": "37afd4e0a54949ea2ae712538461a854b6afa43f9f7944b0d1ad0b05eaf8d95e",
+        "sitecustomize_sha256": "96a7aed06240b6a060c4e264caf4d3f542630e76cd392d7bd3c9b9721b4b3975",
+        "harness_sha256": "8516d51cc2fded9fc77b3829fe20bfb5837646579503f07f1a8adce5c8b2b5c9",
+        "source_files": {
+          "src/applio_autograd_cpp.h": "d5efef086eab55b60a4351e7ba0da0776a65b6b4e91749de48274e9c55de17df",
+          "src/applio_cast_fusion.py": "deb61ec0757137589e9cb38fd75eecb93aab2872cc70c1fd5d591b0aa6ead36c",
+          "src/applio_cast_fusion_cpp.h": "56343834934e498ddd5467fb5adde37c11ef9de3128072ad9da8e57173e197fe",
+          "src/applio_hip_cpp.cpp": "8c65499bce40f1109394be01cc0a1d5b42537df34a8c9bd827cd8e0cadbe6d99",
+          "src/applio_hip_hook.py": "37afd4e0a54949ea2ae712538461a854b6afa43f9f7944b0d1ad0b05eaf8d95e",
+          "src/hip_inject/sitecustomize.py": "96a7aed06240b6a060c4e264caf4d3f542630e76cd392d7bd3c9b9721b4b3975",
+          "src/rdna2_applio_full.hip": "a6da0965faea6cd5f6cfdd49c8999a044dfd49b56bd4a8a9001f898b2cda4cc5",
+          "src/rdna2_cast_fusion.hip": "7166b345789eb5540030a265f3e7b58bd8135d16934bf0b3d4d9af9dbda54ae9",
+          "src/v7_dw_multir.hip": "488c0375d4b1495149a3f7ab505ad928e60a234ac5b52f582755defb04e8cf79",
+          "src/v7_gemm_layout.hip": "4216e6898dce5a4e6f14816422e1f8ed3f16ddb2ca5335a306d84da6ed302f2d",
+          "src/v7_gemm_layout_cpp.h": "8497de5ad289a5a3d1eff26320c4e28ff207772fedb3304c8b7bcd78feabeb03",
+          "src/v7_gemm_padded.hip": "6c627b5607fc5f9a562d3d7a3066ebbe5b959ef17f64313ac52da10da5e7ed72",
+          "src/v7_gemm_padded_cpp.h": "be6df6b974f6b00eb5ca294faccbf260dd734f08e9b8d459dc3fb98cbe3fc30a",
+          "src/v7_gemm_split_cpp.h": "142b22954648702680a875ed6ef797f060e7b4d216c5d4ca6807af02e1ccf9b8",
+          "src/v7_implicit.hip": "bb3f8f271d6f518b9551465d6fe0ec865bf0dd460076e8d4096ebbc49f46e034",
+          "src/v7_implicit_packedx.hip": "c5244290e4fd8e60c7fdd2ec20a3dbc2746ea66c10a55161a28340c4dbb7f82d"
+        },
+        "build_script_sha256": "62421e308e01e58594dd859de4f16341c23a74e804f0c9425978b770b265fd64"
+      },
+      "applio_lab_unchanged": true,
+      "artifacts_unchanged_during_run": true,
+      "tracked_manifest_count": 238
+    },
+    {
+      "label": "five_flags_tuned",
+      "tag": "v7_tuned_fiveflags_20261127",
+      "source": "results/applio_train_ab/v7_tuned_fiveflags_20261127/summary.json",
+      "runs": {
+        "hip_full": {
+          "arm": "hip_full",
+          "candidate_env_effective": {
+            "APPLIO_HIP_IMPLICIT": "1",
+            "APPLIO_HIP_DW_MULTIR": "1",
+            "APPLIO_HIP_WN_FUSED": "1",
+            "APPLIO_HIP_CAST_FUSED": "1",
+            "APPLIO_HIP_CPP_AUTOGRAD": "1"
+          },
+          "rc": 0,
+          "saved_model_ok": true,
+          "saved_models": [
+            {
+              "filename": "hipab_hip_full_1795756082_6e_186s.pth",
+              "sha256": "5233f4a6f5696d59a6a332e8698ced85777ecc5c3c65d38fd6380a99388083ee",
+              "bytes": 55181363,
+              "weight_tensors": 457,
+              "epoch": 6,
+              "step": 186,
+              "loaded_on_cpu": true,
+              "all_weights_finite": true
+            }
+          ],
+          "hip_so_sha256": "e9383eaf79b5a8e13af1f39e4e97f74c389bf0a429bd19152896c675c56f5101",
+          "cpp_so_sha256": "8125f6c5bc5afdfa7b88533d2be6410e78cfdc3a1947864e758b70398ad3db30",
+          "hook_py_sha256": "a534bb35e9f3eb29255767eb9fd60a6b19ae51553f089bc20831a4f25ea5e2c6",
+          "wall_s": 65.5,
+          "epochs_completed": 6,
+          "epoch_seconds_raw": [
+            10.208340167999268,
+            6.695871114730835,
+            6.737470388412476,
+            6.679645538330078,
+            6.674406051635742,
+            6.681161165237427
+          ],
+          "steady_median_s": 6.68,
+          "projected_100ep_min_steady_only": 11.13,
+          "nonfinite_losses_total": 0,
+          "d_nonfinite_grads_total": 5,
+          "g_nonfinite_grads_total": 11,
+          "final_scale": 32,
+          "peak_vram_gb": 4.787
+        }
+      },
+      "artifact_manifest": {
+        "hip_src_sha256": "a6da0965faea6cd5f6cfdd49c8999a044dfd49b56bd4a8a9001f898b2cda4cc5",
+        "hip_so_sha256": "e9383eaf79b5a8e13af1f39e4e97f74c389bf0a429bd19152896c675c56f5101",
+        "cpp_src_sha256": "8c65499bce40f1109394be01cc0a1d5b42537df34a8c9bd827cd8e0cadbe6d99",
+        "cpp_so_sha256": "8125f6c5bc5afdfa7b88533d2be6410e78cfdc3a1947864e758b70398ad3db30",
+        "hook_py_sha256": "a534bb35e9f3eb29255767eb9fd60a6b19ae51553f089bc20831a4f25ea5e2c6",
+        "sitecustomize_sha256": "96a7aed06240b6a060c4e264caf4d3f542630e76cd392d7bd3c9b9721b4b3975",
+        "harness_sha256": "992cf3fb38969c858ba3b646998a91b02addc8dc93236674e45b3d2b4aa02114",
+        "source_files": {
+          "src/applio_autograd_cpp.h": "d5efef086eab55b60a4351e7ba0da0776a65b6b4e91749de48274e9c55de17df",
+          "src/applio_cast_fusion.py": "deb61ec0757137589e9cb38fd75eecb93aab2872cc70c1fd5d591b0aa6ead36c",
+          "src/applio_cast_fusion_cpp.h": "56343834934e498ddd5467fb5adde37c11ef9de3128072ad9da8e57173e197fe",
+          "src/applio_gemm_tuning.py": "7ab7a47f7e7a69896086d727200ed3154224f5154cf217d9ce7f242e888a884c",
+          "src/applio_hip_cpp.cpp": "8c65499bce40f1109394be01cc0a1d5b42537df34a8c9bd827cd8e0cadbe6d99",
+          "src/applio_hip_hook.py": "a534bb35e9f3eb29255767eb9fd60a6b19ae51553f089bc20831a4f25ea5e2c6",
+          "src/hip_inject/sitecustomize.py": "96a7aed06240b6a060c4e264caf4d3f542630e76cd392d7bd3c9b9721b4b3975",
+          "src/rdna2_applio_full.hip": "a6da0965faea6cd5f6cfdd49c8999a044dfd49b56bd4a8a9001f898b2cda4cc5",
+          "src/rdna2_cast_fusion.hip": "7166b345789eb5540030a265f3e7b58bd8135d16934bf0b3d4d9af9dbda54ae9",
+          "src/v7_dw_multir.hip": "488c0375d4b1495149a3f7ab505ad928e60a234ac5b52f582755defb04e8cf79",
+          "src/v7_gemm_layout.hip": "4216e6898dce5a4e6f14816422e1f8ed3f16ddb2ca5335a306d84da6ed302f2d",
+          "src/v7_gemm_layout_cpp.h": "8497de5ad289a5a3d1eff26320c4e28ff207772fedb3304c8b7bcd78feabeb03",
+          "src/v7_gemm_padded.hip": "6c627b5607fc5f9a562d3d7a3066ebbe5b959ef17f64313ac52da10da5e7ed72",
+          "src/v7_gemm_padded_cpp.h": "be6df6b974f6b00eb5ca294faccbf260dd734f08e9b8d459dc3fb98cbe3fc30a",
+          "src/v7_gemm_split_cpp.h": "142b22954648702680a875ed6ef797f060e7b4d216c5d4ca6807af02e1ccf9b8",
+          "src/v7_implicit.hip": "bb3f8f271d6f518b9551465d6fe0ec865bf0dd460076e8d4096ebbc49f46e034",
+          "src/v7_implicit_packedx.hip": "c5244290e4fd8e60c7fdd2ec20a3dbc2746ea66c10a55161a28340c4dbb7f82d"
+        },
+        "build_script_sha256": "62421e308e01e58594dd859de4f16341c23a74e804f0c9425978b770b265fd64"
+      },
+      "applio_lab_unchanged": true,
+      "artifacts_unchanged_during_run": true,
+      "tracked_manifest_count": 238
+    },
+    {
+      "label": "winograd_single",
+      "tag": "v7_winograd_20261127",
+      "source": "results/applio_train_ab/v7_winograd_20261127/summary.json",
+      "runs": {
+        "hip_full": {
+          "arm": "hip_full",
+          "candidate_env_effective": {
+            "APPLIO_HIP_IMPLICIT": "1",
+            "APPLIO_HIP_DW_MULTIR": "1",
+            "APPLIO_HIP_WN_FUSED": "1",
+            "APPLIO_HIP_CAST_FUSED": "1",
+            "APPLIO_HIP_CPP_AUTOGRAD": "1",
+            "APPLIO_HIP_WINOGRAD": "1"
+          },
+          "rc": 0,
+          "saved_model_ok": true,
+          "saved_models": [
+            {
+              "filename": "hipab_hip_full_1795757781_6e_186s.pth",
+              "sha256": "876808366842611ca6ae5f5877e80e233e28b2d4738cef2f171a3ee7c8970b64",
+              "bytes": 55181363,
+              "weight_tensors": 457,
+              "epoch": 6,
+              "step": 186,
+              "loaded_on_cpu": true,
+              "all_weights_finite": true
+            }
+          ],
+          "hip_so_sha256": "238129bf76e4775caed7fe9f1597560d6436132abbd3d8b61be1160ef03d608e",
+          "cpp_so_sha256": "e63b1f7d0666f210df3ca87258b6df95a3e9fa4eeac64741f6ebdfde39493809",
+          "hook_py_sha256": "a534bb35e9f3eb29255767eb9fd60a6b19ae51553f089bc20831a4f25ea5e2c6",
+          "wall_s": 63.11,
+          "epochs_completed": 6,
+          "epoch_seconds_raw": [
+            9.890969276428223,
+            6.330169200897217,
+            6.249663591384888,
+            6.24785590171814,
+            6.287306547164917,
+            6.262747764587402
+          ],
+          "steady_median_s": 6.256,
+          "projected_100ep_min_steady_only": 10.43,
+          "nonfinite_losses_total": 0,
+          "d_nonfinite_grads_total": 5,
+          "g_nonfinite_grads_total": 10,
+          "final_scale": 64,
+          "peak_vram_gb": 4.823
+        }
+      },
+      "artifact_manifest": {
+        "hip_src_sha256": "1a6a315b83b5b74056553ef44bbf48c30b1e9feff9d1520ed2f60dab297c1aeb",
+        "hip_so_sha256": "238129bf76e4775caed7fe9f1597560d6436132abbd3d8b61be1160ef03d608e",
+        "cpp_src_sha256": "a37741149e8819eac4edc595983426d5eb1f205c4b1a6a1bbaba57b1d7261c53",
+        "cpp_so_sha256": "e63b1f7d0666f210df3ca87258b6df95a3e9fa4eeac64741f6ebdfde39493809",
+        "hook_py_sha256": "a534bb35e9f3eb29255767eb9fd60a6b19ae51553f089bc20831a4f25ea5e2c6",
+        "sitecustomize_sha256": "96a7aed06240b6a060c4e264caf4d3f542630e76cd392d7bd3c9b9721b4b3975",
+        "harness_sha256": "bb10c2034f093c12d4ba6f7b3b2a7ec28707d0b057ea56440c0f78b10e772219",
+        "source_files": {
+          "src/applio_autograd_cpp.h": "d5efef086eab55b60a4351e7ba0da0776a65b6b4e91749de48274e9c55de17df",
+          "src/applio_cast_fusion.py": "deb61ec0757137589e9cb38fd75eecb93aab2872cc70c1fd5d591b0aa6ead36c",
+          "src/applio_cast_fusion_cpp.h": "56343834934e498ddd5467fb5adde37c11ef9de3128072ad9da8e57173e197fe",
+          "src/applio_gemm_tuning.py": "7ab7a47f7e7a69896086d727200ed3154224f5154cf217d9ce7f242e888a884c",
+          "src/applio_hip_cpp.cpp": "a37741149e8819eac4edc595983426d5eb1f205c4b1a6a1bbaba57b1d7261c53",
+          "src/applio_hip_hook.py": "a534bb35e9f3eb29255767eb9fd60a6b19ae51553f089bc20831a4f25ea5e2c6",
+          "src/hip_inject/sitecustomize.py": "96a7aed06240b6a060c4e264caf4d3f542630e76cd392d7bd3c9b9721b4b3975",
+          "src/rdna2_applio_full.hip": "1a6a315b83b5b74056553ef44bbf48c30b1e9feff9d1520ed2f60dab297c1aeb",
+          "src/rdna2_cast_fusion.hip": "7166b345789eb5540030a265f3e7b58bd8135d16934bf0b3d4d9af9dbda54ae9",
+          "src/v7_dw_multir.hip": "488c0375d4b1495149a3f7ab505ad928e60a234ac5b52f582755defb04e8cf79",
+          "src/v7_gemm_layout.hip": "4216e6898dce5a4e6f14816422e1f8ed3f16ddb2ca5335a306d84da6ed302f2d",
+          "src/v7_gemm_layout_cpp.h": "8497de5ad289a5a3d1eff26320c4e28ff207772fedb3304c8b7bcd78feabeb03",
+          "src/v7_gemm_padded.hip": "6c627b5607fc5f9a562d3d7a3066ebbe5b959ef17f64313ac52da10da5e7ed72",
+          "src/v7_gemm_padded_cpp.h": "be6df6b974f6b00eb5ca294faccbf260dd734f08e9b8d459dc3fb98cbe3fc30a",
+          "src/v7_gemm_split_cpp.h": "142b22954648702680a875ed6ef797f060e7b4d216c5d4ca6807af02e1ccf9b8",
+          "src/v7_implicit.hip": "bb3f8f271d6f518b9551465d6fe0ec865bf0dd460076e8d4096ebbc49f46e034",
+          "src/v7_implicit_packedx.hip": "c5244290e4fd8e60c7fdd2ec20a3dbc2746ea66c10a55161a28340c4dbb7f82d",
+          "src/v7_winograd.hip": "b8c39d7b246ae26cbc4347d0532b748d6fc4e74fa39f705e7dbe324e5ae17476",
+          "src/v7_winograd_cpp.h": "e776d0b57c512231653f1bf6ebcb81d8737536d8f3fca8acf6d310f11c58d611"
+        },
+        "build_script_sha256": "62421e308e01e58594dd859de4f16341c23a74e804f0c9425978b770b265fd64"
+      },
+      "applio_lab_unchanged": true,
+      "artifacts_unchanged_during_run": true,
+      "tracked_manifest_count": 238
+    }
+  ],
+  "final_abba": {
+    "source": "results/v7_formal_abba_summary.json",
+    "sha256": "5dee23787c9613aafacbce6e4b87388784abe2da6b34f9b00a3f25e56341552b",
+    "final_raw_median": 6.284919619560242,
+    "fresh_v62_time_saved_percent": 11.016287419506698,
+    "historical_time_saved_percent": 11.629364179411672,
+    "remaining_ms_per_step": 9.190955469685216,
+    "base_cli_mean": 93.645,
+    "hip_cli_mean": 63.155,
+    "projected100_seconds": 628.4919619560242
+  }
+}

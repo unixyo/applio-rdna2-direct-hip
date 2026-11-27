@@ -1,0 +1,15 @@
+{
+  "groups": [
+    {
+      "op": "GemmTunableOp_Half_NN",
+      "signature": "nn_1280_1024_5120_ld_1280_5120_1280",
+      "registered": 817,
+      "unsupported": 493,
+      "slow_skipped": 289,
+      "numerics_rejected": 23,
+      "numerics_passed": 12
+    }
+  ],
+  "verbose_candidate_log_available": true,
+  "note": "Numerical rejection under allclose 1e-5 is not evidence of no faster FP32-compute solution."
+}

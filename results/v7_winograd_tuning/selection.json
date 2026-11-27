@@ -1,0 +1,300 @@
+{
+  "schema": "applio_v7_offline_winograd_bmm_winners",
+  "baseline_csv": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/src/tuning/gfx1030_torch211_rocblas56.csv",
+  "baseline_sha256": "eabec977d2158186a6332161f521561bb8526ea06dcade1220570be483be86ce",
+  "candidate_csv_sha256": "7865aa7756fb720a5239fc169fd5151fc2a2a62e31cab7b775c387745bc5b6a9",
+  "replay_json_sha256": "b57179a71060664a8b435bfb49f1be008d163e7888da747aba37a1ab5575a6c3",
+  "validators": [
+    [
+      "PT_VERSION",
+      "2.11.0"
+    ],
+    [
+      "HIP_VERSION",
+      "715"
+    ],
+    [
+      "HIPBLASLT_VERSION",
+      "100401-8d1ae90e"
+    ],
+    [
+      "GCN_ARCH_NAME",
+      "gfx1030"
+    ],
+    [
+      "ROCBLAS_VERSION",
+      "5.6.0.8d1ae90e"
+    ]
+  ],
+  "accepted": [
+    {
+      "solution_row": [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_408_1024_1024_B_8_ld_408_1024_408",
+        "Gemm_Rocblas_-1086329028",
+        "0.2614079982042312"
+      ],
+      "case_indices": [
+        15
+      ],
+      "rejection_reasons": []
+    },
+    {
+      "solution_row": [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_592_1024_1024_B_8_ld_592_1024_592",
+        "Gemm_Rocblas_-1086328788",
+        "0.298157948255539"
+      ],
+      "case_indices": [
+        21
+      ],
+      "rejection_reasons": []
+    },
+    {
+      "solution_row": [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_408_1024_1024_B_8_ld_408_1024_408",
+        "Gemm_Rocblas_-1086328438",
+        "0.25244799852371214"
+      ],
+      "case_indices": [
+        16
+      ],
+      "rejection_reasons": []
+    },
+    {
+      "solution_row": [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_592_1024_1024_B_8_ld_592_1024_592",
+        "Gemm_Rocblas_-1086328448",
+        "0.2941179469227791"
+      ],
+      "case_indices": [
+        22
+      ],
+      "rejection_reasons": []
+    },
+    {
+      "solution_row": [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_320_B_8_ld_320_320_1024",
+        "Gemm_Rocblas_-1086327935",
+        "0.14730999916791918"
+      ],
+      "case_indices": [
+        2,
+        8
+      ],
+      "rejection_reasons": []
+    },
+    {
+      "solution_row": [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_336_B_8_ld_336_336_1024",
+        "Gemm_Rocblas_-1086327907",
+        "0.15408399924635893"
+      ],
+      "case_indices": [
+        5,
+        11
+      ],
+      "rejection_reasons": []
+    },
+    {
+      "solution_row": [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_352_B_8_ld_352_352_1024",
+        "Gemm_Rocblas_-1086327935",
+        "0.17336999922990798"
+      ],
+      "case_indices": [
+        14
+      ],
+      "rejection_reasons": []
+    },
+    {
+      "solution_row": [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_368_B_8_ld_368_368_1024",
+        "Gemm_Rocblas_-1086327935",
+        "0.17994394972920422"
+      ],
+      "case_indices": [
+        20
+      ],
+      "rejection_reasons": []
+    },
+    {
+      "solution_row": [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_408_B_8_ld_408_408_1024",
+        "Gemm_Rocblas_-1086327935",
+        "0.20437594875693318"
+      ],
+      "case_indices": [
+        17
+      ],
+      "rejection_reasons": []
+    },
+    {
+      "solution_row": [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_592_B_8_ld_592_592_1024",
+        "Gemm_Rocblas_-1086327935",
+        "0.28746195137500763"
+      ],
+      "case_indices": [
+        23
+      ],
+      "rejection_reasons": []
+    }
+  ],
+  "rejected": [
+    {
+      "solution_row": [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_320_1024_1024_B_8_ld_320_1024_320",
+        "Default",
+        "0.1740720987319946"
+      ],
+      "case_indices": [
+        0,
+        6
+      ],
+      "rejection_reasons": [
+        "default_solution",
+        "no_whole_call_win_at_threshold",
+        "a_matching_full_conv_case_regresses"
+      ]
+    },
+    {
+      "solution_row": [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_336_1024_1024_B_8_ld_336_1024_336",
+        "Gemm_Rocblas_-1086329028",
+        "0.1916179984807968"
+      ],
+      "case_indices": [
+        3,
+        9
+      ],
+      "rejection_reasons": [
+        "no_whole_call_win_at_threshold"
+      ]
+    },
+    {
+      "solution_row": [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_352_1024_1024_B_8_ld_352_1024_352",
+        "Default",
+        "0.18939800038933752"
+      ],
+      "case_indices": [
+        12
+      ],
+      "rejection_reasons": [
+        "default_solution",
+        "no_whole_call_win_at_threshold"
+      ]
+    },
+    {
+      "solution_row": [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_368_1024_1024_B_8_ld_368_1024_368",
+        "Gemm_Rocblas_-1086329028",
+        "0.1932719975709915"
+      ],
+      "case_indices": [
+        18
+      ],
+      "rejection_reasons": [
+        "no_whole_call_win_at_threshold"
+      ]
+    },
+    {
+      "solution_row": [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_320_1024_1024_B_8_ld_320_1024_320",
+        "Default",
+        "0.16649199724197386"
+      ],
+      "case_indices": [
+        1,
+        7
+      ],
+      "rejection_reasons": [
+        "default_solution",
+        "no_whole_call_win_at_threshold",
+        "a_matching_full_conv_case_regresses"
+      ]
+    },
+    {
+      "solution_row": [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_336_1024_1024_B_8_ld_336_1024_336",
+        "Default",
+        "0.18564199954271315"
+      ],
+      "case_indices": [
+        4,
+        10
+      ],
+      "rejection_reasons": [
+        "default_solution",
+        "no_whole_call_win_at_threshold",
+        "a_matching_full_conv_case_regresses"
+      ]
+    },
+    {
+      "solution_row": [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_352_1024_1024_B_8_ld_352_1024_352",
+        "Default",
+        "0.18740000054240225"
+      ],
+      "case_indices": [
+        13
+      ],
+      "rejection_reasons": [
+        "default_solution",
+        "no_whole_call_win_at_threshold"
+      ]
+    },
+    {
+      "solution_row": [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_368_1024_1024_B_8_ld_368_1024_368",
+        "Default",
+        "0.18867994919419287"
+      ],
+      "case_indices": [
+        19
+      ],
+      "rejection_reasons": [
+        "default_solution",
+        "no_whole_call_win_at_threshold",
+        "a_matching_full_conv_case_regresses"
+      ]
+    }
+  ],
+  "accepted_rows": 10,
+  "rejected_rows": 8,
+  "measured_cases": 24,
+  "all_validation_pass": true,
+  "policy": {
+    "min_relative_time_saved": 0.02,
+    "min_saved_ms": 0.005,
+    "combination": "OR",
+    "all_matching_cases_nonregressing": true,
+    "minimum_bitwise_repeats": 16,
+    "fp32_convolution_nrmse": 0.002,
+    "official_mpd_gate_executed": false
+  },
+  "winners_csv": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/results/v7_winograd_tuning/winners.csv",
+  "winners_csv_sha256": "e6db68ecdb0fe3ad470ad88abc76030de3cc7cd7bee36d332be364f9dc1f5859",
+  "combined_csv": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/results/v7_winograd_tuning/combined_winners.csv",
+  "combined_csv_sha256": "1f42809758758fcbf5ed3542d9926d17e14afa320ff49cd213c9301d1d0111ba",
+  "no_production_csv_edited": true,
+  "scope": "Full-Conv microbench validation, not an epoch-time or aggregate MPD-gradient result"
+}

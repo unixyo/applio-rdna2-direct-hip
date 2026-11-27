@@ -1,0 +1,1572 @@
+{
+  "source": "results/applio_train_ab/v7_fourflags_profile_20261127/profile_hip/profile_rows.json",
+  "sha256": "0c350d727135995e642237127ad2e2d4d3ae0c5257ae608d584fb1e8e6c3224f",
+  "rows": 4895,
+  "steps": 5,
+  "definitions": {
+    "named_kernel_predicate": "cpu_us == 0 and gpu_us > 0; excludes Optimizer.step parent if summed",
+    "time_conversion": "aggregate gpu_us / 5000 -> ms per step; count / 5 -> calls per step",
+    "cpu": "aggregate self_cpu_us / 5000 by name; inclusive CPU and GPU parent rows overlap",
+    "limitation": "Historical v6 and fresh profile differ in runtime/sample shapes. No profile time is an unprofiled epoch/step wall-time measurement."
+  },
+  "kernel_families": {
+    "rocblas_named": {
+      "calls_per_step": 898.0000000000005,
+      "gpu_ms_per_step": 76.02123180000022,
+      "kernels": [
+        {
+          "name": "Cijk_Alik_Bljk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_16_1_WGM1",
+          "calls_per_step": 0.4,
+          "gpu_ms_per_step": 0.019295599999999354
+        },
+        {
+          "name": "Cijk_Ailk_Bljk_HHS_BH_MT16x16x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA2_GLVWB2_GRVW2_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW2_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT2_2_USFGROn1_VAW2_VSn1_VW2_VWB2_WS32_WG8_8_1_WGM1",
+          "calls_per_step": 34.6,
+          "gpu_ms_per_step": 0.573948600000045
+        },
+        {
+          "name": "Cijk_Ailk_Bjlk_HHS_BH_MT128x64x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM4",
+          "calls_per_step": 9.6,
+          "gpu_ms_per_step": 0.12783839999993193
+        },
+        {
+          "name": "Cijk_Alik_Bjlk_HHS_BH_MT16x16x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA2_GLVWB2_GRVW2_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW2_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT2_2_USFGROn1_VAW2_VSn1_VW2_VWB2_WS32_WG8_8_1_WGM1",
+          "calls_per_step": 18,
+          "gpu_ms_per_step": 0.6101338000000558
+        },
+        {
+          "name": "Cijk_Alik_Bljk_HHS_BH_MT64x64x32_SN_AMAS3_BL1_BS1_EPS1_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG8_8_1_WGM4",
+          "calls_per_step": 7.2,
+          "gpu_ms_per_step": 0.13341660000001884
+        },
+        {
+          "name": "Cijk_Ailk_Bljk_HHS_BH_MT128x64x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM8",
+          "calls_per_step": 12.8,
+          "gpu_ms_per_step": 0.23554720000007046
+        },
+        {
+          "name": "Cijk_Ailk_Bljk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_16_1_WGM8",
+          "calls_per_step": 3.6,
+          "gpu_ms_per_step": 0.34618039999998346
+        },
+        {
+          "name": "Cijk_Ailk_Bljk_HHS_BH_MT32x16x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA2_GLVWB2_GRVW2_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW2_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT2_2_USFGROn1_VAW2_VSn1_VW2_VWB2_WS32_WG16_8_1_WGM1",
+          "calls_per_step": 29,
+          "gpu_ms_per_step": 0.624466399999975
+        },
+        {
+          "name": "Cijk_Ailk_Bljk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT8_16_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM1",
+          "calls_per_step": 1,
+          "gpu_ms_per_step": 0.06464699999999757
+        },
+        {
+          "name": "Cijk_Ailk_Bljk_HHS_BH_MT128x64x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM4",
+          "calls_per_step": 16.8,
+          "gpu_ms_per_step": 0.7284068000000298
+        },
+        {
+          "name": "Cijk_Ailk_Bljk_HHS_BH_MT128x128x8_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_16_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM8",
+          "calls_per_step": 6,
+          "gpu_ms_per_step": 0.1053058000000783
+        },
+        {
+          "name": "Cijk_Ailk_Bjlk_HHS_BH_MT64x64x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA2_GLVWB2_GRVW2_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW2_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT4_4_USFGROn1_VAW2_VSn1_VW2_VWB2_WS32_WG16_16_1_WGM1",
+          "calls_per_step": 16,
+          "gpu_ms_per_step": 0.17752800000007046
+        },
+        {
+          "name": "Cijk_Ailk_Bljk_HHS_BH_MT128x128x8_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_16_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM1",
+          "calls_per_step": 9.6,
+          "gpu_ms_per_step": 0.10409440000004033
+        },
+        {
+          "name": "Cijk_Ailk_Bljk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_16_1_WGM4",
+          "calls_per_step": 6,
+          "gpu_ms_per_step": 0.20060979999995543
+        },
+        {
+          "name": "Cijk_Ailk_Bljk_HHS_BH_MT128x64x8_SN_AMAS3_BL1_BS1_EPS1_GLVWA8_GLVWB4_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM8",
+          "calls_per_step": 6,
+          "gpu_ms_per_step": 0.5016739999999503
+        },
+        {
+          "name": "Cijk_Ailk_Bljk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_16_1_WGM4",
+          "calls_per_step": 7.2,
+          "gpu_ms_per_step": 0.8636157999999458
+        },
+        {
+          "name": "Cijk_Ailk_Bjlk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_16_1_WGM4",
+          "calls_per_step": 28.4,
+          "gpu_ms_per_step": 0.8972354000000924
+        },
+        {
+          "name": "Cijk_Ailk_Bljk_HHS_BH_MT128x128x8_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT8_16_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM8",
+          "calls_per_step": 8,
+          "gpu_ms_per_step": 0.02962399999997069
+        },
+        {
+          "name": "Cijk_Ailk_Bljk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_16_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM4",
+          "calls_per_step": 12,
+          "gpu_ms_per_step": 2.194514199999902
+        },
+        {
+          "name": "Cijk_Ailk_Bjlk_HHS_BH_MT128x128x32_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_16_1_WGM1",
+          "calls_per_step": 8,
+          "gpu_ms_per_step": 0.08851999999997642
+        },
+        {
+          "name": "Cijk_Ailk_Bjlk_HHS_BH_MT128x128x8_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT8_16_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM1",
+          "calls_per_step": 15.2,
+          "gpu_ms_per_step": 0.49248059999997784
+        },
+        {
+          "name": "Cijk_Ailk_Bljk_HHS_BH_MT64x16x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA2_GLVWB2_GRVW2_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW2_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT4_2_USFGROn1_VAW2_VSn1_VW2_VWB2_WS32_WG16_8_1_WGM1",
+          "calls_per_step": 33,
+          "gpu_ms_per_step": 0.24025500000024622
+        },
+        {
+          "name": "Cijk_Ailk_Bljk_HHS_BH_MT32x16x32_SN_AMAS3_BL1_BS1_EPS1_GLVWA2_GLVWB2_GRVW2_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW2_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT2_2_USFGROn1_VAW2_VSn1_VW2_VWB2_WS32_WG16_8_1_WGM1",
+          "calls_per_step": 32,
+          "gpu_ms_per_step": 0.3283035999999076
+        },
+        {
+          "name": "Cijk_Ailk_Bljk_HHS_BH_MT16x16x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA2_GLVWB2_GRVW2_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW2_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT2_2_USFGROn1_VAW2_VSn1_VW2_VWB2_WS32_WG8_8_1_WGM8",
+          "calls_per_step": 32,
+          "gpu_ms_per_step": 0.3803520000000601
+        },
+        {
+          "name": "Cijk_Ailk_Bljk_HHS_BH_MT64x32x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA2_GLVWB2_GRVW2_GSU4_GSUAMB_ISA1030_IU2_K1_KLA_LDL2_LRVW2_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT4_4_USFGROn1_VAW1_VSn1_VW2_VWB2_WS32_WG16_8_1_WGM8",
+          "calls_per_step": 12,
+          "gpu_ms_per_step": 1.286490399999918
+        },
+        {
+          "name": "Cijk_H_PostGSU4_VW2",
+          "calls_per_step": 4,
+          "gpu_ms_per_step": 0.024715999999994527
+        },
+        {
+          "name": "Cijk_Ailk_Bljk_HHS_BH_MT128x64x16_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM8",
+          "calls_per_step": 20,
+          "gpu_ms_per_step": 1.5972498000001083
+        },
+        {
+          "name": "Cijk_Ailk_Bljk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT8_16_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM4",
+          "calls_per_step": 32,
+          "gpu_ms_per_step": 7.362027399999898
+        },
+        {
+          "name": "Cijk_Ailk_Bljk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_16_1_WGM4",
+          "calls_per_step": 28,
+          "gpu_ms_per_step": 13.152340799999989
+        },
+        {
+          "name": "Cijk_Ailk_Bljk_HHS_BH_MT128x256x16_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_16_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_16_1_WGM4",
+          "calls_per_step": 12,
+          "gpu_ms_per_step": 1.116843600000035
+        },
+        {
+          "name": "Cijk_Ailk_Bjlk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_16_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM1",
+          "calls_per_step": 25.2,
+          "gpu_ms_per_step": 8.14641000000003
+        },
+        {
+          "name": "Cijk_Alik_Bljk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT8_16_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM8",
+          "calls_per_step": 16,
+          "gpu_ms_per_step": 5.993580599999972
+        },
+        {
+          "name": "Cijk_Ailk_Bjlk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_16_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM4",
+          "calls_per_step": 12,
+          "gpu_ms_per_step": 1.2582278000000195
+        },
+        {
+          "name": "Cijk_Alik_Bljk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT8_16_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM4",
+          "calls_per_step": 16,
+          "gpu_ms_per_step": 3.108014199999985
+        },
+        {
+          "name": "Cijk_Ailk_Bjlk_HHS_BH_MT128x128x8_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_16_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM4",
+          "calls_per_step": 21,
+          "gpu_ms_per_step": 4.0075839999998655
+        },
+        {
+          "name": "Cijk_Ailk_Bjlk_HHS_BH_MT128x128x8_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_16_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM1",
+          "calls_per_step": 32.6,
+          "gpu_ms_per_step": 3.818461200000145
+        },
+        {
+          "name": "Cijk_Ailk_Bjlk_HHS_BH_MT64x64x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG8_8_1_WGM4",
+          "calls_per_step": 3,
+          "gpu_ms_per_step": 0.45412440000001514
+        },
+        {
+          "name": "Cijk_Alik_Bljk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT8_16_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM1",
+          "calls_per_step": 2,
+          "gpu_ms_per_step": 0.23408599999998697
+        },
+        {
+          "name": "Cijk_Alik_Bljk_HHS_BH_MT16x16x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA2_GLVWB2_GRVW2_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW2_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT2_2_USFGROn1_VAW2_VSn1_VW2_VWB2_WS32_WG8_8_1_WGM1",
+          "calls_per_step": 24,
+          "gpu_ms_per_step": 0.2821679999999295
+        },
+        {
+          "name": "Cijk_Alik_Bljk_HHS_BH_MT16x16x32_SN_AMAS3_BL1_BS1_EPS1_GLVWA2_GLVWB2_GRVW2_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW2_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT2_2_USFGROn1_VAW2_VSn1_VW2_VWB2_WS32_WG8_8_1_WGM1",
+          "calls_per_step": 16,
+          "gpu_ms_per_step": 0.35613579999997746
+        },
+        {
+          "name": "Cijk_Alik_Bljk_SB_MT16x16x8_SN_AMAS0_BL1_BS1_EPS1_GLVWA1_GLVWB1_GRVW1_GSU1_GSUASB_ISA1030_IU1_K1_KLA_LDL1_LRVW1_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT2_2_USFGROn1_VAW1_VSn1_VW1_VWB1_WS32_WG8_8_1_WGM1",
+          "calls_per_step": 2,
+          "gpu_ms_per_step": 0.06831800000001094
+        },
+        {
+          "name": "Cijk_Ailk_Bjlk_SB_MT32x32x16_SN_AMAS0_BL1_BS1_EPS1_GLVWA1_GLVWB1_GRVW1_GSU1_GSUASB_ISA1030_IU1_K1_KLA_LDL1_LRVW1_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT2_2_USFGROn1_VAW1_VSn1_VW1_VWB1_WS32_WG16_16_1_WGM1",
+          "calls_per_step": 1,
+          "gpu_ms_per_step": 0.013071000000013737
+        },
+        {
+          "name": "Cijk_Ailk_Bjlk_HHS_BH_MT128x64x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM4",
+          "calls_per_step": 8,
+          "gpu_ms_per_step": 0.07269579999995768
+        },
+        {
+          "name": "Cijk_Ailk_Bjlk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_16_1_WGM4",
+          "calls_per_step": 7.2,
+          "gpu_ms_per_step": 0.6726563999999257
+        },
+        {
+          "name": "Cijk_Alik_Bljk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_16_1_WGM8",
+          "calls_per_step": 7.2,
+          "gpu_ms_per_step": 1.3853280000000727
+        },
+        {
+          "name": "Cijk_Ailk_Bjlk_HHS_BH_MT128x128x8_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT8_16_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM4",
+          "calls_per_step": 9.6,
+          "gpu_ms_per_step": 0.3132699999999779
+        },
+        {
+          "name": "Cijk_Ailk_Bjlk_HHS_BH_MT16x16x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA2_GLVWB2_GRVW2_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW2_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT2_2_USFGROn1_VAW2_VSn1_VW2_VWB2_WS32_WG8_8_1_WGM1",
+          "calls_per_step": 26.2,
+          "gpu_ms_per_step": 0.40697359999984617
+        },
+        {
+          "name": "Cijk_H_PostGSU4",
+          "calls_per_step": 8,
+          "gpu_ms_per_step": 0.014592000000027474
+        },
+        {
+          "name": "Cijk_Alik_Bljk_HHS_BH_MT32x32x8_SN_AMAS3_BL1_BS1_EPS1_GLVWA1_GLVWB1_GRVW2_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW2_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT2_2_USFGROn1_VAW2_VSn1_VW2_VWB2_WS32_WG16_16_1_WGM1",
+          "calls_per_step": 5,
+          "gpu_ms_per_step": 0.012754999999998837
+        },
+        {
+          "name": "Cijk_Ailk_Bjlk_HHS_BH_MT32x32x8_SN_AMAS3_BL1_BS1_EPS1_GLVWA1_GLVWB1_GRVW2_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW2_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT2_2_USFGROn1_VAW2_VSn1_VW2_VWB2_WS32_WG16_16_1_WGM8",
+          "calls_per_step": 4.8,
+          "gpu_ms_per_step": 0.10044320000000298
+        },
+        {
+          "name": "Cijk_Alik_Bljk_HHS_BH_MT128x64x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM1",
+          "calls_per_step": 3.2,
+          "gpu_ms_per_step": 0.13398860000001733
+        },
+        {
+          "name": "Cijk_Ailk_Bjlk_HHS_BH_MT64x64x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG8_8_1_WGM1",
+          "calls_per_step": 18.2,
+          "gpu_ms_per_step": 0.24566119999985675
+        },
+        {
+          "name": "Cijk_Alik_Bljk_HHS_BH_MT128x256x16_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_16_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_16_1_WGM4",
+          "calls_per_step": 33.2,
+          "gpu_ms_per_step": 3.347501200000121
+        },
+        {
+          "name": "Cijk_Alik_Bljk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_16_1_WGM8",
+          "calls_per_step": 11.2,
+          "gpu_ms_per_step": 0.6174840000000317
+        },
+        {
+          "name": "Cijk_Ailk_Bjlk_HHS_BH_MT32x16x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA2_GLVWB2_GRVW2_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW2_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT2_2_USFGROn1_VAW2_VSn1_VW2_VWB2_WS32_WG16_8_1_WGM8",
+          "calls_per_step": 15,
+          "gpu_ms_per_step": 0.26921700000004495
+        },
+        {
+          "name": "Cijk_Alik_Bljk_HHS_BH_MT64x32x8_SN_AMAS3_BL1_BS1_EPS1_GLVWA2_GLVWB2_GRVW2_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW2_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT4_4_USFGROn1_VAW2_VSn1_VW2_VWB2_WS32_WG16_8_1_WGM1",
+          "calls_per_step": 10,
+          "gpu_ms_per_step": 0.2875420000000042
+        },
+        {
+          "name": "Cijk_Alik_Bljk_HHS_BH_MT64x64x8_SN_AMAS3_BL1_BS1_EPS1_GLVWA2_GLVWB2_GRVW2_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW2_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT4_4_USFGROn1_VAW2_VSn1_VW2_VWB2_WS32_WG16_16_1_WGM1",
+          "calls_per_step": 0.4,
+          "gpu_ms_per_step": 0.023407600000011734
+        },
+        {
+          "name": "Cijk_Alik_Bljk_HHS_BH_MT64x64x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG8_8_1_WGM8",
+          "calls_per_step": 3.6,
+          "gpu_ms_per_step": 0.2013244000000297
+        },
+        {
+          "name": "Cijk_Alik_Bljk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_16_1_WGM4",
+          "calls_per_step": 4.8,
+          "gpu_ms_per_step": 0.3774592000000412
+        },
+        {
+          "name": "Cijk_Alik_Bjlk_HHS_BH_MT32x16x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA2_GLVWB2_GRVW2_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW2_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT2_2_USFGROn1_VAW2_VSn1_VW2_VWB2_WS32_WG16_8_1_WGM4",
+          "calls_per_step": 6,
+          "gpu_ms_per_step": 0.1731620000000461
+        },
+        {
+          "name": "Cijk_Ailk_Bjlk_HHS_BH_MT32x16x32_SN_AMAS3_BL1_BS1_EPS1_GLVWA2_GLVWB2_GRVW2_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW2_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT2_2_USFGROn1_VAW2_VSn1_VW2_VWB2_WS32_WG16_8_1_WGM4",
+          "calls_per_step": 0.6,
+          "gpu_ms_per_step": 0.021223400000022957
+        },
+        {
+          "name": "Cijk_Alik_Bljk_HHS_BH_MT16x16x8_SN_AMAS3_BL1_BS1_EPS1_GLVWA2_GLVWB2_GRVW2_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW2_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT2_2_USFGROn1_VAW2_VSn1_VW2_VWB2_WS32_WG8_8_1_WGM1",
+          "calls_per_step": 2.6,
+          "gpu_ms_per_step": 0.09645339999998687
+        },
+        {
+          "name": "Cijk_Ailk_Bjlk_HHS_BH_MT32x32x8_SN_AMAS3_BL1_BS1_EPS1_GLVWA1_GLVWB1_GRVW2_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW2_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT2_2_USFGROn1_VAW2_VSn1_VW2_VWB2_WS32_WG16_16_1_WGM1",
+          "calls_per_step": 3.2,
+          "gpu_ms_per_step": 0.04674880000001867
+        },
+        {
+          "name": "Cijk_Ailk_Bljk_HHS_BH_MT128x64x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM8",
+          "calls_per_step": 2.4,
+          "gpu_ms_per_step": 0.062085600000008706
+        },
+        {
+          "name": "Cijk_Ailk_Bljk_HHS_BH_MT64x32x8_SN_AMAS3_BL1_BS1_EPS1_GLVWA2_GLVWB2_GRVW2_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW2_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT4_4_USFGROn1_VAW2_VSn1_VW2_VWB2_WS32_WG16_8_1_WGM8",
+          "calls_per_step": 1.2,
+          "gpu_ms_per_step": 0.1188548000000068
+        },
+        {
+          "name": "Cijk_Ailk_Bljk_HHS_BH_MT64x32x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA2_GLVWB2_GRVW2_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW2_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT4_4_USFGROn1_VAW2_VSn1_VW2_VWB2_WS32_WG16_8_1_WGM4",
+          "calls_per_step": 10,
+          "gpu_ms_per_step": 0.2426940000000235
+        },
+        {
+          "name": "Cijk_Ailk_Bljk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_16_1_WGM1",
+          "calls_per_step": 5.6,
+          "gpu_ms_per_step": 0.40087399999998163
+        },
+        {
+          "name": "Cijk_Alik_Bljk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_16_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM1",
+          "calls_per_step": 1.6,
+          "gpu_ms_per_step": 0.11603040000001201
+        },
+        {
+          "name": "Cijk_Ailk_Bjlk_HHS_BH_MT128x64x16_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM1",
+          "calls_per_step": 5.6,
+          "gpu_ms_per_step": 0.2518743999999948
+        },
+        {
+          "name": "Cijk_Alik_Bljk_HHS_BH_MT128x64x8_SN_AMAS3_BL1_BS1_EPS1_GLVWA8_GLVWB4_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM1",
+          "calls_per_step": 5.6,
+          "gpu_ms_per_step": 0.4195219999999739
+        },
+        {
+          "name": "Cijk_Alik_Bljk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_16_1_WGM1",
+          "calls_per_step": 0.8,
+          "gpu_ms_per_step": 0.0623591999999946
+        },
+        {
+          "name": "Cijk_Alik_Bljk_HHS_BH_MT128x64x8_SN_AMAS3_BL1_BS1_EPS1_GLVWA8_GLVWB4_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM4",
+          "calls_per_step": 0.2,
+          "gpu_ms_per_step": 0.012847800000000279
+        },
+        {
+          "name": "Cijk_Alik_Bljk_HHS_BH_MT128x256x16_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_16_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_16_1_WGM8",
+          "calls_per_step": 1.2,
+          "gpu_ms_per_step": 0.15585459999998566
+        },
+        {
+          "name": "Cijk_Ailk_Bjlk_HHS_BH_MT32x32x32_SN_AMAS3_BL1_BS1_EPS1_GLVWA2_GLVWB2_GRVW2_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW2_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT2_2_USFGROn1_VAW2_VSn1_VW2_VWB2_WS32_WG16_16_1_WGM1",
+          "calls_per_step": 0.4,
+          "gpu_ms_per_step": 0.02374360000001034
+        },
+        {
+          "name": "Cijk_Alik_Bljk_HHS_BH_MT128x256x16_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT8_16_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_16_1_WGM1",
+          "calls_per_step": 0.2,
+          "gpu_ms_per_step": 0.015095800000010057
+        },
+        {
+          "name": "Cijk_Alik_Bljk_HHS_BH_MT128x64x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM4",
+          "calls_per_step": 5.8,
+          "gpu_ms_per_step": 0.3347697999999393
+        },
+        {
+          "name": "Cijk_Alik_Bljk_HHS_BH_MT128x64x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM8",
+          "calls_per_step": 0.8,
+          "gpu_ms_per_step": 0.03299920000000857
+        },
+        {
+          "name": "Cijk_Alik_Bljk_HHS_BH_MT64x64x8_SN_AMAS3_BL1_BS1_EPS1_GLVWA2_GLVWB2_GRVW2_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW2_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT4_4_USFGROn1_VAW2_VSn1_VW2_VWB2_WS32_WG16_16_1_WGM1",
+          "calls_per_step": 0.2,
+          "gpu_ms_per_step": 0.011471799999987707
+        },
+        {
+          "name": "Cijk_Alik_Bljk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_16_1_WGM4",
+          "calls_per_step": 1.2,
+          "gpu_ms_per_step": 0.0671188000000082
+        },
+        {
+          "name": "Cijk_Alik_Bljk_HHS_BH_MT64x64x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG8_8_1_WGM1",
+          "calls_per_step": 2.4,
+          "gpu_ms_per_step": 0.07255739999997896
+        },
+        {
+          "name": "Cijk_Ailk_Bljk_HHS_BH_MT64x32x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA4_GLVWB4_GRVW4_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW4_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT4_8_USFGROn1_VAW2_VSn1_VW4_VWB4_WS32_WG16_4_1_WGM4",
+          "calls_per_step": 2.4,
+          "gpu_ms_per_step": 0.11794960000005085
+        },
+        {
+          "name": "Cijk_Ailk_Bljk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_16_1_WGM1",
+          "calls_per_step": 1.2,
+          "gpu_ms_per_step": 0.09974259999999777
+        },
+        {
+          "name": "Cijk_Ailk_Bljk_HHS_BH_MT128x64x16_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM1",
+          "calls_per_step": 5.6,
+          "gpu_ms_per_step": 0.4261304000000469
+        },
+        {
+          "name": "Cijk_Alik_Bljk_HHS_BH_MT16x16x8_SN_AMAS3_BL1_BS1_EPS1_GLVWA2_GLVWB2_GRVW2_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW2_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT2_2_USFGROn1_VAW2_VSn1_VW2_VWB2_WS32_WG8_8_1_WGM1",
+          "calls_per_step": 7.4,
+          "gpu_ms_per_step": 0.2701445999999065
+        },
+        {
+          "name": "Cijk_Alik_Bljk_HHS_BH_MT64x64x8_SN_AMAS3_BL1_BS1_EPS1_GLVWA2_GLVWB2_GRVW2_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW2_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT4_4_USFGROn1_VAW2_VSn1_VW2_VWB2_WS32_WG16_16_1_WGM8",
+          "calls_per_step": 5.8,
+          "gpu_ms_per_step": 1.0636656000000424
+        },
+        {
+          "name": "Cijk_Ailk_Bjlk_HHS_BH_MT128x64x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM8",
+          "calls_per_step": 5,
+          "gpu_ms_per_step": 0.10696299999994226
+        },
+        {
+          "name": "Cijk_Alik_Bljk_HHS_BH_MT32x32x8_SN_AMAS3_BL1_BS1_EPS1_GLVWA2_GLVWB2_GRVW2_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW2_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT4_4_USFGROn1_VAW2_VSn1_VW2_VWB2_WS32_WG8_8_1_WGM4",
+          "calls_per_step": 5,
+          "gpu_ms_per_step": 0.28168280000011436
+        },
+        {
+          "name": "Cijk_Ailk_Bjlk_HHS_BH_MT128x64x16_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM1",
+          "calls_per_step": 1.2,
+          "gpu_ms_per_step": 0.08647080000001006
+        }
+      ]
+    },
+    "implicit_fwd": {
+      "calls_per_step": 21,
+      "gpu_ms_per_step": 2.0233060000000407,
+      "kernels": [
+        {
+          "name": "void v7_c1d_packed_implicit<128, 32, false, true, false, false>(__half const*, half __vector(2) const*, __half const*, __half*, int, int, int, int, int, int, int)",
+          "calls_per_step": 6,
+          "gpu_ms_per_step": 0.5776415999999867
+        },
+        {
+          "name": "void v7_c1d_packed_implicit<64, 32, false, true, false, false>(__half const*, half __vector(2) const*, __half const*, __half*, int, int, int, int, int, int, int)",
+          "calls_per_step": 15,
+          "gpu_ms_per_step": 1.4456644000000538
+        }
+      ]
+    },
+    "implicit_dx": {
+      "calls_per_step": 27,
+      "gpu_ms_per_step": 3.265426599999919,
+      "kernels": [
+        {
+          "name": "void v7_c1d_packed_implicit<64, 32, true, false, false, false>(__half const*, half __vector(2) const*, __half const*, __half*, int, int, int, int, int, int, int)",
+          "calls_per_step": 21,
+          "gpu_ms_per_step": 2.631273199999891
+        },
+        {
+          "name": "void v7_c1d_packed_implicit<128, 32, true, false, false, false>(__half const*, half __vector(2) const*, __half const*, __half*, int, int, int, int, int, int, int)",
+          "calls_per_step": 6,
+          "gpu_ms_per_step": 0.6341534000000276
+        }
+      ]
+    },
+    "implicit_weight_pack": {
+      "calls_per_step": 48,
+      "gpu_ms_per_step": 0.09098359999995956,
+      "kernels": [
+        {
+          "name": "void v7_pack_conv_weights<false>(__half const*, half __vector(2)*, int, int, int)",
+          "calls_per_step": 21,
+          "gpu_ms_per_step": 0.03819500000000044
+        },
+        {
+          "name": "void v7_pack_conv_weights<true>(__half const*, half __vector(2)*, int, int, int)",
+          "calls_per_step": 27,
+          "gpu_ms_per_step": 0.052788599999959114
+        }
+      ]
+    },
+    "dw_multir": {
+      "calls_per_step": 12,
+      "gpu_ms_per_step": 1.7653879999998725,
+      "kernels": [
+        {
+          "name": "void rdna2_v7_dw_multir_partial<32, 2>(__half const*, __half const*, float*, int, int, int, int, int, int, int, int)",
+          "calls_per_step": 12,
+          "gpu_ms_per_step": 1.7653879999998725
+        }
+      ]
+    },
+    "cast3": {
+      "calls_per_step": 584,
+      "gpu_ms_per_step": 2.05519099999943,
+      "kernels": [
+        {
+          "name": "void rdna2_v7_cast3<true>(void const*, void const*, void const*, void*, void*, void*, long, long, long, int, int)",
+          "calls_per_step": 292,
+          "gpu_ms_per_step": 0.8126757999999245
+        },
+        {
+          "name": "void rdna2_v7_cast3<false>(void const*, void const*, void const*, void*, void*, void*, long, long, long, int, int)",
+          "calls_per_step": 292,
+          "gpu_ms_per_step": 1.2425151999995054
+        }
+      ]
+    },
+    "weight_norm_shadow": {
+      "calls_per_step": 36,
+      "gpu_ms_per_step": 3.0008105999999626,
+      "kernels": [
+        {
+          "name": "rdna2_v7_weight_norm_shadow(float const*, float const*, float*, __half*, float*, int)",
+          "calls_per_step": 36,
+          "gpu_ms_per_step": 3.0008105999999626
+        }
+      ]
+    },
+    "dw128": {
+      "calls_per_step": 30,
+      "gpu_ms_per_step": 5.980071399999812,
+      "kernels": [
+        {
+          "name": "void rdna2_conv1d_dw_128x128x32_partial<false>(__half const*, __half const*, float*, __half*, int, int, int, int, int, int, int, int)",
+          "calls_per_step": 30,
+          "gpu_ms_per_step": 5.980071399999812
+        }
+      ]
+    },
+    "dw64": {
+      "calls_per_step": 18,
+      "gpu_ms_per_step": 3.3010358000002045,
+      "kernels": [
+        {
+          "name": "rdna2_conv1d_dw_64x64x64_partial(__half const*, __half const*, float*, int, int, int, int, int, int, int, int)",
+          "calls_per_step": 18,
+          "gpu_ms_per_step": 3.3010358000002045
+        }
+      ]
+    },
+    "dw32": {
+      "calls_per_step": 6,
+      "gpu_ms_per_step": 0.5415616000000039,
+      "kernels": [
+        {
+          "name": "rdna2_conv1d_dw_32x32x32_partial(__half const*, __half const*, float*, int, int, int, int, int, int, int, int)",
+          "calls_per_step": 6,
+          "gpu_ms_per_step": 0.5415616000000039
+        }
+      ]
+    },
+    "dw_reduce": {
+      "calls_per_step": 124,
+      "gpu_ms_per_step": 0.890035400000133,
+      "kernels": [
+        {
+          "name": "rdna2_dw_reduce_fp16(float const*, __half*, int, int)",
+          "calls_per_step": 124,
+          "gpu_ms_per_step": 0.890035400000133
+        }
+      ]
+    }
+  },
+  "custom_functions": [
+    {
+      "name": "_FastConv1dK1",
+      "calls_per_step": 68,
+      "gpu_ms_per_step": 2.1715316000001,
+      "cpu_inclusive_ms_per_step": 5.395295000000122,
+      "cpu_self_ms_per_step": 1.4058626000004932
+    },
+    {
+      "name": "_HybridConv1d",
+      "calls_per_step": 124,
+      "gpu_ms_per_step": 14.515888599999778,
+      "cpu_inclusive_ms_per_step": 7.990546399999884,
+      "cpu_self_ms_per_step": 3.464663200000234
+    },
+    {
+      "name": "_HybridGConv1d",
+      "calls_per_step": 16,
+      "gpu_ms_per_step": 3.764437800000173,
+      "cpu_inclusive_ms_per_step": 2.3172137999999687,
+      "cpu_self_ms_per_step": 0.26401399999995484
+    },
+    {
+      "name": "_HybridConv2dKx1",
+      "calls_per_step": 192,
+      "gpu_ms_per_step": 30.237922000000648,
+      "cpu_inclusive_ms_per_step": 7.3876469999996885,
+      "cpu_self_ms_per_step": 2.9765632000003506
+    },
+    {
+      "name": "_HybridConv2dKx1Backward",
+      "calls_per_step": 144,
+      "gpu_ms_per_step": 36.752561999999664,
+      "cpu_inclusive_ms_per_step": 10.777420599999886,
+      "cpu_self_ms_per_step": 5.983298999998618
+    },
+    {
+      "name": "_HybridConv1dBackward",
+      "calls_per_step": 122,
+      "gpu_ms_per_step": 32.7920455999998,
+      "cpu_inclusive_ms_per_step": 10.700861799999696,
+      "cpu_self_ms_per_step": 4.345769000000859
+    },
+    {
+      "name": "_HybridGConv1dBackward",
+      "calls_per_step": 12,
+      "gpu_ms_per_step": 5.499612599999824,
+      "cpu_inclusive_ms_per_step": 1.0386724000000438,
+      "cpu_self_ms_per_step": 0.29146760000025534
+    },
+    {
+      "name": "_FastConv1dK1Backward",
+      "calls_per_step": 68,
+      "gpu_ms_per_step": 6.54509619999979,
+      "cpu_inclusive_ms_per_step": 8.085942999999515,
+      "cpu_self_ms_per_step": 2.319605199998978
+    }
+  ],
+  "custom_engine": [
+    {
+      "name": "autograd::engine::evaluate_function: _HybridConv2dKx1Backward",
+      "calls_per_step": 144,
+      "gpu_ms_per_step": 38.06516059999973,
+      "cpu_inclusive_ms_per_step": 12.434822999999904,
+      "cpu_self_ms_per_step": 1.0094773999998492
+    },
+    {
+      "name": "autograd::engine::evaluate_function: _HybridConv1dBackward",
+      "calls_per_step": 122,
+      "gpu_ms_per_step": 32.92947859999969,
+      "cpu_inclusive_ms_per_step": 11.709947799999918,
+      "cpu_self_ms_per_step": 0.8253426000002684
+    },
+    {
+      "name": "autograd::engine::evaluate_function: _HybridGConv1dBackward",
+      "calls_per_step": 12,
+      "gpu_ms_per_step": 5.56165659999981,
+      "cpu_inclusive_ms_per_step": 1.1554334000000352,
+      "cpu_self_ms_per_step": 0.06885319999999047
+    },
+    {
+      "name": "autograd::engine::evaluate_function: _FastConv1dK1Backward",
+      "calls_per_step": 68,
+      "gpu_ms_per_step": 6.739078199999797,
+      "cpu_inclusive_ms_per_step": 8.807089999999892,
+      "cpu_self_ms_per_step": 0.5379950000004435
+    }
+  ],
+  "top_mm": [
+    {
+      "input_shapes": [
+        [
+          1024,
+          5120
+        ],
+        [
+          5120,
+          1288
+        ],
+        [
+          1024,
+          1288
+        ]
+      ],
+      "calls_per_step": 8,
+      "gpu_ms_per_step": 4.357589600000017
+    },
+    {
+      "input_shapes": [
+        [
+          1024,
+          5120
+        ],
+        [
+          5120,
+          1280
+        ],
+        [
+          1024,
+          1280
+        ]
+      ],
+      "calls_per_step": 8,
+      "gpu_ms_per_step": 2.9273983999999196
+    },
+    {
+      "input_shapes": [
+        [
+          1024,
+          5120
+        ],
+        [
+          5120,
+          1480
+        ],
+        [
+          1024,
+          1480
+        ]
+      ],
+      "calls_per_step": 4,
+      "gpu_ms_per_step": 2.2031548000000725
+    },
+    {
+      "input_shapes": [
+        [
+          1024,
+          5120
+        ],
+        [
+          5120,
+          1360
+        ],
+        [
+          1024,
+          1360
+        ]
+      ],
+      "calls_per_step": 4,
+      "gpu_ms_per_step": 2.196219199999973
+    },
+    {
+      "input_shapes": [
+        [
+          1024,
+          2560
+        ],
+        [
+          2560,
+          1288
+        ],
+        [
+          1024,
+          1288
+        ]
+      ],
+      "calls_per_step": 8,
+      "gpu_ms_per_step": 2.074374399999941
+    },
+    {
+      "input_shapes": [
+        [
+          5120,
+          1024
+        ],
+        [
+          1024,
+          1288
+        ],
+        [
+          5120,
+          1288
+        ]
+      ],
+      "calls_per_step": 6,
+      "gpu_ms_per_step": 2.0625124000000565
+    },
+    {
+      "input_shapes": [
+        [
+          5120,
+          1024
+        ],
+        [
+          1024,
+          1280
+        ],
+        [
+          5120,
+          1280
+        ]
+      ],
+      "calls_per_step": 6,
+      "gpu_ms_per_step": 1.8942087999999553
+    },
+    {
+      "input_shapes": [
+        [
+          1024,
+          1280
+        ],
+        [
+          1280,
+          5120
+        ],
+        [
+          1024,
+          5120
+        ]
+      ],
+      "calls_per_step": 4,
+      "gpu_ms_per_step": 1.5212591999999685
+    },
+    {
+      "input_shapes": [
+        [
+          1024,
+          5120
+        ],
+        [
+          5120,
+          1272
+        ],
+        [
+          1024,
+          1272
+        ]
+      ],
+      "calls_per_step": 4,
+      "gpu_ms_per_step": 1.4679788000000058
+    },
+    {
+      "input_shapes": [
+        [
+          1024,
+          1288
+        ],
+        [
+          1288,
+          5120
+        ],
+        [
+          1024,
+          5120
+        ]
+      ],
+      "calls_per_step": 4,
+      "gpu_ms_per_step": 1.449011000000051
+    },
+    {
+      "input_shapes": [
+        [
+          1024,
+          2560
+        ],
+        [
+          2560,
+          1280
+        ],
+        [
+          1024,
+          1280
+        ]
+      ],
+      "calls_per_step": 8,
+      "gpu_ms_per_step": 1.430678999999947
+    },
+    {
+      "input_shapes": [
+        [
+          1408,
+          128
+        ],
+        [
+          128,
+          25600
+        ],
+        [
+          1408,
+          25600
+        ]
+      ],
+      "calls_per_step": 6,
+      "gpu_ms_per_step": 1.387513599999895
+    },
+    {
+      "input_shapes": [
+        [
+          128,
+          1408
+        ],
+        [
+          1408,
+          25600
+        ],
+        [
+          128,
+          25600
+        ]
+      ],
+      "calls_per_step": 6,
+      "gpu_ms_per_step": 1.3321769999999435
+    },
+    {
+      "input_shapes": [
+        [
+          256,
+          2560
+        ],
+        [
+          2560,
+          2816
+        ],
+        [
+          256,
+          2816
+        ]
+      ],
+      "calls_per_step": 6,
+      "gpu_ms_per_step": 1.240073200000031
+    },
+    {
+      "input_shapes": [
+        [
+          2560,
+          1024
+        ],
+        [
+          1024,
+          1288
+        ],
+        [
+          2560,
+          1288
+        ]
+      ],
+      "calls_per_step": 6,
+      "gpu_ms_per_step": 1.1930811999999598
+    },
+    {
+      "input_shapes": [
+        [
+          1024,
+          5120
+        ],
+        [
+          5120,
+          400
+        ],
+        [
+          1024,
+          400
+        ]
+      ],
+      "calls_per_step": 4,
+      "gpu_ms_per_step": 1.1121343999999793
+    },
+    {
+      "input_shapes": [
+        [
+          5120,
+          1024
+        ],
+        [
+          1024,
+          1480
+        ],
+        [
+          5120,
+          1480
+        ]
+      ],
+      "calls_per_step": 3,
+      "gpu_ms_per_step": 1.0905405999999638
+    },
+    {
+      "input_shapes": [
+        [
+          2560,
+          1024
+        ],
+        [
+          1024,
+          1280
+        ],
+        [
+          2560,
+          1280
+        ]
+      ],
+      "calls_per_step": 6,
+      "gpu_ms_per_step": 1.0738973999999697
+    },
+    {
+      "input_shapes": [
+        [
+          1024,
+          2560
+        ],
+        [
+          2560,
+          1480
+        ],
+        [
+          1024,
+          1480
+        ]
+      ],
+      "calls_per_step": 4,
+      "gpu_ms_per_step": 1.0525716
+    },
+    {
+      "input_shapes": [
+        [
+          1024,
+          2560
+        ],
+        [
+          2560,
+          1360
+        ],
+        [
+          1024,
+          1360
+        ]
+      ],
+      "calls_per_step": 4,
+      "gpu_ms_per_step": 1.0441467999999892
+    },
+    {
+      "input_shapes": [
+        [
+          384,
+          2624
+        ],
+        [
+          2624,
+          960
+        ],
+        [
+          384,
+          960
+        ]
+      ],
+      "calls_per_step": 5.6,
+      "gpu_ms_per_step": 1.038369800000079
+    },
+    {
+      "input_shapes": [
+        [
+          192,
+          1184
+        ],
+        [
+          1184,
+          192
+        ],
+        [
+          192,
+          192
+        ]
+      ],
+      "calls_per_step": 11.6,
+      "gpu_ms_per_step": 1.037843799999956
+    },
+    {
+      "input_shapes": [
+        [
+          5120,
+          1024
+        ],
+        [
+          1024,
+          1320
+        ],
+        [
+          5120,
+          1320
+        ]
+      ],
+      "calls_per_step": 3,
+      "gpu_ms_per_step": 1.03594840000002
+    },
+    {
+      "input_shapes": [
+        [
+          1024,
+          2560
+        ],
+        [
+          2560,
+          1320
+        ],
+        [
+          1024,
+          1320
+        ]
+      ],
+      "calls_per_step": 4,
+      "gpu_ms_per_step": 1.0340356000000028
+    },
+    {
+      "input_shapes": [
+        [
+          5120,
+          1024
+        ],
+        [
+          1024,
+          1360
+        ],
+        [
+          5120,
+          1360
+        ]
+      ],
+      "calls_per_step": 3,
+      "gpu_ms_per_step": 1.0307162000000156
+    },
+    {
+      "input_shapes": [
+        [
+          512,
+          640
+        ],
+        [
+          640,
+          3808
+        ],
+        [
+          512,
+          3808
+        ]
+      ],
+      "calls_per_step": 12,
+      "gpu_ms_per_step": 0.9671860000001005
+    },
+    {
+      "input_shapes": [
+        [
+          5120,
+          1024
+        ],
+        [
+          1024,
+          1272
+        ],
+        [
+          5120,
+          1272
+        ]
+      ],
+      "calls_per_step": 3,
+      "gpu_ms_per_step": 0.9609088000000163
+    },
+    {
+      "input_shapes": [
+        [
+          896,
+          128
+        ],
+        [
+          128,
+          25600
+        ],
+        [
+          896,
+          25600
+        ]
+      ],
+      "calls_per_step": 6,
+      "gpu_ms_per_step": 0.9199446000000462
+    },
+    {
+      "input_shapes": [
+        [
+          128,
+          896
+        ],
+        [
+          896,
+          25600
+        ],
+        [
+          128,
+          25600
+        ]
+      ],
+      "calls_per_step": 6,
+      "gpu_ms_per_step": 0.8623371999999581
+    },
+    {
+      "input_shapes": [
+        [
+          1024,
+          1480
+        ],
+        [
+          1480,
+          5120
+        ],
+        [
+          1024,
+          5120
+        ]
+      ],
+      "calls_per_step": 2,
+      "gpu_ms_per_step": 0.7969411999999749
+    }
+  ],
+  "top_mpd_forward": [
+    {
+      "input_shapes": [
+        [
+          8,
+          1024,
+          5,
+          37
+        ],
+        [
+          1024,
+          1024,
+          5,
+          1
+        ]
+      ],
+      "calls_per_step": 4,
+      "gpu_inclusive_ms_per_step": 2.3560008000000408
+    },
+    {
+      "input_shapes": [
+        [
+          8,
+          1024,
+          7,
+          23
+        ],
+        [
+          1024,
+          1024,
+          5,
+          1
+        ]
+      ],
+      "calls_per_step": 4,
+      "gpu_inclusive_ms_per_step": 2.332055999999997
+    },
+    {
+      "input_shapes": [
+        [
+          8,
+          1024,
+          10,
+          17
+        ],
+        [
+          1024,
+          1024,
+          5,
+          1
+        ]
+      ],
+      "calls_per_step": 4,
+      "gpu_inclusive_ms_per_step": 2.329329200000019
+    },
+    {
+      "input_shapes": [
+        [
+          8,
+          1024,
+          23,
+          7
+        ],
+        [
+          1024,
+          1024,
+          5,
+          1
+        ]
+      ],
+      "calls_per_step": 4,
+      "gpu_inclusive_ms_per_step": 2.287753400000004
+    },
+    {
+      "input_shapes": [
+        [
+          8,
+          1024,
+          15,
+          11
+        ],
+        [
+          1024,
+          1024,
+          5,
+          1
+        ]
+      ],
+      "calls_per_step": 4,
+      "gpu_inclusive_ms_per_step": 1.7239168000000398
+    },
+    {
+      "input_shapes": [
+        [
+          8,
+          1024,
+          53,
+          3
+        ],
+        [
+          1024,
+          1024,
+          5,
+          1
+        ]
+      ],
+      "calls_per_step": 4,
+      "gpu_inclusive_ms_per_step": 1.581408800000009
+    },
+    {
+      "input_shapes": [
+        [
+          8,
+          1024,
+          32,
+          5
+        ],
+        [
+          1024,
+          1024,
+          5,
+          1
+        ]
+      ],
+      "calls_per_step": 4,
+      "gpu_inclusive_ms_per_step": 1.5628568000000203
+    },
+    {
+      "input_shapes": [
+        [
+          8,
+          1024,
+          80,
+          2
+        ],
+        [
+          1024,
+          1024,
+          5,
+          1
+        ]
+      ],
+      "calls_per_step": 4,
+      "gpu_inclusive_ms_per_step": 1.548585399999944
+    },
+    {
+      "input_shapes": [
+        [
+          8,
+          512,
+          13,
+          37
+        ],
+        [
+          1024,
+          512,
+          5,
+          1
+        ]
+      ],
+      "calls_per_step": 4,
+      "gpu_inclusive_ms_per_step": 1.1513535999999993
+    },
+    {
+      "input_shapes": [
+        [
+          8,
+          512,
+          28,
+          17
+        ],
+        [
+          1024,
+          512,
+          5,
+          1
+        ]
+      ],
+      "calls_per_step": 4,
+      "gpu_inclusive_ms_per_step": 1.1371048000000636
+    },
+    {
+      "input_shapes": [
+        [
+          8,
+          512,
+          21,
+          23
+        ],
+        [
+          1024,
+          512,
+          5,
+          1
+        ]
+      ],
+      "calls_per_step": 4,
+      "gpu_inclusive_ms_per_step": 1.133201199999942
+    },
+    {
+      "input_shapes": [
+        [
+          8,
+          512,
+          44,
+          11
+        ],
+        [
+          1024,
+          512,
+          5,
+          1
+        ]
+      ],
+      "calls_per_step": 4,
+      "gpu_inclusive_ms_per_step": 1.1265693999999902
+    },
+    {
+      "input_shapes": [
+        [
+          8,
+          512,
+          68,
+          7
+        ],
+        [
+          1024,
+          512,
+          5,
+          1
+        ]
+      ],
+      "calls_per_step": 4,
+      "gpu_inclusive_ms_per_step": 1.1192812000000312
+    },
+    {
+      "input_shapes": [
+        [
+          8,
+          512,
+          159,
+          3
+        ],
+        [
+          1024,
+          512,
+          5,
+          1
+        ]
+      ],
+      "calls_per_step": 4,
+      "gpu_inclusive_ms_per_step": 0.8055220000000263
+    },
+    {
+      "input_shapes": [
+        [
+          8,
+          512,
+          238,
+          2
+        ],
+        [
+          1024,
+          512,
+          5,
+          1
+        ]
+      ],
+      "calls_per_step": 4,
+      "gpu_inclusive_ms_per_step": 0.7778255999999543
+    },
+    {
+      "input_shapes": [
+        [
+          8,
+          512,
+          95,
+          5
+        ],
+        [
+          1024,
+          512,
+          5,
+          1
+        ]
+      ],
+      "calls_per_step": 4,
+      "gpu_inclusive_ms_per_step": 0.7777931999999695
+    }
+  ],
+  "top_rocblas": [
+    {
+      "name": "Cijk_Ailk_Bljk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_16_1_WGM4",
+      "calls_per_step": 28,
+      "gpu_ms_per_step": 13.152340799999989
+    },
+    {
+      "name": "Cijk_Ailk_Bjlk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_16_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM1",
+      "calls_per_step": 25.2,
+      "gpu_ms_per_step": 8.14641000000003
+    },
+    {
+      "name": "Cijk_Ailk_Bljk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT8_16_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM4",
+      "calls_per_step": 32,
+      "gpu_ms_per_step": 7.362027399999898
+    },
+    {
+      "name": "Cijk_Alik_Bljk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT8_16_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM8",
+      "calls_per_step": 16,
+      "gpu_ms_per_step": 5.993580599999972
+    },
+    {
+      "name": "Cijk_Ailk_Bjlk_HHS_BH_MT128x128x8_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_16_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM4",
+      "calls_per_step": 21,
+      "gpu_ms_per_step": 4.0075839999998655
+    },
+    {
+      "name": "Cijk_Ailk_Bjlk_HHS_BH_MT128x128x8_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_16_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM1",
+      "calls_per_step": 32.6,
+      "gpu_ms_per_step": 3.818461200000145
+    },
+    {
+      "name": "Cijk_Alik_Bljk_HHS_BH_MT128x256x16_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_16_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_16_1_WGM4",
+      "calls_per_step": 33.2,
+      "gpu_ms_per_step": 3.347501200000121
+    },
+    {
+      "name": "Cijk_Alik_Bljk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT8_16_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM4",
+      "calls_per_step": 16,
+      "gpu_ms_per_step": 3.108014199999985
+    },
+    {
+      "name": "Cijk_Ailk_Bljk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_16_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM4",
+      "calls_per_step": 12,
+      "gpu_ms_per_step": 2.194514199999902
+    },
+    {
+      "name": "Cijk_Ailk_Bljk_HHS_BH_MT128x64x16_SN_AMAS3_BL1_BS1_EPS0_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU0_SUM0_SUS0_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_8_1_WGM8",
+      "calls_per_step": 20,
+      "gpu_ms_per_step": 1.5972498000001083
+    },
+    {
+      "name": "Cijk_Alik_Bljk_HHS_BH_MT128x128x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1030_IU2_K1_KLA_LDL2_LRVW8_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT8_8_USFGROn1_VAW2_VSn1_VW8_VWB8_WS32_WG16_16_1_WGM8",
+      "calls_per_step": 7.2,
+      "gpu_ms_per_step": 1.3853280000000727
+    },
+    {
+      "name": "Cijk_Ailk_Bljk_HHS_BH_MT64x32x16_SN_AMAS3_BL1_BS1_EPS1_GLVWA2_GLVWB2_GRVW2_GSU4_GSUAMB_ISA1030_IU2_K1_KLA_LDL2_LRVW2_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA1_SU32_SUM3_SUS128_SVW4_TT4_4_USFGROn1_VAW1_VSn1_VW2_VWB2_WS32_WG16_8_1_WGM8",
+      "calls_per_step": 12,
+      "gpu_ms_per_step": 1.286490399999918
+    }
+  ]
+}

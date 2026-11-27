@@ -1,0 +1,436 @@
+{
+  "schema": "v7_v62_dw_split_t_sweep",
+  "so_sha256": "90ac89e38efe08ebc4454b8756c8b24735c90a11ea9398761709596a73e64b4b",
+  "hip_source_sha256": "527706eba940aa9caed7a5ddeeeae32e27fd378e545a668d11546caa04f758ae",
+  "gpu": "AMD Radeon RX 6900 XT",
+  "torch": "2.11.0+rocm10.0.0",
+  "args": {
+    "channels": [
+      128
+    ],
+    "kernels": [
+      3,
+      7,
+      11
+    ],
+    "dilations": [
+      1
+    ],
+    "splits": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      16
+    ],
+    "samples": 3,
+    "iters": 12,
+    "output": "results/v7_split_t_c128_d1.json"
+  },
+  "timing": "same ctypes launcher and buffers; includes FP16 reduction; bracketed baseline",
+  "rows": [
+    {
+      "shape": [
+        8,
+        128,
+        128,
+        3200,
+        3,
+        1,
+        1
+      ],
+      "baseline_split_t": 4,
+      "baseline_ms_before": 0.13354000449180603,
+      "baseline_ms_after": 0.13352333505948386,
+      "baseline_ms": 0.13353166977564496,
+      "baseline_drift_fraction": -0.0001248272559643191,
+      "baseline_nrmse_fp32": 0.00020817223710708772,
+      "variants": [
+        {
+          "split_t": 4,
+          "partial_workgroups": 96,
+          "partial_bytes": 6291456,
+          "nrmse_fp32": 0.00020817223710708772,
+          "nrmse_v62": 0.0,
+          "finite": true,
+          "pass": true,
+          "ms": 0.13318999608357748
+        },
+        {
+          "split_t": 1,
+          "partial_workgroups": 24,
+          "partial_bytes": 1572864,
+          "nrmse_fp32": 0.0002081747888776316,
+          "nrmse_v62": 1.8451876813284257e-05,
+          "finite": true,
+          "pass": true,
+          "ms": 0.21274999777475992
+        },
+        {
+          "split_t": 2,
+          "partial_workgroups": 48,
+          "partial_bytes": 3145728,
+          "nrmse_fp32": 0.00020817405831105614,
+          "nrmse_v62": 1.6800103352651187e-05,
+          "finite": true,
+          "pass": true,
+          "ms": 0.157450000445048
+        },
+        {
+          "split_t": 3,
+          "partial_workgroups": 72,
+          "partial_bytes": 4718592,
+          "nrmse_fp32": 0.000208173358792595,
+          "nrmse_v62": 1.6508694460961764e-05,
+          "finite": true,
+          "pass": true,
+          "ms": 0.12583000461260477
+        },
+        {
+          "split_t": 5,
+          "partial_workgroups": 120,
+          "partial_bytes": 7864320,
+          "nrmse_fp32": 0.0002081728527180617,
+          "nrmse_v62": 1.2657195242446447e-05,
+          "finite": true,
+          "pass": true,
+          "ms": 0.12525332967440286
+        },
+        {
+          "split_t": 6,
+          "partial_workgroups": 144,
+          "partial_bytes": 9437184,
+          "nrmse_fp32": 0.00020817321321450725,
+          "nrmse_v62": 1.1414550063468837e-05,
+          "finite": true,
+          "pass": true,
+          "ms": 0.13979333639144897
+        },
+        {
+          "split_t": 8,
+          "partial_workgroups": 192,
+          "partial_bytes": 12582912,
+          "nrmse_fp32": 0.0002081726496064431,
+          "nrmse_v62": 1.3099957913186202e-05,
+          "finite": true,
+          "pass": true,
+          "ms": 0.14769666393597922
+        },
+        {
+          "split_t": 10,
+          "partial_workgroups": 240,
+          "partial_bytes": 15728640,
+          "nrmse_fp32": 0.0002081725681531719,
+          "nrmse_v62": 1.4449207141745422e-05,
+          "finite": true,
+          "pass": true,
+          "ms": 0.16866991917292276
+        },
+        {
+          "split_t": 12,
+          "partial_workgroups": 288,
+          "partial_bytes": 18874368,
+          "nrmse_fp32": 0.00020817245069207926,
+          "nrmse_v62": 1.1021438460851356e-05,
+          "finite": true,
+          "pass": true,
+          "ms": 0.18126332759857178
+        },
+        {
+          "split_t": 16,
+          "partial_workgroups": 384,
+          "partial_bytes": 25165824,
+          "nrmse_fp32": 0.00020817273559167688,
+          "nrmse_v62": 1.4326246634002861e-05,
+          "finite": true,
+          "pass": true,
+          "ms": 0.20478999614715576
+        }
+      ],
+      "best": {
+        "split_t": 5,
+        "partial_workgroups": 120,
+        "partial_bytes": 7864320,
+        "nrmse_fp32": 0.0002081728527180617,
+        "nrmse_v62": 1.2657195242446447e-05,
+        "finite": true,
+        "pass": true,
+        "ms": 0.12525332967440286
+      },
+      "best_speedup": 1.0660927747211328,
+      "best_saving_ms": 0.008278340101242093
+    },
+    {
+      "shape": [
+        8,
+        128,
+        128,
+        3200,
+        7,
+        1,
+        3
+      ],
+      "baseline_split_t": 2,
+      "baseline_ms_before": 0.23685000340143839,
+      "baseline_ms_after": 0.2580931584040324,
+      "baseline_ms": 0.2474715809027354,
+      "baseline_drift_fraction": 0.08969033015629255,
+      "baseline_nrmse_fp32": 0.00020803800620015602,
+      "variants": [
+        {
+          "split_t": 2,
+          "partial_workgroups": 112,
+          "partial_bytes": 7340032,
+          "nrmse_fp32": 0.00020803800620015602,
+          "nrmse_v62": 0.0,
+          "finite": true,
+          "pass": true,
+          "ms": 0.23674333095550537
+        },
+        {
+          "split_t": 1,
+          "partial_workgroups": 56,
+          "partial_bytes": 3670016,
+          "nrmse_fp32": 0.00020803877170849535,
+          "nrmse_v62": 1.5565381550620316e-05,
+          "finite": true,
+          "pass": true,
+          "ms": 0.29740991195042926
+        },
+        {
+          "split_t": 3,
+          "partial_workgroups": 168,
+          "partial_bytes": 11010048,
+          "nrmse_fp32": 0.0002080386730309073,
+          "nrmse_v62": 1.3064146787906575e-05,
+          "finite": true,
+          "pass": true,
+          "ms": 0.25968658924102783
+        },
+        {
+          "split_t": 4,
+          "partial_workgroups": 224,
+          "partial_bytes": 14680064,
+          "nrmse_fp32": 0.0002080379276088901,
+          "nrmse_v62": 1.026940360628919e-05,
+          "finite": true,
+          "pass": true,
+          "ms": 0.28630999724070233
+        },
+        {
+          "split_t": 5,
+          "partial_workgroups": 280,
+          "partial_bytes": 18350080,
+          "nrmse_fp32": 0.00020803806028228146,
+          "nrmse_v62": 1.5673387531134614e-05,
+          "finite": true,
+          "pass": true,
+          "ms": 0.30870650211970013
+        },
+        {
+          "split_t": 6,
+          "partial_workgroups": 336,
+          "partial_bytes": 22020096,
+          "nrmse_fp32": 0.00020803785239860293,
+          "nrmse_v62": 1.3645268339561179e-05,
+          "finite": true,
+          "pass": true,
+          "ms": 0.32500650485356647
+        },
+        {
+          "split_t": 8,
+          "partial_workgroups": 448,
+          "partial_bytes": 29360128,
+          "nrmse_fp32": 0.00020803776630675465,
+          "nrmse_v62": 1.4280222817088524e-05,
+          "finite": true,
+          "pass": true,
+          "ms": 0.35681315263112384
+        },
+        {
+          "split_t": 10,
+          "partial_workgroups": 560,
+          "partial_bytes": 36700160,
+          "nrmse_fp32": 0.0002080382559485056,
+          "nrmse_v62": 1.4889783359883189e-05,
+          "finite": true,
+          "pass": true,
+          "ms": 0.4165331522623698
+        },
+        {
+          "split_t": 12,
+          "partial_workgroups": 672,
+          "partial_bytes": 44040192,
+          "nrmse_fp32": 0.000208037911748728,
+          "nrmse_v62": 1.490586405211065e-05,
+          "finite": true,
+          "pass": true,
+          "ms": 0.4547831614812215
+        },
+        {
+          "split_t": 16,
+          "partial_workgroups": 896,
+          "partial_bytes": 58720256,
+          "nrmse_fp32": 0.00020803825341506748,
+          "nrmse_v62": 1.4269091298590268e-05,
+          "finite": true,
+          "pass": true,
+          "ms": 0.5475030740102133
+        }
+      ],
+      "best": {
+        "split_t": 2,
+        "partial_workgroups": 112,
+        "partial_bytes": 7340032,
+        "nrmse_fp32": 0.00020803800620015602,
+        "nrmse_v62": 0.0,
+        "finite": true,
+        "pass": true,
+        "ms": 0.23674333095550537
+      },
+      "best_speedup": 1.0453159542189865,
+      "best_saving_ms": 0.01072824994723004
+    },
+    {
+      "shape": [
+        8,
+        128,
+        128,
+        3200,
+        11,
+        1,
+        5
+      ],
+      "baseline_split_t": 2,
+      "baseline_ms_before": 0.40006983280181885,
+      "baseline_ms_after": 0.40632323424021405,
+      "baseline_ms": 0.4031965335210165,
+      "baseline_drift_fraction": 0.01563077474400057,
+      "baseline_nrmse_fp32": 0.00020744040222136882,
+      "variants": [
+        {
+          "split_t": 2,
+          "partial_workgroups": 176,
+          "partial_bytes": 11534336,
+          "nrmse_fp32": 0.00020744040222136882,
+          "nrmse_v62": 0.0,
+          "finite": true,
+          "pass": true,
+          "ms": 0.40737640857696533
+        },
+        {
+          "split_t": 1,
+          "partial_workgroups": 88,
+          "partial_bytes": 5767168,
+          "nrmse_fp32": 0.00020744057622550414,
+          "nrmse_v62": 1.7523313098230554e-05,
+          "finite": true,
+          "pass": true,
+          "ms": 0.42417649428049725
+        },
+        {
+          "split_t": 3,
+          "partial_workgroups": 264,
+          "partial_bytes": 17301504,
+          "nrmse_fp32": 0.000207439732060315,
+          "nrmse_v62": 1.5770045067875765e-05,
+          "finite": true,
+          "pass": true,
+          "ms": 0.4211164315541585
+        },
+        {
+          "split_t": 4,
+          "partial_workgroups": 352,
+          "partial_bytes": 23068672,
+          "nrmse_fp32": 0.0002074397107574824,
+          "nrmse_v62": 1.8260538971895297e-05,
+          "finite": true,
+          "pass": true,
+          "ms": 0.45152898629506427
+        },
+        {
+          "split_t": 5,
+          "partial_workgroups": 440,
+          "partial_bytes": 28835840,
+          "nrmse_fp32": 0.00020743945075165683,
+          "nrmse_v62": 1.6839740781857482e-05,
+          "finite": true,
+          "pass": true,
+          "ms": 0.4833565950393677
+        },
+        {
+          "split_t": 6,
+          "partial_workgroups": 528,
+          "partial_bytes": 34603008,
+          "nrmse_fp32": 0.00020743971526654856,
+          "nrmse_v62": 1.5666879924394733e-05,
+          "finite": true,
+          "pass": true,
+          "ms": 0.5056731700897217
+        },
+        {
+          "split_t": 8,
+          "partial_workgroups": 704,
+          "partial_bytes": 46137344,
+          "nrmse_fp32": 0.00020743875037553195,
+          "nrmse_v62": 1.6189626181648163e-05,
+          "finite": true,
+          "pass": true,
+          "ms": 0.5724897384643555
+        },
+        {
+          "split_t": 10,
+          "partial_workgroups": 880,
+          "partial_bytes": 57671680,
+          "nrmse_fp32": 0.00020743984298939535,
+          "nrmse_v62": 1.6620319606087435e-05,
+          "finite": true,
+          "pass": true,
+          "ms": 0.6515165170033773
+        },
+        {
+          "split_t": 12,
+          "partial_workgroups": 1056,
+          "partial_bytes": 69206016,
+          "nrmse_fp32": 0.00020744001771764,
+          "nrmse_v62": 1.8052496861997657e-05,
+          "finite": true,
+          "pass": true,
+          "ms": 0.7266731262207031
+        },
+        {
+          "split_t": 16,
+          "partial_workgroups": 1408,
+          "partial_bytes": 92274688,
+          "nrmse_fp32": 0.00020743900487507237,
+          "nrmse_v62": 1.5775671082856725e-05,
+          "finite": true,
+          "pass": true,
+          "ms": 0.9010864098866781
+        }
+      ],
+      "best": {
+        "split_t": 2,
+        "partial_workgroups": 176,
+        "partial_bytes": 11534336,
+        "nrmse_fp32": 0.00020744040222136882,
+        "nrmse_v62": 0.0,
+        "finite": true,
+        "pass": true,
+        "ms": 0.40737640857696533
+      },
+      "best_speedup": 0.9897395259815122,
+      "best_saving_ms": -0.004179875055948856
+    }
+  ],
+  "skipped": [],
+  "complete": true,
+  "wall_s": 0.817749255002127,
+  "all_variants_pass": true,
+  "estimated_resblock_saving_ms_per_step": 0.07602636019388853
+}

@@ -1,0 +1,309 @@
+{
+  "cases_requested": [
+    {
+      "family": "mpd",
+      "b": 8,
+      "ci": 512,
+      "co": 1024,
+      "h": 238,
+      "q": 2,
+      "k": 5,
+      "d": 1,
+      "s": 3,
+      "upstream_stride": 27
+    },
+    {
+      "family": "mpd",
+      "b": 8,
+      "ci": 512,
+      "co": 1024,
+      "h": 159,
+      "q": 3,
+      "k": 5,
+      "d": 1,
+      "s": 3,
+      "upstream_stride": 27
+    },
+    {
+      "family": "mpd",
+      "b": 8,
+      "ci": 512,
+      "co": 1024,
+      "h": 95,
+      "q": 5,
+      "k": 5,
+      "d": 1,
+      "s": 3,
+      "upstream_stride": 27
+    },
+    {
+      "family": "mpd",
+      "b": 8,
+      "ci": 512,
+      "co": 1024,
+      "h": 68,
+      "q": 7,
+      "k": 5,
+      "d": 1,
+      "s": 3,
+      "upstream_stride": 27
+    },
+    {
+      "family": "mpd",
+      "b": 8,
+      "ci": 512,
+      "co": 1024,
+      "h": 44,
+      "q": 11,
+      "k": 5,
+      "d": 1,
+      "s": 3,
+      "upstream_stride": 27
+    },
+    {
+      "family": "mpd",
+      "b": 8,
+      "ci": 512,
+      "co": 1024,
+      "h": 28,
+      "q": 17,
+      "k": 5,
+      "d": 1,
+      "s": 3,
+      "upstream_stride": 27
+    },
+    {
+      "family": "mpd",
+      "b": 8,
+      "ci": 512,
+      "co": 1024,
+      "h": 21,
+      "q": 23,
+      "k": 5,
+      "d": 1,
+      "s": 3,
+      "upstream_stride": 27
+    },
+    {
+      "family": "mpd",
+      "b": 8,
+      "ci": 512,
+      "co": 1024,
+      "h": 13,
+      "q": 37,
+      "k": 5,
+      "d": 1,
+      "s": 3,
+      "upstream_stride": 27
+    }
+  ],
+  "phases": {
+    "tune": {
+      "rc": 0,
+      "log": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/results/v7_tunable_mpd512_full/tune.log"
+    },
+    "replay": {
+      "rc": 0,
+      "log": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/results/v7_tunable_mpd512_full/replay.log"
+    }
+  },
+  "csv": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/results/v7_tunable_mpd512_full/selected.csv",
+  "candidate_screen": {
+    "comparison": "elementwise allclose against the default Half GEMM output",
+    "enabled": true,
+    "atol": 0.001,
+    "rtol": 0.001,
+    "default_atol": 1e-05,
+    "default_rtol": 1e-05,
+    "explicitly_broadened": true,
+    "purpose": "candidate search only; broader explicit screening admits Half last-bit rounding differences",
+    "compute_dtype_unchanged": "FP32 accumulation with Half inputs/outputs",
+    "final_fp32_convolution_nrmse_limit": 0.002,
+    "official_mpd_dstep_nrmse_limit": 0.0007,
+    "mpd_gate_executed_by_this_bench": false
+  },
+  "tuning_log_summary": {
+    "groups": [
+      {
+        "op": "GemmTunableOp_Half_NN",
+        "signature": "nn_1280_1024_2560_ld_1280_2560_1280",
+        "registered": 817,
+        "unsupported": 493,
+        "slow_skipped": 302,
+        "numerics_rejected": 0,
+        "numerics_passed": 22
+      },
+      {
+        "op": "GemmTunableOp_Half_NT",
+        "signature": "nt_1280_2560_1024_ld_1280_2560_1280",
+        "registered": 817,
+        "unsupported": 673,
+        "slow_skipped": 127,
+        "numerics_rejected": 0,
+        "numerics_passed": 17
+      },
+      {
+        "op": "GemmTunableOp_Half_TN",
+        "signature": "tn_2560_1024_1280_ld_1280_1280_2560",
+        "registered": 817,
+        "unsupported": 578,
+        "slow_skipped": 228,
+        "numerics_rejected": 0,
+        "numerics_passed": 11
+      },
+      {
+        "op": "GemmTunableOp_Half_NN",
+        "signature": "nn_1272_1024_2560_ld_1272_2560_1272",
+        "registered": 817,
+        "unsupported": 493,
+        "slow_skipped": 237,
+        "numerics_rejected": 0,
+        "numerics_passed": 87
+      },
+      {
+        "op": "GemmTunableOp_Half_NT",
+        "signature": "nt_1272_2560_1024_ld_1272_2560_1272",
+        "registered": 817,
+        "unsupported": 673,
+        "slow_skipped": 107,
+        "numerics_rejected": 0,
+        "numerics_passed": 37
+      },
+      {
+        "op": "GemmTunableOp_Half_TN",
+        "signature": "tn_2560_1024_1272_ld_1272_1272_2560",
+        "registered": 817,
+        "unsupported": 578,
+        "slow_skipped": 215,
+        "numerics_rejected": 0,
+        "numerics_passed": 24
+      },
+      {
+        "op": "GemmTunableOp_Half_NN",
+        "signature": "nn_1288_1024_2560_ld_1288_2560_1288",
+        "registered": 817,
+        "unsupported": 493,
+        "slow_skipped": 261,
+        "numerics_rejected": 0,
+        "numerics_passed": 63
+      },
+      {
+        "op": "GemmTunableOp_Half_NT",
+        "signature": "nt_1288_2560_1024_ld_1288_2560_1288",
+        "registered": 817,
+        "unsupported": 673,
+        "slow_skipped": 90,
+        "numerics_rejected": 0,
+        "numerics_passed": 54
+      },
+      {
+        "op": "GemmTunableOp_Half_TN",
+        "signature": "tn_2560_1024_1288_ld_1288_1288_2560",
+        "registered": 817,
+        "unsupported": 578,
+        "slow_skipped": 215,
+        "numerics_rejected": 0,
+        "numerics_passed": 24
+      },
+      {
+        "op": "GemmTunableOp_Half_NN",
+        "signature": "nn_1320_1024_2560_ld_1320_2560_1320",
+        "registered": 817,
+        "unsupported": 493,
+        "slow_skipped": 259,
+        "numerics_rejected": 0,
+        "numerics_passed": 65
+      },
+      {
+        "op": "GemmTunableOp_Half_NT",
+        "signature": "nt_1320_2560_1024_ld_1320_2560_1320",
+        "registered": 817,
+        "unsupported": 673,
+        "slow_skipped": 125,
+        "numerics_rejected": 0,
+        "numerics_passed": 19
+      },
+      {
+        "op": "GemmTunableOp_Half_TN",
+        "signature": "tn_2560_1024_1320_ld_1320_1320_2560",
+        "registered": 817,
+        "unsupported": 578,
+        "slow_skipped": 215,
+        "numerics_rejected": 0,
+        "numerics_passed": 24
+      },
+      {
+        "op": "GemmTunableOp_Half_NN",
+        "signature": "nn_1360_1024_2560_ld_1360_2560_1360",
+        "registered": 817,
+        "unsupported": 493,
+        "slow_skipped": 260,
+        "numerics_rejected": 0,
+        "numerics_passed": 64
+      },
+      {
+        "op": "GemmTunableOp_Half_NT",
+        "signature": "nt_1360_2560_1024_ld_1360_2560_1360",
+        "registered": 817,
+        "unsupported": 673,
+        "slow_skipped": 91,
+        "numerics_rejected": 0,
+        "numerics_passed": 53
+      },
+      {
+        "op": "GemmTunableOp_Half_TN",
+        "signature": "tn_2560_1024_1360_ld_1360_1360_2560",
+        "registered": 817,
+        "unsupported": 578,
+        "slow_skipped": 209,
+        "numerics_rejected": 0,
+        "numerics_passed": 30
+      },
+      {
+        "op": "GemmTunableOp_Half_NN",
+        "signature": "nn_1480_1024_2560_ld_1480_2560_1480",
+        "registered": 817,
+        "unsupported": 493,
+        "slow_skipped": 247,
+        "numerics_rejected": 0,
+        "numerics_passed": 77
+      },
+      {
+        "op": "GemmTunableOp_Half_NT",
+        "signature": "nt_1480_2560_1024_ld_1480_2560_1480",
+        "registered": 817,
+        "unsupported": 673,
+        "slow_skipped": 104,
+        "numerics_rejected": 0,
+        "numerics_passed": 40
+      },
+      {
+        "op": "GemmTunableOp_Half_TN",
+        "signature": "tn_2560_1024_1480_ld_1480_1480_2560",
+        "registered": 817,
+        "unsupported": 578,
+        "slow_skipped": 216,
+        "numerics_rejected": 0,
+        "numerics_passed": 23
+      }
+    ],
+    "verbose_candidate_log_available": true,
+    "candidate_screen": {
+      "comparison": "elementwise allclose against the default Half GEMM output",
+      "enabled": true,
+      "atol": 0.001,
+      "rtol": 0.001,
+      "default_atol": 1e-05,
+      "default_rtol": 1e-05,
+      "explicitly_broadened": true,
+      "purpose": "candidate search only; broader explicit screening admits Half last-bit rounding differences",
+      "compute_dtype_unchanged": "FP32 accumulation with Half inputs/outputs",
+      "final_fp32_convolution_nrmse_limit": 0.002,
+      "official_mpd_dstep_nrmse_limit": 0.0007,
+      "mpd_gate_executed_by_this_bench": false
+    },
+    "note": "Numerical rejection under allclose atol=0.001, rtol=0.001 is not evidence of no faster FP32-compute solution. Candidate screening is separate from unchanged final convolution/MPD gates."
+  },
+  "csv_unchanged_after_replay": true,
+  "replay_untuned_rows": []
+}

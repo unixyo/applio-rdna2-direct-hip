@@ -1,0 +1,357 @@
+{
+  "torch": "2.11.0+rocm10.0.0",
+  "device": "AMD Radeon RX 6900 XT",
+  "args": {
+    "family": "c1d",
+    "periods": "2,3,5,7,11,17,23,37",
+    "ci": 256,
+    "co": 256,
+    "batch": 8,
+    "kernel": 11,
+    "stride": 1,
+    "dilation": 1,
+    "length": 1600,
+    "height": null,
+    "directions": "fwd,dx,dw,bwd",
+    "no_bias": false,
+    "warmup": 10,
+    "samples": 4,
+    "iters": 12,
+    "output": "results/v7_layout_c256k11.json"
+  },
+  "sources": {
+    "src/v7_gemm_layout.hip": "4216e6898dce5a4e6f14816422e1f8ed3f16ddb2ca5335a306d84da6ed302f2d",
+    "src/v7_gemm_layout_cpp.h": "8497de5ad289a5a3d1eff26320c4e28ff207772fedb3304c8b7bcd78feabeb03",
+    "src/rdna2_applio_full.hip": "190e96a1f38a79fb73d72d6c3a989487d03c951d157598e1ce9946b70e5d147d",
+    "src/applio_hip_cpp.cpp": "42d214c46ac0462962e795879a2367a4aadf952e7b260fbf2a9440fe8467395e",
+    "src/librdna2_applio_full.so": "81933e39c2db39f5fb10fbd9d467370fcda42e2a0777bdfe124ca36b6256935d",
+    "src/applio_hip_cpp.cpython-312-x86_64-linux-gnu.so": "a3f622bfb16d9cb1defadd1a7c1482e09ca6d6717474ca200438dae26ecdb2a8"
+  },
+  "timing": "GPU events around full allocating C++ calls; alternating AB/BA samples",
+  "cases": [
+    {
+      "family": "c1d",
+      "period": 1,
+      "input": [
+        8,
+        256,
+        1600
+      ],
+      "weight": [
+        256,
+        256,
+        11
+      ],
+      "output": [
+        8,
+        256,
+        1600
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 5,
+      "direction": "fwd",
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.0002950974566785754,
+          "candidate_fp32_nrmse": 0.0002950974566785754,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "baseline_ms": 0.5107735395431519,
+      "candidate_ms": 0.7390359242757162,
+      "speedup": 0.6911349269573461,
+      "saved_ms": -0.22826238473256433,
+      "paired_speedup_median": 0.6992865497579196,
+      "baseline_range_ms": [
+        0.5101456642150879,
+        0.5420330762863159
+      ],
+      "candidate_range_ms": [
+        0.7295863628387451,
+        0.7589454650878906
+      ],
+      "pairs": [
+        {
+          "baseline": 0.5101456642150879,
+          "candidate": 0.7295863628387451,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.73065718015035,
+          "baseline": 0.5109830697377523,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.5105640093485514,
+          "candidate": 0.7474146684010824,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.7589454650878906,
+          "baseline": 0.5420330762863159,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c1d",
+      "period": 1,
+      "input": [
+        8,
+        256,
+        1600
+      ],
+      "weight": [
+        256,
+        256,
+        11
+      ],
+      "output": [
+        8,
+        256,
+        1600
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 5,
+      "direction": "dx",
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.00029365532964330384,
+          "candidate_fp32_nrmse": 0.00029365532964330384,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "baseline_ms": 0.564362625281016,
+      "candidate_ms": 0.6502924958864849,
+      "speedup": 0.8678596613846382,
+      "saved_ms": -0.08592987060546886,
+      "paired_speedup_median": 0.8651472252699307,
+      "baseline_range_ms": [
+        0.530150572458903,
+        0.588095506032308
+      ],
+      "candidate_range_ms": [
+        0.622750480969747,
+        0.6710996627807617
+      ],
+      "pairs": [
+        {
+          "baseline": 0.530150572458903,
+          "candidate": 0.622750480969747,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.6353479226430258,
+          "baseline": 0.560627261797587,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.568097988764445,
+          "candidate": 0.6652370691299438,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.6710996627807617,
+          "baseline": 0.588095506032308,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c1d",
+      "period": 1,
+      "input": [
+        8,
+        256,
+        1600
+      ],
+      "weight": [
+        256,
+        256,
+        11
+      ],
+      "output": [
+        8,
+        256,
+        1600
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 5,
+      "direction": "dw",
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.00020658000614415413,
+          "candidate_fp32_nrmse": 0.00020658000614415413,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "baseline_ms": 0.7600162426630657,
+      "candidate_ms": 0.7591395775477092,
+      "speedup": 1.0011548141360096,
+      "saved_ms": 0.0008766651153564453,
+      "paired_speedup_median": 0.9991717437517804,
+      "baseline_range_ms": [
+        0.7119961579640707,
+        0.7838129202524821
+      ],
+      "candidate_range_ms": [
+        0.7279829184214274,
+        0.7776729265848795
+      ],
+      "pairs": [
+        {
+          "baseline": 0.7119961579640707,
+          "candidate": 0.7279829184214274,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.7491395473480225,
+          "baseline": 0.7582395871480306,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.7617928981781006,
+          "candidate": 0.7691396077473959,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.7776729265848795,
+          "baseline": 0.7838129202524821,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c1d",
+      "period": 1,
+      "input": [
+        8,
+        256,
+        1600
+      ],
+      "weight": [
+        256,
+        256,
+        11
+      ],
+      "output": [
+        8,
+        256,
+        1600
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 5,
+      "direction": "bwd",
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.00029365532964330384,
+          "candidate_fp32_nrmse": 0.00029365532964330384,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        },
+        {
+          "baseline_fp32_nrmse": 0.00020658000614415413,
+          "candidate_fp32_nrmse": 0.00020658000614415413,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        },
+        {
+          "baseline_fp32_nrmse": 0.00020177313288128433,
+          "candidate_fp32_nrmse": 0.00020177313288128433,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "baseline_ms": 1.3923741976420083,
+      "candidate_ms": 1.4827687740325928,
+      "speedup": 0.9390366333755842,
+      "saved_ms": -0.09039457639058446,
+      "paired_speedup_median": 0.9394123893183121,
+      "baseline_range_ms": [
+        1.3892018000284831,
+        1.3974226315816243
+      ],
+      "candidate_range_ms": [
+        1.479789098103841,
+        1.4860782623291016
+      ],
+      "pairs": [
+        {
+          "baseline": 1.3974226315816243,
+          "candidate": 1.4860782623291016,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 1.4829716682434082,
+          "baseline": 1.3917425473531086,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 1.3930058479309082,
+          "candidate": 1.479789098103841,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 1.4825658798217773,
+          "baseline": 1.3892018000284831,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    }
+  ]
+}

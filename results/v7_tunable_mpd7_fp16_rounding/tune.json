@@ -1,0 +1,139 @@
+{
+  "phase": "tune",
+  "torch": "2.11.0+rocm10.0.0",
+  "hip": "7.15.26333",
+  "device": "AMD Radeon RX 6900 XT",
+  "cases": [
+    {
+      "family": "mpd",
+      "b": 8,
+      "ci": 1024,
+      "co": 1024,
+      "h": 23,
+      "q": 7,
+      "k": 5,
+      "d": 1,
+      "direction": "fwd",
+      "tuning_wall_s": 4.066039359997376,
+      "solutions_added": [
+        [
+          "GemmTunableOp_Half_NN",
+          "nn_1288_1024_5120_ld_1288_5120_1288",
+          "Gemm_Rocblas_-1086328791",
+          0.45783984431853675
+        ]
+      ]
+    },
+    {
+      "family": "mpd",
+      "b": 8,
+      "ci": 1024,
+      "co": 1024,
+      "h": 23,
+      "q": 7,
+      "k": 5,
+      "d": 1,
+      "direction": "dx",
+      "tuning_wall_s": 1.8540347829984967,
+      "solutions_added": [
+        [
+          "GemmTunableOp_Half_NT",
+          "nt_1288_5120_1024_ld_1288_5120_1288",
+          "Default",
+          0.3621294078501788
+        ]
+      ]
+    },
+    {
+      "family": "mpd",
+      "b": 8,
+      "ci": 1024,
+      "co": 1024,
+      "h": 23,
+      "q": 7,
+      "k": 5,
+      "d": 1,
+      "direction": "dw",
+      "tuning_wall_s": 3.0478515699942363,
+      "solutions_added": [
+        [
+          "GemmTunableOp_Half_TN",
+          "tn_5120_1024_1288_ld_1288_1288_5120",
+          "Default",
+          0.37152929341091817
+        ]
+      ]
+    }
+  ],
+  "comparison": "same existing full allocating CPP call; TunableOp off versus on",
+  "numerical_check": {
+    "enabled": true,
+    "atol": 0.001,
+    "rtol": 0.001
+  },
+  "rotating_buffer": 0,
+  "hipblaslt_enabled": false,
+  "compute_contract": "Half input/output; installed GemmRocblas.h Half compute_type=f32",
+  "validators": [
+    [
+      "PT_VERSION",
+      "2.11.0"
+    ],
+    [
+      "HIP_VERSION",
+      "715"
+    ],
+    [
+      "HIPBLASLT_VERSION",
+      "100401-8d1ae90e"
+    ],
+    [
+      "GCN_ARCH_NAME",
+      "gfx1030"
+    ],
+    [
+      "ROCBLAS_VERSION",
+      "5.6.0.8d1ae90e"
+    ]
+  ],
+  "source_sha256": {
+    "src/applio_autograd_cpp.h": "b97be458b1eee6c72893af5a72b7c8f44f99640d442a96527270c9062965abff",
+    "src/applio_cast_fusion.py": "deb61ec0757137589e9cb38fd75eecb93aab2872cc70c1fd5d591b0aa6ead36c",
+    "src/applio_cast_fusion_cpp.h": "56343834934e498ddd5467fb5adde37c11ef9de3128072ad9da8e57173e197fe",
+    "src/applio_hip_cpp.cpp": "7ac5b57ef9bb99a01e143fd69468bc887060b47c6e2826fe68f35d26fcb9fde7",
+    "src/applio_hip_cpp.cpython-312-x86_64-linux-gnu.so": "02b0bfe95760b87570a1fd92dc58754924c0e1af1e38b4ca7ff8af9d48947f84",
+    "src/applio_hip_hook.py": "37afd4e0a54949ea2ae712538461a854b6afa43f9f7944b0d1ad0b05eaf8d95e",
+    "src/hip_inject/sitecustomize.py": "96a7aed06240b6a060c4e264caf4d3f542630e76cd392d7bd3c9b9721b4b3975",
+    "src/librdna2_applio_full.so": "e9383eaf79b5a8e13af1f39e4e97f74c389bf0a429bd19152896c675c56f5101",
+    "src/rdna2_applio_full.hip": "a6da0965faea6cd5f6cfdd49c8999a044dfd49b56bd4a8a9001f898b2cda4cc5",
+    "src/rdna2_cast_fusion.hip": "7166b345789eb5540030a265f3e7b58bd8135d16934bf0b3d4d9af9dbda54ae9",
+    "src/v7_dw_multir.hip": "488c0375d4b1495149a3f7ab505ad928e60a234ac5b52f582755defb04e8cf79",
+    "src/v7_gemm_layout.hip": "4216e6898dce5a4e6f14816422e1f8ed3f16ddb2ca5335a306d84da6ed302f2d",
+    "src/v7_gemm_layout_cpp.h": "8497de5ad289a5a3d1eff26320c4e28ff207772fedb3304c8b7bcd78feabeb03",
+    "src/v7_gemm_padded.hip": "6c627b5607fc5f9a562d3d7a3066ebbe5b959ef17f64313ac52da10da5e7ed72",
+    "src/v7_gemm_padded_cpp.h": "be6df6b974f6b00eb5ca294faccbf260dd734f08e9b8d459dc3fb98cbe3fc30a",
+    "src/v7_gemm_split_cpp.h": "142b22954648702680a875ed6ef797f060e7b4d216c5d4ca6807af02e1ccf9b8",
+    "src/v7_implicit.hip": "bb3f8f271d6f518b9551465d6fe0ec865bf0dd460076e8d4096ebbc49f46e034",
+    "src/v7_implicit_packedx.hip": "c5244290e4fd8e60c7fdd2ec20a3dbc2746ea66c10a55161a28340c4dbb7f82d"
+  },
+  "selected_results": [
+    [
+      "GemmTunableOp_Half_TN",
+      "tn_5120_1024_1288_ld_1288_1288_5120",
+      "Default",
+      0.37152929341091817
+    ],
+    [
+      "GemmTunableOp_Half_NT",
+      "nt_1288_5120_1024_ld_1288_5120_1288",
+      "Default",
+      0.3621294078501788
+    ],
+    [
+      "GemmTunableOp_Half_NN",
+      "nn_1288_1024_5120_ld_1288_5120_1288",
+      "Gemm_Rocblas_-1086328791",
+      0.45783984431853675
+    ]
+  ]
+}

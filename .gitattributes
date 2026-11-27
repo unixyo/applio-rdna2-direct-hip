@@ -1,0 +1,2 @@
+# Preserve the intentionally rejected CRLF CSV fixture byte-for-byte.
+results/v7_tunable_mpd2/selected_crlf_rejected.csv -text whitespace=cr-at-eol

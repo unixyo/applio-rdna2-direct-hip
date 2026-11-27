@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "torch": "2.11.0+rocm10.0.0",
+  "device": "AMD Radeon RX 6900 XT",
+  "APPLIO_HIP_IMPLICIT": "1",
+  "sha256": {
+    "src/v7_implicit.hip": "bb3f8f271d6f518b9551465d6fe0ec865bf0dd460076e8d4096ebbc49f46e034",
+    "src/applio_hip_cpp.cpp": "5464748e96b98c7c5620e29bbbf847716749524cbb966410a1872747bf706573",
+    "src/librdna2_applio_full.so": "e9383eaf79b5a8e13af1f39e4e97f74c389bf0a429bd19152896c675c56f5101",
+    "src/applio_hip_cpp.cpython-312-x86_64-linux-gnu.so": "0e0f826a36d9bf95ceab45cf1cd76f53f5d9c78be6d730cf7bfa4d4820408b70"
+  },
+  "cases": [
+    {
+      "shape": [
+        8,
+        32,
+        12800
+      ],
+      "kernel": 7,
+      "dilation": 3,
+      "implicit_variant": 3,
+      "x_storage_offset": 1,
+      "dy_storage_offset": 1,
+      "x_pointer_mod16": 2,
+      "dy_pointer_mod16": 2,
+      "fwd_bitwise_aligned": true,
+      "dx_bitwise_aligned": true,
+      "fwd_fp32_nrmse": 0.0002075585806544032,
+      "dx_fp32_nrmse": 0.00020744039465286275,
+      "finite": true
+    },
+    {
+      "shape": [
+        8,
+        128,
+        3200
+      ],
+      "kernel": 3,
+      "dilation": 5,
+      "implicit_variant": 1,
+      "x_storage_offset": 1,
+      "dy_storage_offset": 1,
+      "x_pointer_mod16": 2,
+      "dy_pointer_mod16": 2,
+      "fwd_bitwise_aligned": true,
+      "dx_bitwise_aligned": true,
+      "fwd_fp32_nrmse": 0.00020747244722353543,
+      "dx_fp32_nrmse": 0.00020751371948562133,
+      "finite": true
+    }
+  ]
+}

@@ -1,0 +1,421 @@
+{
+  "baseline_csv": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/src/tuning/gfx1030_torch211_rocblas56.csv",
+  "baseline_sha256": "eabec977d2158186a6332161f521561bb8526ea06dcade1220570be483be86ce",
+  "cases_requested": [
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 2,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 80,
+      "Q": 2,
+      "transformed_N": 320,
+      "direction": "fwd",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_320_1024_1024_B_8_ld_320_1024_320"
+      ]
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 2,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 80,
+      "Q": 2,
+      "transformed_N": 320,
+      "direction": "dx",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_320_1024_1024_B_8_ld_320_1024_320"
+      ]
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 2,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 80,
+      "Q": 2,
+      "transformed_N": 320,
+      "direction": "dw",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_320_B_8_ld_320_320_1024"
+      ]
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 3,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 53,
+      "Q": 3,
+      "transformed_N": 336,
+      "direction": "fwd",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_336_1024_1024_B_8_ld_336_1024_336"
+      ]
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 3,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 53,
+      "Q": 3,
+      "transformed_N": 336,
+      "direction": "dx",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_336_1024_1024_B_8_ld_336_1024_336"
+      ]
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 3,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 53,
+      "Q": 3,
+      "transformed_N": 336,
+      "direction": "dw",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_336_B_8_ld_336_336_1024"
+      ]
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 5,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 32,
+      "Q": 5,
+      "transformed_N": 320,
+      "direction": "fwd",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_320_1024_1024_B_8_ld_320_1024_320"
+      ]
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 5,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 32,
+      "Q": 5,
+      "transformed_N": 320,
+      "direction": "dx",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_320_1024_1024_B_8_ld_320_1024_320"
+      ]
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 5,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 32,
+      "Q": 5,
+      "transformed_N": 320,
+      "direction": "dw",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_320_B_8_ld_320_320_1024"
+      ]
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 7,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 23,
+      "Q": 7,
+      "transformed_N": 336,
+      "direction": "fwd",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_336_1024_1024_B_8_ld_336_1024_336"
+      ]
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 7,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 23,
+      "Q": 7,
+      "transformed_N": 336,
+      "direction": "dx",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_336_1024_1024_B_8_ld_336_1024_336"
+      ]
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 7,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 23,
+      "Q": 7,
+      "transformed_N": 336,
+      "direction": "dw",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_336_B_8_ld_336_336_1024"
+      ]
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 11,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 15,
+      "Q": 11,
+      "transformed_N": 352,
+      "direction": "fwd",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_352_1024_1024_B_8_ld_352_1024_352"
+      ]
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 11,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 15,
+      "Q": 11,
+      "transformed_N": 352,
+      "direction": "dx",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_352_1024_1024_B_8_ld_352_1024_352"
+      ]
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 11,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 15,
+      "Q": 11,
+      "transformed_N": 352,
+      "direction": "dw",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_352_B_8_ld_352_352_1024"
+      ]
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 17,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 10,
+      "Q": 17,
+      "transformed_N": 408,
+      "direction": "fwd",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_408_1024_1024_B_8_ld_408_1024_408"
+      ]
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 17,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 10,
+      "Q": 17,
+      "transformed_N": 408,
+      "direction": "dx",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_408_1024_1024_B_8_ld_408_1024_408"
+      ]
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 17,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 10,
+      "Q": 17,
+      "transformed_N": 408,
+      "direction": "dw",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_408_B_8_ld_408_408_1024"
+      ]
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 23,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 7,
+      "Q": 23,
+      "transformed_N": 368,
+      "direction": "fwd",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_368_1024_1024_B_8_ld_368_1024_368"
+      ]
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 23,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 7,
+      "Q": 23,
+      "transformed_N": 368,
+      "direction": "dx",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_368_1024_1024_B_8_ld_368_1024_368"
+      ]
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 23,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 7,
+      "Q": 23,
+      "transformed_N": 368,
+      "direction": "dw",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_368_B_8_ld_368_368_1024"
+      ]
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 37,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 5,
+      "Q": 37,
+      "transformed_N": 592,
+      "direction": "fwd",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_592_1024_1024_B_8_ld_592_1024_592"
+      ]
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 37,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 5,
+      "Q": 37,
+      "transformed_N": 592,
+      "direction": "dx",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_592_1024_1024_B_8_ld_592_1024_592"
+      ]
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 37,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 5,
+      "Q": 37,
+      "transformed_N": 592,
+      "direction": "dw",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_592_B_8_ld_592_592_1024"
+      ]
+    }
+  ],
+  "phases": {
+    "tune": {
+      "rc": 0,
+      "log": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/results/v7_winograd_tuning/tune.log"
+    },
+    "replay": {
+      "rc": 0,
+      "log": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/results/v7_winograd_tuning/replay.log"
+    }
+  },
+  "candidate_screen": {
+    "comparison": "elementwise allclose against the default Half GEMM output",
+    "enabled": true,
+    "atol": 0.001,
+    "rtol": 0.001,
+    "default_atol": 1e-05,
+    "default_rtol": 1e-05,
+    "explicitly_broadened": true,
+    "purpose": "candidate search only; broader explicit screening admits Half last-bit rounding differences",
+    "compute_dtype_unchanged": "FP32 accumulation with Half inputs/outputs",
+    "final_fp32_convolution_nrmse_limit": 0.002,
+    "official_mpd_dstep_nrmse_limit": 0.0007,
+    "mpd_gate_executed_by_this_bench": false
+  },
+  "baseline_unchanged": true,
+  "tuning_log_summary_file": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/results/v7_winograd_tuning/tuning_log_summary.json",
+  "candidates_unchanged_after_replay": true,
+  "selection_file": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/results/v7_winograd_tuning/selection.json",
+  "accepted_rows": 10,
+  "rejected_rows": 8,
+  "all_validation_pass": true
+}

@@ -1,0 +1,3677 @@
+{
+  "schema": "applio_direct_hip_abba_v62",
+  "tag": "v7_math_abba_20261127",
+  "mode": "abba",
+  "epochs": 6,
+  "artifact_manifest_before": {
+    "hip_src_sha256": "1a6a315b83b5b74056553ef44bbf48c30b1e9feff9d1520ed2f60dab297c1aeb",
+    "hip_so_sha256": "238129bf76e4775caed7fe9f1597560d6436132abbd3d8b61be1160ef03d608e",
+    "cpp_src_sha256": "a37741149e8819eac4edc595983426d5eb1f205c4b1a6a1bbaba57b1d7261c53",
+    "cpp_so_sha256": "e63b1f7d0666f210df3ca87258b6df95a3e9fa4eeac64741f6ebdfde39493809",
+    "hook_py_sha256": "a534bb35e9f3eb29255767eb9fd60a6b19ae51553f089bc20831a4f25ea5e2c6",
+    "sitecustomize_sha256": "96a7aed06240b6a060c4e264caf4d3f542630e76cd392d7bd3c9b9721b4b3975",
+    "harness_sha256": "bb10c2034f093c12d4ba6f7b3b2a7ec28707d0b057ea56440c0f78b10e772219",
+    "source_files": {
+      "src/applio_autograd_cpp.h": "d5efef086eab55b60a4351e7ba0da0776a65b6b4e91749de48274e9c55de17df",
+      "src/applio_cast_fusion.py": "deb61ec0757137589e9cb38fd75eecb93aab2872cc70c1fd5d591b0aa6ead36c",
+      "src/applio_cast_fusion_cpp.h": "56343834934e498ddd5467fb5adde37c11ef9de3128072ad9da8e57173e197fe",
+      "src/applio_gemm_tuning.py": "7ab7a47f7e7a69896086d727200ed3154224f5154cf217d9ce7f242e888a884c",
+      "src/applio_hip_cpp.cpp": "a37741149e8819eac4edc595983426d5eb1f205c4b1a6a1bbaba57b1d7261c53",
+      "src/applio_hip_hook.py": "a534bb35e9f3eb29255767eb9fd60a6b19ae51553f089bc20831a4f25ea5e2c6",
+      "src/hip_inject/sitecustomize.py": "96a7aed06240b6a060c4e264caf4d3f542630e76cd392d7bd3c9b9721b4b3975",
+      "src/rdna2_applio_full.hip": "1a6a315b83b5b74056553ef44bbf48c30b1e9feff9d1520ed2f60dab297c1aeb",
+      "src/rdna2_cast_fusion.hip": "7166b345789eb5540030a265f3e7b58bd8135d16934bf0b3d4d9af9dbda54ae9",
+      "src/v7_dw_multir.hip": "488c0375d4b1495149a3f7ab505ad928e60a234ac5b52f582755defb04e8cf79",
+      "src/v7_gemm_layout.hip": "4216e6898dce5a4e6f14816422e1f8ed3f16ddb2ca5335a306d84da6ed302f2d",
+      "src/v7_gemm_layout_cpp.h": "8497de5ad289a5a3d1eff26320c4e28ff207772fedb3304c8b7bcd78feabeb03",
+      "src/v7_gemm_padded.hip": "6c627b5607fc5f9a562d3d7a3066ebbe5b959ef17f64313ac52da10da5e7ed72",
+      "src/v7_gemm_padded_cpp.h": "be6df6b974f6b00eb5ca294faccbf260dd734f08e9b8d459dc3fb98cbe3fc30a",
+      "src/v7_gemm_split_cpp.h": "142b22954648702680a875ed6ef797f060e7b4d216c5d4ca6807af02e1ccf9b8",
+      "src/v7_implicit.hip": "bb3f8f271d6f518b9551465d6fe0ec865bf0dd460076e8d4096ebbc49f46e034",
+      "src/v7_implicit_packedx.hip": "c5244290e4fd8e60c7fdd2ec20a3dbc2746ea66c10a55161a28340c4dbb7f82d",
+      "src/v7_winograd.hip": "b8c39d7b246ae26cbc4347d0532b748d6fc4e74fa39f705e7dbe324e5ae17476",
+      "src/v7_winograd_cpp.h": "e776d0b57c512231653f1bf6ebcb81d8737536d8f3fca8acf6d310f11c58d611"
+    },
+    "build_script_sha256": "62421e308e01e58594dd859de4f16341c23a74e804f0c9425978b770b265fd64"
+  },
+  "candidate_env_requested": {
+    "APPLIO_HIP_IMPLICIT": "1",
+    "APPLIO_HIP_DW_MULTIR": "1",
+    "APPLIO_HIP_WN_FUSED": "1",
+    "APPLIO_HIP_CAST_FUSED": "1",
+    "APPLIO_HIP_CPP_AUTOGRAD": "1",
+    "APPLIO_HIP_WINOGRAD": "1"
+  },
+  "applio_tracked_manifest_before": {
+    "~/DevSpace/applio-lab/.github/FUNDING.yml": "6a996bd93e102f8f75e940b3f3d72824081a173ade7db9863a17ccecf2b4d5c5",
+    "~/DevSpace/applio-lab/.github/ISSUE_TEMPLATE/BUG.yml": "34a021a240f3e159a7d987313ef92fb289b1aedbbb0755b03f2ed8b9d5f19b09",
+    "~/DevSpace/applio-lab/.github/ISSUE_TEMPLATE/FEATURE.yml": "ea4966c7b56f1e9627219d32fd0bbc1b98982d9b0fc02376acb62ea4950b2fc0",
+    "~/DevSpace/applio-lab/.github/PULL_REQUEST_TEMPLATE.md": "f56cf9c85c5a09c685b9a501710659af2456467dbf22ff3dd1f4ee88c943da85",
+    "~/DevSpace/applio-lab/.github/workflows/code_formatter.yml": "9a84d7ce8ac6e19c1c2f2b3460a5880e79190f0518828202c1039b6e4dfd96df",
+    "~/DevSpace/applio-lab/.github/workflows/pre_compiled.yml": "5d7ad99938ef7cd39df466cb5e4a41df1b4c157c6f281e3fba7caf699315ebb0",
+    "~/DevSpace/applio-lab/.github/workflows/release.yml": "769937420314d60b51305313d962c94ceec90b037faeefb7e310151126c3cb84",
+    "~/DevSpace/applio-lab/.gitignore": "bc3e58796a292a3e9812acad5967ad7f37fdfe06ca23666a77996f289c0169fe",
+    "~/DevSpace/applio-lab/Dockerfile": "f43aeed9d506542b71b1343468e27edf1dad52fecaef92eb51f30f2c8221a5dc",
+    "~/DevSpace/applio-lab/Dockerfile_cuda": "96151238aac615fe4ed6c70218512356414abaf5cf2bfc280bedf1e984c9febf",
+    "~/DevSpace/applio-lab/LICENSE": "7823c04ca7103c5e6f20b497ed1f4fcfd08356e7a6766c30121cdafb0823fe44",
+    "~/DevSpace/applio-lab/Makefile": "3f0c2e8f815aef41da5ec7b799519b567aa0b265bf68f1fc8412145de70fa9c2",
+    "~/DevSpace/applio-lab/README.md": "928e819a57602cd4b580e45753bd9f3c35dc329a66fdf7de83c2b485d6d0aa78",
+    "~/DevSpace/applio-lab/TERMS_OF_USE.md": "5b48dd52928c086c9b4d23ceef6ca762824acd69c77189a2f642ee3107be6c9b",
+    "~/DevSpace/applio-lab/app.py": "818344b123a7897cf02481219c2feb4cf5a3f594e06f5e8036de857093b9a102",
+    "~/DevSpace/applio-lab/assets/Applio.ipynb": "b24f1fdda437feb393284b112d623249d60774de63ee085722e378afbed35270",
+    "~/DevSpace/applio-lab/assets/Applio_Kaggle.ipynb": "5075034acc43988c776e35882bd1dcdb2ca932b901d8581e9aec37a29de6306e",
+    "~/DevSpace/applio-lab/assets/Applio_NoUI.ipynb": "eeb0469dd3c39964c5035e9d08dc579448180d71ddd6198aa72a803bad5b08cf",
+    "~/DevSpace/applio-lab/assets/ICON.ico": "5d2843663c19fa88f1ce3c77c95ac6792bdb629ffb95efda7c849c820d7e344e",
+    "~/DevSpace/applio-lab/assets/audios/audio-others/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "~/DevSpace/applio-lab/assets/config_template.json": "c1a12140f7f1348243909472b1e3e71be8149fcfe9277d378d617f8f947d6bf0",
+    "~/DevSpace/applio-lab/assets/discord_presence.py": "e56611ef0e67051f567d76876c63128839f5b5b143efed30204329e9a5b4c969",
+    "~/DevSpace/applio-lab/assets/formant_shift/f2m.json": "e3d5a95ded0e1d35eb11fcbdfae297cebf89dee52f36142ddefa5f943fbf7762",
+    "~/DevSpace/applio-lab/assets/formant_shift/m2f.json": "f4b2ba21aaf02961951749d615efed9f0b81d649cfea4f7bed1c10c9b01049ef",
+    "~/DevSpace/applio-lab/assets/formant_shift/random.json": "48b64a182745802dfc831d37ea61db2056c72bdbbb1173d16cf04c4b82044c4a",
+    "~/DevSpace/applio-lab/assets/i18n/i18n.py": "b4ccd7ddc493b161d8706430411e01f221a0c1b70e5870291d74d01c30a3e7fe",
+    "~/DevSpace/applio-lab/assets/i18n/languages/af_AF.json": "f062b4ede30e79e008877f65c3b3e00e6d5ff3617dea1cd1c78e4863f9eaf937",
+    "~/DevSpace/applio-lab/assets/i18n/languages/am_AM.json": "709f95e915efbf4020f8d63831bd63a5fc51b0a04934f7e8d2251a166d0842c8",
+    "~/DevSpace/applio-lab/assets/i18n/languages/ar_AR.json": "c5e49981a5af792834fbd8be19466cc2a201f32bbb7cf21f49d37e7b365af2f7",
+    "~/DevSpace/applio-lab/assets/i18n/languages/az_AZ.json": "c43354e7d297bd2e743e6b34464a8ec2948f48ff73ea5d0407a7370f593e0cf8",
+    "~/DevSpace/applio-lab/assets/i18n/languages/ba_BA.json": "0ed9733e04bffdff76196823a42084afd192ac036aa150fdc5d5ce0c31b49aa3",
+    "~/DevSpace/applio-lab/assets/i18n/languages/be_BE.json": "d3c0dc1e46278c7d0b186edb77697f92a0dca52ef62e8cf0bdc340f6a86a3553",
+    "~/DevSpace/applio-lab/assets/i18n/languages/bn_BN.json": "a0af99cd7d5e7dbc75ccfc1136184ad388ed1648075c16e8040de3855c0733ae",
+    "~/DevSpace/applio-lab/assets/i18n/languages/bs_BS.json": "988a18949056e560c8904444aa173cfab67de0f0924db962d4c52ebd6292f16f",
+    "~/DevSpace/applio-lab/assets/i18n/languages/ca_CA.json": "ea65c9f3b58139c34960a306c8c0351ce9149555b25457b37771da8fbf6604f8",
+    "~/DevSpace/applio-lab/assets/i18n/languages/ceb_CEB.json": "913c5b10cd3fb5723cd65cf020d424a496726592988ed7b681eb6230dfa05cdc",
+    "~/DevSpace/applio-lab/assets/i18n/languages/cs_CS.json": "09404ee912fc7e20070a01bbcc19cc161f94c328248801d173a9d1c91c8d56dd",
+    "~/DevSpace/applio-lab/assets/i18n/languages/de_DE.json": "ea2806eb8331b80266aabe62018055be6d9d7a69f66b3cb2f8174b452f8d2eff",
+    "~/DevSpace/applio-lab/assets/i18n/languages/el_EL.json": "a8e71473f650bf1b0f1cd47a51a97d7d5d83b2dec6b399e9ab6d1be6e633cb20",
+    "~/DevSpace/applio-lab/assets/i18n/languages/en_US.json": "39a89d0916050862efa6d58033e0247a623287156d0acf63c00da2005e38b6d6",
+    "~/DevSpace/applio-lab/assets/i18n/languages/es_ES.json": "3254a0fc779dca1c6bacae31ca4d87392cc53352ce65694c3d779321a8728a1a",
+    "~/DevSpace/applio-lab/assets/i18n/languages/eu_EU.json": "5d556689c0c4d7fc1c9c3828ef3c808b3f431345d37bc8cd282c07fc3591b777",
+    "~/DevSpace/applio-lab/assets/i18n/languages/fa_FA.json": "508d61e174d0110508c89459be335a9078c3433d68a0cdd786435999d456d384",
+    "~/DevSpace/applio-lab/assets/i18n/languages/fj_FJ.json": "1c4477e6c04250f2c02418d067402392ce64413739cc76e88c821dca7f4d32eb",
+    "~/DevSpace/applio-lab/assets/i18n/languages/fr_FR.json": "5de250fdc967909dce04eb2561a481b914c85c3b4870f881034ae958c021fb91",
+    "~/DevSpace/applio-lab/assets/i18n/languages/ga_GA.json": "40daa933244216ca4efe20dd5a6468a97f3ab52bc961146f889275f0f5703f1b",
+    "~/DevSpace/applio-lab/assets/i18n/languages/gu_GU.json": "2b7c2679e88ebd2711e7748328038e0b650a937c2ffbe0002a66efe8590fbfd1",
+    "~/DevSpace/applio-lab/assets/i18n/languages/he_HE.json": "e3041abdba2704ae43c2649ea6905ab7ff835515b2e8e7c5d87a4dc58cb34b81",
+    "~/DevSpace/applio-lab/assets/i18n/languages/hi_IN.json": "3d9ba18f76573f47ae7c103dcadae322fde510dd611eeafa996fb355efde4af9",
+    "~/DevSpace/applio-lab/assets/i18n/languages/hr_HR.json": "47740e193d05c11612441f7407ceefc616c1acea0be4d3c5bff7d1ab001e2931",
+    "~/DevSpace/applio-lab/assets/i18n/languages/ht_HT.json": "a4fb7d5e82f0555ed68f21207945e7addf9b8523aa9f9862a69d4390b82ead6f",
+    "~/DevSpace/applio-lab/assets/i18n/languages/hu_HU.json": "acb261c6c0d61eeb60136afbbfbdf6969117a2f5c6f51321a76278d43303ab0e",
+    "~/DevSpace/applio-lab/assets/i18n/languages/id_ID.json": "6a4561fb06ee5e5f41754dea44c456b49c259c5b24272ca6ef348bff0524df78",
+    "~/DevSpace/applio-lab/assets/i18n/languages/it_IT.json": "98e1bd4aa85757c9a1ab5a45cea0149dee6b08431ec4f5be5683612c32c72857",
+    "~/DevSpace/applio-lab/assets/i18n/languages/ja_JA.json": "1653c2d9fe76ff4987776fec5ee4eb22dbd1ebdc24ad2b9e31bd91c66be00822",
+    "~/DevSpace/applio-lab/assets/i18n/languages/jv_JV.json": "4895f49e3d13e520a2f1c223ddf572e1adf6a57bc184810609d348b9e946dce1",
+    "~/DevSpace/applio-lab/assets/i18n/languages/ko_KO.json": "511f8d62e7576b16e376bb7e2e134d72d433f67e1f68a40e0367c71040fc1948",
+    "~/DevSpace/applio-lab/assets/i18n/languages/lt_LT.json": "6f663bd961af27731e8bb902b9614acd2288ef5f648690972e0e5557d930486a",
+    "~/DevSpace/applio-lab/assets/i18n/languages/lv_LV.json": "1c7293d5f123e79ee12e7064c842d8c944dc4275126bddf268e560a15af1115c",
+    "~/DevSpace/applio-lab/assets/i18n/languages/mg_MG.json": "9d0c72ab9038c72a97343943fabe3fe4a70337b3e963214909e49fffe25a82b9",
+    "~/DevSpace/applio-lab/assets/i18n/languages/ml_IN.json": "a58d8cc1008443d14e46ef8a77d828182e1041075fc0dc5a6c107457b8b081c8",
+    "~/DevSpace/applio-lab/assets/i18n/languages/mr_MR.json": "ef7d8bc24de23e9071d22ddd14c053b2abf903649a24f55d96034c7d13e2ff66",
+    "~/DevSpace/applio-lab/assets/i18n/languages/ms_MS.json": "fe25cd3b83a8ce463955b46c54f4b155927942eab0c719c29b0cb9893fcc5026",
+    "~/DevSpace/applio-lab/assets/i18n/languages/mt_MT.json": "e0406d1ee4d1ee1f9e1120d6bfd40b6259f6e7da082caac75bb01d99e0095c0b",
+    "~/DevSpace/applio-lab/assets/i18n/languages/nl_NL.json": "d7821da9672923fd5a4f43b423ef5d4add35110e35a504480acbbcb4bb2bcf04",
+    "~/DevSpace/applio-lab/assets/i18n/languages/otq_OTQ.json": "98d1efc3cb2092b311333cdc8e1184b68d232b8473df0ed79589f2066fedd67d",
+    "~/DevSpace/applio-lab/assets/i18n/languages/pa_PA.json": "7a37bdd62952d4a5ce78764d2e23939ff207bedc188269070fe324feb3117d1f",
+    "~/DevSpace/applio-lab/assets/i18n/languages/pl_PL.json": "74a4b30b7031fdc20c131f88f196fdfa448b57ec751f26210f913b9070de67b1",
+    "~/DevSpace/applio-lab/assets/i18n/languages/pt_BR.json": "d933c46a45ceaf2a257543ba548bcb17e4aeee55354a40c8839281b553e24d07",
+    "~/DevSpace/applio-lab/assets/i18n/languages/pt_PT.json": "ccab6ac43d3b1baed6e1b868158d1ed6f6feaf7a226ff9787bd69c451b538d62",
+    "~/DevSpace/applio-lab/assets/i18n/languages/ro_RO.json": "2db0093021585c9abbef167304e24c0fd1b8a523d62997ba71769dc21b7c4a76",
+    "~/DevSpace/applio-lab/assets/i18n/languages/ru_RU.json": "a4ff6502599cf371f5795b48bac83d596c30e314cb5b041f471a7262f8d2b612",
+    "~/DevSpace/applio-lab/assets/i18n/languages/sk_SK.json": "5c61ffbc1b01e692e772f755ecf02a2c739fae565dd81fad9e1d55058a7297f5",
+    "~/DevSpace/applio-lab/assets/i18n/languages/sm_SM.json": "d5b800df5714c21353b5c125f30edc986089a0826629ec66ff5a9255ecbff2ed",
+    "~/DevSpace/applio-lab/assets/i18n/languages/sr_RS.json": "80ed7f3174dca90f5e079be4c18240b4ca91963b5076db944656ece15dddc0a5",
+    "~/DevSpace/applio-lab/assets/i18n/languages/sw_SW.json": "5aaa194e06e12b0c92125e6de66af1300cb239ead811397d280b8f3f77d0efd7",
+    "~/DevSpace/applio-lab/assets/i18n/languages/ta_IN.json": "ea513b3effbaab115e6acb61dba6814065ba0f3583e1f6d8865a9b11b40f842c",
+    "~/DevSpace/applio-lab/assets/i18n/languages/te_TE.json": "4252fe0b25d00fe85a022345a3046e0ec2cb1d84789d30557330d4d4aa018778",
+    "~/DevSpace/applio-lab/assets/i18n/languages/th_TH.json": "c1756b995e67a851a7dfa88c523255041725d8ba0b179b31906368a75a85136f",
+    "~/DevSpace/applio-lab/assets/i18n/languages/to_TO.json": "dddc1b037196f46c914c61ad3188c28ec993f02a4991a00ba40da624b5343e45",
+    "~/DevSpace/applio-lab/assets/i18n/languages/tr_TR.json": "13994775c090d2349411bdfcd309d1640f88a2ea8eb28ad1f16711be62558709",
+    "~/DevSpace/applio-lab/assets/i18n/languages/uk_UK.json": "be6e3f57c4ab199f4d92b1c911db96665cef20becb79f60a06c77b69d2952a4d",
+    "~/DevSpace/applio-lab/assets/i18n/languages/ur_UR.json": "6c7b77ae0a1a8f493d0e6a0b71c87209907ca58d87ba5b4a42cacfa6f6318d0a",
+    "~/DevSpace/applio-lab/assets/i18n/languages/vi_VI.json": "20854b93673726f7156265473897ec06a35eee1b79b47be4251843828cf953b1",
+    "~/DevSpace/applio-lab/assets/i18n/languages/wu_WU.json": "cf6cbf4649f5a12b70ff1a214b89b2518e7d5904fca3178a441c00583894af9d",
+    "~/DevSpace/applio-lab/assets/i18n/languages/zh_CN.json": "17b0e9097bafd5f6c1429f3c765d4090ab37fedccfe5b8761dfd8b062c19385c",
+    "~/DevSpace/applio-lab/assets/i18n/scan.py": "54140ce9a5d8595f859f18b5d72adeddfa06617bae141147be6177ba06cdf1e4",
+    "~/DevSpace/applio-lab/assets/installation_checker.py": "733e2d68503c5b261234225760d14ff106a558ddd49e1e07f81cfcb86d82760c",
+    "~/DevSpace/applio-lab/assets/presets/Default.json": "db3b63f799dfec807c78b06cca2a078d605eeaf8a7634fc2556000ddf761fbe4",
+    "~/DevSpace/applio-lab/assets/presets/Good for Anything.json": "66d6bffa04cac17bf5f53a2acb4df71d0f17dec6b4ebdb99897639df06959f33",
+    "~/DevSpace/applio-lab/assets/presets/Music.json": "b469f1452e7dc8608c97846fabcb57368f30a2bbc7a7042b328afd0ce3d283cd",
+    "~/DevSpace/applio-lab/assets/themes/Applio.py": "d5887fcc1ad1ec083da815d15e82f3adcf27d832b1070f282b0c25ec1697d8d3",
+    "~/DevSpace/applio-lab/assets/themes/loadThemes.py": "0d932ecfcb9978afb5df20495a4d9af9d4294fe20f724f61bf73249d4548f25e",
+    "~/DevSpace/applio-lab/assets/themes/theme_list.json": "ed173631a30833dff5854f82ccc64e922df3cd05a0d23627cdd570cd01769a1b",
+    "~/DevSpace/applio-lab/assets/version_checker.py": "995a01842439052a84765cf1322d4de790d50cedc0d74358b307dc36e0210fac",
+    "~/DevSpace/applio-lab/assets/zluda/patch-zluda-hip57.bat": "a639e8cc72407907df9f8afa41644faff3b75d7bec9bd9adfa461fefd2f31e9b",
+    "~/DevSpace/applio-lab/assets/zluda/patch-zluda-hip61.bat": "3e70bd4047162fc26627b366638318ae32d7368248ff3f0295f5574788a02d63",
+    "~/DevSpace/applio-lab/assets/zluda/patch-zluda-hip62.bat": "7f2c1ea0535a9091c5dea164f78e92a146362f4e2ed867c87a8848e7424a7173",
+    "~/DevSpace/applio-lab/assets/zluda/patch-zluda-hip64.bat": "63c043e6a8ebf7b19b21970b55d9831f3826fd36c4b1764ece0b98436695f21a",
+    "~/DevSpace/applio-lab/assets/zluda/run-applio-amd.bat": "f77924dd33493468eca9602cd28c0029c73e25d0d06dd62203d73e1de4ca5bae",
+    "~/DevSpace/applio-lab/core.py": "fd288f0d20f7796723f72e9075c8dc274a058b8b772b3bf2420b5a449159dd5b",
+    "~/DevSpace/applio-lab/docker-compose.yaml": "aa1579ab2cce4611ad7bbb22ddf083ae52a02c8f3f3d121eb0175afe7d64f3e4",
+    "~/DevSpace/applio-lab/logs/mute/extracted/mute.npy": "16ef62b957887ac9f0913aa5158f18983afff1ef5a3e4c5fd067ac20fc380d54",
+    "~/DevSpace/applio-lab/logs/mute/f0/mute.wav.npy": "9b9acf9ab7facdb032e1d687fe35182670b0b94566c4b209ae48c239d19956a6",
+    "~/DevSpace/applio-lab/logs/mute/f0_voiced/mute.wav.npy": "30792849c8e72d67e6691754077f2888b101cb741e9c7f193c91dd9692870c87",
+    "~/DevSpace/applio-lab/logs/mute/sliced_audios/mute24000.wav": "e138a168dcf5304a4c6a2d1eccd5e10fcb031d07982530e6495caa6817efe607",
+    "~/DevSpace/applio-lab/logs/mute/sliced_audios/mute32000.wav": "9edcf85ec77e88bd01edf3d887bdc418d3596d573f7ad2694da546f41dae6baf",
+    "~/DevSpace/applio-lab/logs/mute/sliced_audios/mute40000.wav": "67a816e77b50cb9f016e49e5c01f07e080c4e3b82b7a8ac3e64bcb143f90f31b",
+    "~/DevSpace/applio-lab/logs/mute/sliced_audios/mute44100.wav": "55c55a03e13a694bcad2057d1a17392970886b17051443ddaf3666083609ee04",
+    "~/DevSpace/applio-lab/logs/mute/sliced_audios/mute48000.wav": "2f2bb4daaa106e351aebb001e5a25de985c0b472f22e8d60676bc924a79056ee",
+    "~/DevSpace/applio-lab/logs/mute/sliced_audios_16k/mute.wav": "9e233e86ba1be365e1133f157d56b61110086b89650ecfbdfc013c759e466250",
+    "~/DevSpace/applio-lab/logs/mute_spin-v2/extracted/mute.npy": "5ebd6d8f23d493025ff6ee48117a1a0634b1a25f04c362e5f3ec47eb7996e7fe",
+    "~/DevSpace/applio-lab/logs/mute_spin-v2/f0/mute.wav.npy": "9b9acf9ab7facdb032e1d687fe35182670b0b94566c4b209ae48c239d19956a6",
+    "~/DevSpace/applio-lab/logs/mute_spin-v2/f0_voiced/mute.wav.npy": "30792849c8e72d67e6691754077f2888b101cb741e9c7f193c91dd9692870c87",
+    "~/DevSpace/applio-lab/logs/mute_spin-v2/sliced_audios/mute24000.wav": "e138a168dcf5304a4c6a2d1eccd5e10fcb031d07982530e6495caa6817efe607",
+    "~/DevSpace/applio-lab/logs/mute_spin-v2/sliced_audios/mute32000.wav": "9edcf85ec77e88bd01edf3d887bdc418d3596d573f7ad2694da546f41dae6baf",
+    "~/DevSpace/applio-lab/logs/mute_spin-v2/sliced_audios/mute40000.wav": "67a816e77b50cb9f016e49e5c01f07e080c4e3b82b7a8ac3e64bcb143f90f31b",
+    "~/DevSpace/applio-lab/logs/mute_spin-v2/sliced_audios/mute48000.wav": "2f2bb4daaa106e351aebb001e5a25de985c0b472f22e8d60676bc924a79056ee",
+    "~/DevSpace/applio-lab/logs/mute_spin-v2/sliced_audios_16k/mute.wav": "9e233e86ba1be365e1133f157d56b61110086b89650ecfbdfc013c759e466250",
+    "~/DevSpace/applio-lab/logs/mute_spin/extracted/mute.npy": "997d1ba7055e5567344fe2dbf34be29dd5de70a66cf1cfc32ff98326f957618d",
+    "~/DevSpace/applio-lab/logs/mute_spin/f0/mute.wav.npy": "9b9acf9ab7facdb032e1d687fe35182670b0b94566c4b209ae48c239d19956a6",
+    "~/DevSpace/applio-lab/logs/mute_spin/f0_voiced/mute.wav.npy": "30792849c8e72d67e6691754077f2888b101cb741e9c7f193c91dd9692870c87",
+    "~/DevSpace/applio-lab/logs/mute_spin/sliced_audios/mute24000.wav": "e138a168dcf5304a4c6a2d1eccd5e10fcb031d07982530e6495caa6817efe607",
+    "~/DevSpace/applio-lab/logs/mute_spin/sliced_audios/mute32000.wav": "9edcf85ec77e88bd01edf3d887bdc418d3596d573f7ad2694da546f41dae6baf",
+    "~/DevSpace/applio-lab/logs/mute_spin/sliced_audios/mute40000.wav": "67a816e77b50cb9f016e49e5c01f07e080c4e3b82b7a8ac3e64bcb143f90f31b",
+    "~/DevSpace/applio-lab/logs/mute_spin/sliced_audios/mute48000.wav": "2f2bb4daaa106e351aebb001e5a25de985c0b472f22e8d60676bc924a79056ee",
+    "~/DevSpace/applio-lab/logs/mute_spin/sliced_audios_16k/mute.wav": "9e233e86ba1be365e1133f157d56b61110086b89650ecfbdfc013c759e466250",
+    "~/DevSpace/applio-lab/logs/reference/contentvec/feats.npy": "29f222c312b1b449f4defa82938a4d1b910f22d1861cdb4d23475f14cd39ca5f",
+    "~/DevSpace/applio-lab/logs/reference/create_reference.py": "05299d2bd78058c91871b4c20633c3e81a469005c3d3b1bfc2b554f69406a639",
+    "~/DevSpace/applio-lab/logs/reference/pitch_coarse.npy": "d8164c4678a265c064b26d8927fda314b75db407e13c7ff59a8645d8a911ae70",
+    "~/DevSpace/applio-lab/logs/reference/pitch_fine.npy": "83408eddb152bfc49214693d8e6eec5127fd5f308aecfd40edc69b6119f818eb",
+    "~/DevSpace/applio-lab/logs/reference/reference.wav": "d84b4a9de2592488f5ec75b1072f87114bfac80fa625d323f941273f5a4f32ff",
+    "~/DevSpace/applio-lab/logs/reference/spin-v2/feats.npy": "b9b539aa9aae0bbfe80d0fe54c496c4eada98890a12185f20ebd5b2bff2d32e5",
+    "~/DevSpace/applio-lab/logs/reference/spin/feats.npy": "b3ec6620a520b4f9a77d7dc170d06b63efa31b9ec2ac6410447ea6aaa3f5aafb",
+    "~/DevSpace/applio-lab/requirements.txt": "8480329e18b22f2c1ca58a480f9154472eafd05f9b5c05fae0cbb8c60864e84c",
+    "~/DevSpace/applio-lab/run-applio.bat": "c0049d2e38ebde18d7fbaceedad4f0511320e91840979659d06e47a68d424d19",
+    "~/DevSpace/applio-lab/run-applio.sh": "b8b715039ce128fb680709ac1f6804f50c3d9419f8bd21514e6eeb14a753a514",
+    "~/DevSpace/applio-lab/run-install.bat": "b9f5d901a505e84519e6923a096f576f8e3d1b3764bf4a840ce09fd1082f562f",
+    "~/DevSpace/applio-lab/run-install.sh": "eb436bc7ecac7ef0363194afbb032ee4c970f7df778f3d880d265f211f77e2c3",
+    "~/DevSpace/applio-lab/run-tensorboard.bat": "b40be4368cd70f3f077a9b2322cf0847e7614f1cbb7966d89fa15fe2c46abd32",
+    "~/DevSpace/applio-lab/run-tensorboard.sh": "a7290345dee24f5c71e84ac92700c62d8119481696bcdf341556a81331bb66d2",
+    "~/DevSpace/applio-lab/rvc/configs/24000.json": "02bf451cc543972c5709f579782bc0d42011e014696c7fe06f7709f1f5fda8b0",
+    "~/DevSpace/applio-lab/rvc/configs/32000.json": "63907268b20fe62022751a69f0a20d0e313758b4024e20cd79234bb9a24aeef2",
+    "~/DevSpace/applio-lab/rvc/configs/40000.json": "0fe59d9cfcaf043b74e81fb87fd420574ff009cd6de5458f202e2c134a1bddad",
+    "~/DevSpace/applio-lab/rvc/configs/48000.json": "b2b26b08298348ef5b77f39596b2248bd08d0e0ec695e3d8ddecf808cc9a5bcc",
+    "~/DevSpace/applio-lab/rvc/configs/config.py": "0b67ee39eddedb8c4a8b27b1172b9de6839d9034fbb3c223690b44c6bb717409",
+    "~/DevSpace/applio-lab/rvc/infer/infer.py": "d69d1f0d0dd7d9ec56d1d147f6d5b0500facde7a9bae6b77ccafe550267f80e2",
+    "~/DevSpace/applio-lab/rvc/infer/pipeline.py": "9b79d6f1ccd52e33db4b02c50666adfb16c9b5548b04ab84df16253592b2f8c6",
+    "~/DevSpace/applio-lab/rvc/lib/algorithm/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "~/DevSpace/applio-lab/rvc/lib/algorithm/attentions.py": "34c2c0b01d1a39c1162954b6c296e19193bbad2f153d6f2bb1a86ffd6f3f2966",
+    "~/DevSpace/applio-lab/rvc/lib/algorithm/commons.py": "086405204a4c06f941c9341259d572ea361f79e4de5a4ee1e800e11c5bfab34e",
+    "~/DevSpace/applio-lab/rvc/lib/algorithm/discriminators.py": "f269a5c7cb79d0a40f614703cd3ef4d51348466912771b7decae33478723bce5",
+    "~/DevSpace/applio-lab/rvc/lib/algorithm/encoders.py": "81631dc60772eb0b287b7fbbf07d2c929836f93ee80fe9bec5d6997635143506",
+    "~/DevSpace/applio-lab/rvc/lib/algorithm/generators/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "~/DevSpace/applio-lab/rvc/lib/algorithm/generators/hifigan.py": "1d2c21548c47ed38ef5ce8656ef29c1150d322e4b0e3ec17fda5529bea189c87",
+    "~/DevSpace/applio-lab/rvc/lib/algorithm/generators/hifigan_mrf.py": "29bef7717e675611488d1c35bc85c7afa492dbb94b9c6e0892cf07515be80d2a",
+    "~/DevSpace/applio-lab/rvc/lib/algorithm/generators/hifigan_nsf.py": "e30e15c1a19879bfdc06cd7ab9df2838a88f090e7fffa7a2e29fadfca7ea6f49",
+    "~/DevSpace/applio-lab/rvc/lib/algorithm/generators/refinegan.py": "f2dfcb537687418b76a2335fc79aa3e3e596bbec63e56502052915ecea9d0122",
+    "~/DevSpace/applio-lab/rvc/lib/algorithm/modules.py": "76a39721b39e20284e52512201f8106248893c3f9a6618c28ec83db4c422064a",
+    "~/DevSpace/applio-lab/rvc/lib/algorithm/normalization.py": "a341c27623a2f42c43547a3ed96789aecea20b7f4e6b5420cfe14cc84cb57172",
+    "~/DevSpace/applio-lab/rvc/lib/algorithm/residuals.py": "bb34c5746642cb9e7265beba6df5ce890a8cabbf553c63a79084778934572f7f",
+    "~/DevSpace/applio-lab/rvc/lib/algorithm/synthesizers.py": "d373936c510fdc80abd5213ae6b18bd0ad35650a7bc338bc1f7ea6916bc82f0d",
+    "~/DevSpace/applio-lab/rvc/lib/platform.py": "287037f79b92227e5953ba60e8efb5f1dc0aee4191667f26096373cd9f12511a",
+    "~/DevSpace/applio-lab/rvc/lib/predictors/F0Extractor.py": "88bc65263c40b722c5c8fad7b3e2e24392a7417e2f62d6d960f68db7a4eb0111",
+    "~/DevSpace/applio-lab/rvc/lib/predictors/FCPE.py": "f7c317cedcb05746b709bb59bc06df3bafeea31ad4f2350d4343ce197d46b76a",
+    "~/DevSpace/applio-lab/rvc/lib/predictors/RMVPE.py": "75eb5e640b1b5ac96eb5eea3d5bb2f82a4e3aa63834051980f1afda75054de07",
+    "~/DevSpace/applio-lab/rvc/lib/predictors/f0.py": "d65ee386617e5c522bd67b87e7669881bb914576163697fb21da1a2d294119ea",
+    "~/DevSpace/applio-lab/rvc/lib/tools/analyzer.py": "9b54885d42c05762f7bdd7d2c4595939d687f0d4fd1a452bdf1df7d5732e215a",
+    "~/DevSpace/applio-lab/rvc/lib/tools/gdown.py": "55e344e0034239161f99d6ce2f3a6ebf53e2eff9ca54757484cdf68f81113b6e",
+    "~/DevSpace/applio-lab/rvc/lib/tools/launch_tensorboard.py": "91f9c80bb48b149f22e63e58e3648f24984ba3787c4fe2b86d2580cb35de77f3",
+    "~/DevSpace/applio-lab/rvc/lib/tools/model_download.py": "07df4bbdff70af505c904efd86427e1c7513f1b17811369fa7a68a8990d27405",
+    "~/DevSpace/applio-lab/rvc/lib/tools/prerequisites_download.py": "266d963c7183d2762f6154bb5b2ae01f55e8716cc2c8a69c023de1296a216474",
+    "~/DevSpace/applio-lab/rvc/lib/tools/pretrained_selector.py": "c97364b1a4790ce0fb7317c1d0ff1e7c1dba117afe80494de6b236d9b638e6b2",
+    "~/DevSpace/applio-lab/rvc/lib/tools/split_audio.py": "7bae66fc26afe8e2d56b75870f365976217c654431c189c0cc90fa17e42b81d4",
+    "~/DevSpace/applio-lab/rvc/lib/tools/tts.py": "b7907aa0d195ea1eb1a0dce725908e498e4e0d2927ce259f58ac4604402f8eab",
+    "~/DevSpace/applio-lab/rvc/lib/tools/tts_voices.json": "650ede74f72ff1eb2c9c36f34e2b7ffa8f0445e53b1a318a23215a4119cb8d14",
+    "~/DevSpace/applio-lab/rvc/lib/utils.py": "00633bd320e14192a04ef7a85fa4d5966b5094e0f851353f258fc31a899222bd",
+    "~/DevSpace/applio-lab/rvc/lib/zluda.py": "d0a403ab827e1e66c18a6b40db6fb88efbf818bf8dfc79aa8f991551d344b637",
+    "~/DevSpace/applio-lab/rvc/models/embedders/.gitkeep": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "~/DevSpace/applio-lab/rvc/models/embedders/embedders_custom/.gitkeep": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "~/DevSpace/applio-lab/rvc/models/formant/.gitkeep": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "~/DevSpace/applio-lab/rvc/models/predictors/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "~/DevSpace/applio-lab/rvc/models/pretraineds/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "~/DevSpace/applio-lab/rvc/models/pretraineds/custom/.gitkeep": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "~/DevSpace/applio-lab/rvc/models/pretraineds/hifi-gan/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "~/DevSpace/applio-lab/rvc/realtime/audio.py": "2a127e1df0aa3f82849584cfce8d33505da9a455849a16853ae28678feaba4bc",
+    "~/DevSpace/applio-lab/rvc/realtime/callbacks.py": "5c026a9306167f05ea6a47c288c780ea219148c284f35953211a1cb671264ab7",
+    "~/DevSpace/applio-lab/rvc/realtime/client.py": "baa55692fba6c2e07cd2937dd350f89f0460a08396e2ea15605ffc2a53165578",
+    "~/DevSpace/applio-lab/rvc/realtime/core.py": "abbe47243b4fbf88b4abede9b3ca31bc783d310ead2399c1a51fda19b4e940c0",
+    "~/DevSpace/applio-lab/rvc/realtime/pipeline.py": "b8597ac314dc64af30aeea44d2939490efe6ed752bf30cbf14c2688f1551f824",
+    "~/DevSpace/applio-lab/rvc/realtime/utils/torch.py": "9b01e6aba7972ec6bff1fbb384a7be68d365695bd0e27fc916c32e181180fc1f",
+    "~/DevSpace/applio-lab/rvc/realtime/utils/vad.py": "f8f426fb0d9d7ff15470282551e3841f0d19403ff153eae8841c0330d3597ec6",
+    "~/DevSpace/applio-lab/rvc/realtime/worker.py": "b348676d313b79af4f76c4ef73a8dd928b6822f01d286c748221d59b7942dd37",
+    "~/DevSpace/applio-lab/rvc/train/anyprecision_optimizer.py": "5f517ebecce1364c3750cac72b51f846060c7053c45ad1ae2acecef0e1fb4598",
+    "~/DevSpace/applio-lab/rvc/train/data_utils.py": "e736d02dc9b677aad1db9e2ac143d559f9b486ec7ecfa75f6e996ebe0a235c65",
+    "~/DevSpace/applio-lab/rvc/train/extract/extract.py": "ab518b02150f9a67601916402b0f7ff3908419529bb32f8c78b0290f0ab9ef74",
+    "~/DevSpace/applio-lab/rvc/train/extract/preparing_files.py": "eb5c714805768182019a67a862c0a2ba6ae14bb39628e72628719af48314dba7",
+    "~/DevSpace/applio-lab/rvc/train/losses.py": "2b41edd0c11a60fcccb6a731c41462abd762dcf82a96648bccbcac50897b7c3e",
+    "~/DevSpace/applio-lab/rvc/train/mel_processing.py": "8967c33fbec09c0d7a01967d0dac83222f8c48c803269fd9b4f926f018f14d27",
+    "~/DevSpace/applio-lab/rvc/train/preprocess/preprocess.py": "06316185550382ace00a59ee2e71a4a57891155a81c286ed8c433cf097dc742d",
+    "~/DevSpace/applio-lab/rvc/train/preprocess/slicer.py": "c168b04740ecc381fc732cf4904d43fd998965edb8fcb4797e827d0c59601f12",
+    "~/DevSpace/applio-lab/rvc/train/process/change_info.py": "0db67292d632c0001c569915a7ecdf3af74d57a61daba06869b88b41b4a5bd24",
+    "~/DevSpace/applio-lab/rvc/train/process/extract_index.py": "b0da6c9d3f7e4f9b6c30111d5dd281b41c79194afcdf0e6047ee8a8ecc8ce7b7",
+    "~/DevSpace/applio-lab/rvc/train/process/extract_model.py": "884821c84a271c3b2ea00e2b4610202c8501ea17d9c501cdb6e33a01e2935f72",
+    "~/DevSpace/applio-lab/rvc/train/process/model_blender.py": "25c98230fb4dd20e3b996515f32a22598348086411c785684a444371d69f6de3",
+    "~/DevSpace/applio-lab/rvc/train/process/model_information.py": "319584e8ec308511142b5b2e213dbb044f46d31956f9f4abdad78d8f86c94fc4",
+    "~/DevSpace/applio-lab/rvc/train/train.py": "9188a3f716db06998d6647f59367216b13f002f29f0778cf9e8c970163064273",
+    "~/DevSpace/applio-lab/rvc/train/utils.py": "653d4588a423c3fef69523c7aab17c9756a488ebd1eb14cd74d7d677207a9a40",
+    "~/DevSpace/applio-lab/tabs/download/download.py": "8875bf4a00c6f0b6f443983d609b36c061458b3eea2acfe5dcb999d97916f241",
+    "~/DevSpace/applio-lab/tabs/extra/extra.py": "d09af1868ccfe9a67a5b72bd13cb97f39b44cdae4424a5d67352e47bc53af16b",
+    "~/DevSpace/applio-lab/tabs/extra/model_information.py": "5bef0cefae35d8b6161cc5750d27d06211734912a3f3168299c46e5013a67f92",
+    "~/DevSpace/applio-lab/tabs/extra/sections/analyzer.py": "407bdece29b3efd92bb5bdc7318c9a9e19e589c7c3f6a4d12f8030d713f76efc",
+    "~/DevSpace/applio-lab/tabs/extra/sections/f0_extractor.py": "c3e30ca2338bfbb870cddcb3536db6876917fe053ef131be9a8900db8906d4cd",
+    "~/DevSpace/applio-lab/tabs/extra/sections/processing.py": "cfc88c0d13ce31e0d0b5a3e95c7659ac18d18ef2dba60f700f923b0b0ccdba17",
+    "~/DevSpace/applio-lab/tabs/inference/inference.py": "04b84a82887dfa8ac3735a749fa3ee49f9425cd1d530c2e514d7289bbd95516b",
+    "~/DevSpace/applio-lab/tabs/plugins/plugins.py": "29b95409b06051ae3c562ebe03a9ed3f72e640e59394304961cc5a2291c44379",
+    "~/DevSpace/applio-lab/tabs/plugins/plugins_core.py": "e735df0b35a2001ac990a24b595aef504714caf7bf113666c34936476d0fa13a",
+    "~/DevSpace/applio-lab/tabs/realtime/main.js": "de906ff0b6b46ddc2544501bf284c4c7a4f82a5996f293d9e0396eec2f640958",
+    "~/DevSpace/applio-lab/tabs/realtime/realtime.py": "508bc570ef8be4de8f7db942134f6ecc51614b0746d2a5496317fb75e3280cf5",
+    "~/DevSpace/applio-lab/tabs/report/main.js": "bf1f77cdb2af77df1e57ef7608fd4c755b8022ae22afb10da68dfda997cdd466",
+    "~/DevSpace/applio-lab/tabs/report/record_button.js": "3d7cdc2e34f3193b11440b6466eca40a38ac8e26bfb65a56e26199557c0fc5c3",
+    "~/DevSpace/applio-lab/tabs/report/recorder.js": "d091178cf9a2ebbc666c92fead91f36ad98b60f409012a61e69a3f9c663a2f98",
+    "~/DevSpace/applio-lab/tabs/report/report.py": "98a251b85923681d4958267e13031895303ba15dd67ff5f761960f9831b3d5cd",
+    "~/DevSpace/applio-lab/tabs/settings/sections/filter.py": "4a9a12e3e86dff811bd153286bcfe5cac059ce5aacfb203c279f9c49eafcbb39",
+    "~/DevSpace/applio-lab/tabs/settings/sections/lang.py": "24a539250647aa2420f953c166ca23bb8dff6c15aadb09e0b11b34d73b062773",
+    "~/DevSpace/applio-lab/tabs/settings/sections/model_author.py": "5ebf56f8be3b1aa3f3617e95737507d7eaa1abb4634f54733c02b5035bc42613",
+    "~/DevSpace/applio-lab/tabs/settings/sections/precision.py": "ae460eb3b7940759546bd9e91c14ea6947c2f3434e704ee5ec19a9fc5c3e92b2",
+    "~/DevSpace/applio-lab/tabs/settings/sections/presence.py": "10bd7868b5f44cccaf1ff300c0c95a3c08847b02b9df70e92b7d5c5dd6a81cb5",
+    "~/DevSpace/applio-lab/tabs/settings/sections/realtime_audio.py": "1cb823227ce5455286d8ebca5177e2ed5dd3f26b80bce2b63dd0f5ed2344d781",
+    "~/DevSpace/applio-lab/tabs/settings/sections/restart.py": "5bbe4d906b908e5b6bce1566e02f0f7c95b17a4bf303b3b55f563d4e751ea941",
+    "~/DevSpace/applio-lab/tabs/settings/sections/rmvpe_high_register.py": "79d5fa382d30b1fc0c3323724f26a8f219f6473f2e614a8be3306e3ea792beee",
+    "~/DevSpace/applio-lab/tabs/settings/sections/themes.py": "86b7ec2c829f1aa440ed4d5646d566142776e755ee3f0634496ae7c5449d8334",
+    "~/DevSpace/applio-lab/tabs/settings/sections/version.py": "dfe2cc41fafa599906b3cbaf2bcf2e3f11a62d5c35bda29759b1f8111ef8be36",
+    "~/DevSpace/applio-lab/tabs/settings/settings.py": "b9a378994eb9d674614b02f799ee305b09fb5af166c69425d5727d264283029f",
+    "~/DevSpace/applio-lab/tabs/tensorboard/tensorboard.py": "d96b93a54740e9710f7b14344ac2785286320c46af0fca4964f8687727fd099a",
+    "~/DevSpace/applio-lab/tabs/train/train.py": "817a08471d82662070d277e48c7cf252e7c2716f928f30c47b2e03b8d2f82f89",
+    "~/DevSpace/applio-lab/tabs/tts/tts.py": "24d8cbe2030e1a0231b35d69e7460040b97338ec38d500a8f23313a7ec947180",
+    "~/DevSpace/applio-lab/tabs/voice_blender/voice_blender.py": "5d5500690741169ef31de29375fe00764a9582d41a9396489f8737ba4ea5495b"
+  },
+  "tunable_source_manifest_before": {
+    "source_csv": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/src/tuning/gfx1030_torch211_rocblas56_winograd.csv",
+    "source_sha256": "1f42809758758fcbf5ed3542d9926d17e14afa320ff49cd213c9301d1d0111ba",
+    "source_bytes": 6074,
+    "source_validators": [
+      [
+        "PT_VERSION",
+        "2.11.0"
+      ],
+      [
+        "HIP_VERSION",
+        "715"
+      ],
+      [
+        "HIPBLASLT_VERSION",
+        "100401-8d1ae90e"
+      ],
+      [
+        "GCN_ARCH_NAME",
+        "gfx1030"
+      ],
+      [
+        "ROCBLAS_VERSION",
+        "5.6.0.8d1ae90e"
+      ]
+    ],
+    "source_row_count": 56,
+    "source_solutions": [
+      [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_148_192_192_B_8_ld_148_192_148",
+        "Gemm_Rocblas_-1086328957",
+        "0.015069959927350284"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_148_384_192_B_8_ld_148_192_148",
+        "Gemm_Rocblas_-1086328918",
+        "0.01884555984288454"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_408_1024_1024_B_8_ld_408_1024_408",
+        "Gemm_Rocblas_-1086329028",
+        "0.2614079982042312"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_592_1024_1024_B_8_ld_592_1024_592",
+        "Gemm_Rocblas_-1086328788",
+        "0.298157948255539"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_148_192_384_B_8_ld_148_192_148",
+        "Gemm_Rocblas_-1086328519",
+        "0.018451169896870855"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_408_1024_1024_B_8_ld_408_1024_408",
+        "Gemm_Rocblas_-1086328438",
+        "0.25244799852371214"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_592_1024_1024_B_8_ld_592_1024_592",
+        "Gemm_Rocblas_-1086328448",
+        "0.2941179469227791"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_320_B_8_ld_320_320_1024",
+        "Gemm_Rocblas_-1086327935",
+        "0.14730999916791918"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_336_B_8_ld_336_336_1024",
+        "Gemm_Rocblas_-1086327907",
+        "0.15408399924635893"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_352_B_8_ld_352_352_1024",
+        "Gemm_Rocblas_-1086327935",
+        "0.17336999922990798"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_368_B_8_ld_368_368_1024",
+        "Gemm_Rocblas_-1086327935",
+        "0.17994394972920422"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_408_B_8_ld_408_408_1024",
+        "Gemm_Rocblas_-1086327935",
+        "0.20437594875693318"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_592_B_8_ld_592_592_1024",
+        "Gemm_Rocblas_-1086327935",
+        "0.28746195137500763"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1184_192_2304_ld_1184_2304_1184",
+        "Gemm_Rocblas_-1086328795",
+        "0.054507099986076356"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1272_1024_5120_ld_1272_5120_1272",
+        "Gemm_Rocblas_-1086329028",
+        "0.4124138153774638"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1288_1024_2560_ld_1288_2560_1288",
+        "Gemm_Rocblas_-1086328793",
+        "0.2523892489075661"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1288_1024_5120_ld_1288_5120_1288",
+        "Gemm_Rocblas_-1086328791",
+        "0.46110267052426934"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1320_1024_2560_ld_1320_2560_1320",
+        "Gemm_Rocblas_-1086328793",
+        "0.25414042055606845"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1320_1024_5120_ld_1320_5120_1320",
+        "Gemm_Rocblas_-1086328791",
+        "0.46308638993650675"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1360_1024_2560_ld_1360_2560_1360",
+        "Gemm_Rocblas_-1086328793",
+        "0.25349396973848337"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1360_1024_5120_ld_1360_5120_1360",
+        "Gemm_Rocblas_-1086328791",
+        "0.4627869832329453"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1480_1024_2560_ld_1480_2560_1480",
+        "Gemm_Rocblas_-1086328791",
+        "0.2761755383014679"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1480_1024_5120_ld_1480_5120_1480",
+        "Gemm_Rocblas_-1086328791",
+        "0.5057214837649775"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_2560_256_1792_ld_2560_1792_2560",
+        "Gemm_Rocblas_-1086328770",
+        "0.08643907971680165"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_2624_384_960_ld_2624_960_2624",
+        "Gemm_Rocblas_-1086328804",
+        "0.08170306973159314"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_3800_512_640_ld_3800_640_3800",
+        "Gemm_Rocblas_-1086328988",
+        "0.08198669023811814"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_3808_512_640_ld_3808_640_3808",
+        "Gemm_Rocblas_-1086328757",
+        "0.07946435995399953"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_3816_512_640_ld_3816_640_3816",
+        "Gemm_Rocblas_-1086328769",
+        "0.08588027954101568"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_400_1024_5120_ld_400_5120_400",
+        "Gemm_Rocblas_-1086328792",
+        "0.19207605957984925"
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_1184_576_768_ld_1184_576_1184",
+        "Gemm_Rocblas_-1086328437",
+        "0.05592350982129575"
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_1272_2560_1024_ld_1272_2560_1272",
+        "Gemm_Rocblas_-1086328448",
+        "0.18242175891995419"
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_1288_2560_1024_ld_1288_2560_1288",
+        "Gemm_Rocblas_-1086328438",
+        "0.22339728936553008"
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_1360_2560_1024_ld_1360_2560_1360",
+        "Gemm_Rocblas_-1086328461",
+        "0.22382084906101224"
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_25600_1408_128_ld_25600_1408_25600",
+        "Gemm_Rocblas_-1086328467",
+        "0.2567772284150124"
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_2560_1792_256_ld_2560_1792_2560",
+        "Gemm_Rocblas_-1086328448",
+        "0.07342827968299394"
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_2560_2816_256_ld_2560_2816_2560",
+        "Gemm_Rocblas_-1086328448",
+        "0.10835261963307857"
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_2624_960_384_ld_2624_960_2624",
+        "Gemm_Rocblas_-1086328437",
+        "0.07192666977643966"
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_400_5120_1024_ld_400_5120_400",
+        "Gemm_Rocblas_-1086328448",
+        "0.15598212003707881"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_1408_128_25600_ld_25600_25600_1408",
+        "Gemm_Rocblas_-1086327768",
+        "0.5302139447446453"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_1792_256_2560_ld_2560_2560_1792",
+        "Gemm_Rocblas_-1086327722",
+        "0.11714583955705166"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_192_192_1184_ld_1184_1184_192",
+        "Gemm_Rocblas_-1086327843",
+        "0.02179759992286564"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_192_384_1184_ld_1184_1184_192",
+        "Gemm_Rocblas_-1086327776",
+        "0.024350749980658296"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_2304_192_1184_ld_1184_1184_2304",
+        "Gemm_Rocblas_-1086327902",
+        "0.060087899900972845"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_2560_1024_1272_ld_1272_1272_2560",
+        "Gemm_Rocblas_-1086327709",
+        "0.19654974967241287"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_2560_1024_1288_ld_1288_1288_2560",
+        "Gemm_Rocblas_-1086327709",
+        "0.19881690919399259"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_2560_1024_1320_ld_1320_1320_2560",
+        "Gemm_Rocblas_-1086327709",
+        "0.20325048983097085"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_2560_1024_1360_ld_1360_1360_2560",
+        "Gemm_Rocblas_-1086327692",
+        "0.21027604922652238"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_2560_1024_1480_ld_1480_1480_2560",
+        "Gemm_Rocblas_-1086327709",
+        "0.22655800983309746"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_2816_256_2560_ld_2560_2560_2816",
+        "Gemm_Rocblas_-1086327725",
+        "0.17779448896646508"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_5120_1024_1272_ld_1272_1272_5120",
+        "Gemm_Rocblas_-1086327696",
+        "0.38807237728849636"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_5120_1024_1288_ld_1288_1288_5120",
+        "Gemm_Rocblas_-1086327696",
+        "0.392173801597796"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_5120_1024_1320_ld_1320_1320_5120",
+        "Gemm_Rocblas_-1086327696",
+        "0.40196875462660914"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_5120_1024_1480_ld_1480_1480_5120",
+        "Gemm_Rocblas_-1086327713",
+        "0.4495770159092817"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_576_768_1184_ld_1184_1184_576",
+        "Gemm_Rocblas_-1086327902",
+        "0.06060188978910445"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_768_256_2560_ld_2560_2560_768",
+        "Gemm_Rocblas_-1086327776",
+        "0.06976348973810673"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_960_384_2624_ld_2624_2624_960",
+        "Gemm_Rocblas_-1086327772",
+        "0.09951143994927407"
+      ]
+    ]
+  },
+  "runs": {
+    "base_1": {
+      "arm": "base_1",
+      "enable_hip": false,
+      "candidate_env_requested": {
+        "APPLIO_HIP_IMPLICIT": "1",
+        "APPLIO_HIP_DW_MULTIR": "1",
+        "APPLIO_HIP_WN_FUSED": "1",
+        "APPLIO_HIP_CAST_FUSED": "1",
+        "APPLIO_HIP_CPP_AUTOGRAD": "1",
+        "APPLIO_HIP_WINOGRAD": "1"
+      },
+      "candidate_env_effective": {
+        "APPLIO_HIP_IMPLICIT": "0",
+        "APPLIO_HIP_DW_MULTIR": "0",
+        "APPLIO_HIP_WN_FUSED": "0",
+        "APPLIO_HIP_CAST_FUSED": "0",
+        "APPLIO_HIP_CPP_AUTOGRAD": "0",
+        "APPLIO_HIP_WINOGRAD": "0"
+      },
+      "hook_flags_observed": {
+        "enable_hip": false,
+        "enable_conv": false,
+        "enable_implicit": null,
+        "enable_dw_multir": null,
+        "enable_wn_fused": false,
+        "enable_cast_fused": false,
+        "enable_cpp_autograd": false
+      },
+      "rc": 0,
+      "saved_model_ok": true,
+      "saved_models": [
+        {
+          "filename": "hipab_base_1_1795757903_6e_186s.pth",
+          "sha256": "2020827eab9475e64982b351a65618c7068ee863e13a3e0b1b301778e57b2750",
+          "bytes": 55180437,
+          "weight_tensors": 457,
+          "epoch": 6,
+          "step": 186,
+          "loaded_on_cpu": true,
+          "all_weights_finite": true
+        }
+      ],
+      "gemm_tuning": {
+        "installed": false,
+        "requested": false
+      },
+      "tunable_csv_requested": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/src/tuning/gfx1030_torch211_rocblas56_winograd.csv",
+      "tunable_csv_effective": "",
+      "tunable_environment": {
+        "PYTORCH_TUNABLEOP_HIPBLASLT_ENABLED": "0",
+        "PYTORCH_TUNABLEOP_ROCBLAS_ENABLED": "1",
+        "PYTORCH_TUNABLEOP_ROTATING_BUFFER_SIZE": "0",
+        "PYTORCH_TUNABLEOP_VERBOSE": "0",
+        "PYTORCH_TUNABLEOP_ENABLED": "0",
+        "PYTORCH_TUNABLEOP_TUNING": "0",
+        "PYTORCH_TUNABLEOP_RECORD_UNTUNED": "0"
+      },
+      "tunable_source_manifest": null,
+      "tunable_source_sha256_after": null,
+      "cpp_shim_loaded": true,
+      "hip_so_sha256": "238129bf76e4775caed7fe9f1597560d6436132abbd3d8b61be1160ef03d608e",
+      "cpp_so_sha256": "e63b1f7d0666f210df3ca87258b6df95a3e9fa4eeac64741f6ebdfde39493809",
+      "hook_py_sha256": "a534bb35e9f3eb29255767eb9fd60a6b19ae51553f089bc20831a4f25ea5e2c6",
+      "wall_s": 93.41,
+      "epochs_completed": 6,
+      "epoch_seconds_raw": [
+        15.272723197937012,
+        11.41573691368103,
+        11.3278329372406,
+        11.414881229400635,
+        11.396362543106079,
+        11.473206043243408
+      ],
+      "epoch_seconds": [
+        15.273,
+        11.416,
+        11.328,
+        11.415,
+        11.396,
+        11.473
+      ],
+      "steady_median_s": 11.406,
+      "projected_100ep_min_steady_only": 19.01,
+      "nonfinite_losses_total": 0,
+      "d_nonfinite_grads_total": 5,
+      "g_nonfinite_grads_total": 11,
+      "final_scale": 32.0,
+      "last_loss_d": 4.0431,
+      "last_loss_g": 28.5168,
+      "last_mel": 15.9247,
+      "peak_vram_gb": 4.476,
+      "hip_hits": {},
+      "tunable_source_unchanged": true
+    },
+    "hip_1": {
+      "arm": "hip_1",
+      "enable_hip": true,
+      "candidate_env_requested": {
+        "APPLIO_HIP_IMPLICIT": "1",
+        "APPLIO_HIP_DW_MULTIR": "1",
+        "APPLIO_HIP_WN_FUSED": "1",
+        "APPLIO_HIP_CAST_FUSED": "1",
+        "APPLIO_HIP_CPP_AUTOGRAD": "1",
+        "APPLIO_HIP_WINOGRAD": "1"
+      },
+      "candidate_env_effective": {
+        "APPLIO_HIP_IMPLICIT": "1",
+        "APPLIO_HIP_DW_MULTIR": "1",
+        "APPLIO_HIP_WN_FUSED": "1",
+        "APPLIO_HIP_CAST_FUSED": "1",
+        "APPLIO_HIP_CPP_AUTOGRAD": "1",
+        "APPLIO_HIP_WINOGRAD": "1"
+      },
+      "hook_flags_observed": {
+        "enable_hip": true,
+        "enable_conv": true,
+        "enable_implicit": null,
+        "enable_dw_multir": null,
+        "enable_wn_fused": true,
+        "enable_cast_fused": true,
+        "enable_cpp_autograd": true
+      },
+      "rc": 0,
+      "saved_model_ok": true,
+      "saved_models": [
+        {
+          "filename": "hipab_hip_1_1795757997_6e_186s.pth",
+          "sha256": "41441543289f2ade8fad3ef8ae75310f1e08d58ec25ffe780d969a079a8ac0ed",
+          "bytes": 55179974,
+          "weight_tensors": 457,
+          "epoch": 6,
+          "step": 186,
+          "loaded_on_cpu": true,
+          "all_weights_finite": true
+        }
+      ],
+      "gemm_tuning": {
+        "source_csv": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/src/tuning/gfx1030_torch211_rocblas56_winograd.csv",
+        "source_sha256": "1f42809758758fcbf5ed3542d9926d17e14afa320ff49cd213c9301d1d0111ba",
+        "source_bytes": 6074,
+        "source_validators": [
+          [
+            "PT_VERSION",
+            "2.11.0"
+          ],
+          [
+            "HIP_VERSION",
+            "715"
+          ],
+          [
+            "HIPBLASLT_VERSION",
+            "100401-8d1ae90e"
+          ],
+          [
+            "GCN_ARCH_NAME",
+            "gfx1030"
+          ],
+          [
+            "ROCBLAS_VERSION",
+            "5.6.0.8d1ae90e"
+          ]
+        ],
+        "source_row_count": 56,
+        "source_solutions": [
+          [
+            "GemmStridedBatchedTunableOp_Half_NN",
+            "nn_148_192_192_B_8_ld_148_192_148",
+            "Gemm_Rocblas_-1086328957",
+            "0.015069959927350284"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NN",
+            "nn_148_384_192_B_8_ld_148_192_148",
+            "Gemm_Rocblas_-1086328918",
+            "0.01884555984288454"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NN",
+            "nn_408_1024_1024_B_8_ld_408_1024_408",
+            "Gemm_Rocblas_-1086329028",
+            "0.2614079982042312"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NN",
+            "nn_592_1024_1024_B_8_ld_592_1024_592",
+            "Gemm_Rocblas_-1086328788",
+            "0.298157948255539"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NT",
+            "nt_148_192_384_B_8_ld_148_192_148",
+            "Gemm_Rocblas_-1086328519",
+            "0.018451169896870855"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NT",
+            "nt_408_1024_1024_B_8_ld_408_1024_408",
+            "Gemm_Rocblas_-1086328438",
+            "0.25244799852371214"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NT",
+            "nt_592_1024_1024_B_8_ld_592_1024_592",
+            "Gemm_Rocblas_-1086328448",
+            "0.2941179469227791"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_320_B_8_ld_320_320_1024",
+            "Gemm_Rocblas_-1086327935",
+            "0.14730999916791918"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_336_B_8_ld_336_336_1024",
+            "Gemm_Rocblas_-1086327907",
+            "0.15408399924635893"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_352_B_8_ld_352_352_1024",
+            "Gemm_Rocblas_-1086327935",
+            "0.17336999922990798"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_368_B_8_ld_368_368_1024",
+            "Gemm_Rocblas_-1086327935",
+            "0.17994394972920422"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_408_B_8_ld_408_408_1024",
+            "Gemm_Rocblas_-1086327935",
+            "0.20437594875693318"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_592_B_8_ld_592_592_1024",
+            "Gemm_Rocblas_-1086327935",
+            "0.28746195137500763"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1184_192_2304_ld_1184_2304_1184",
+            "Gemm_Rocblas_-1086328795",
+            "0.054507099986076356"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1272_1024_5120_ld_1272_5120_1272",
+            "Gemm_Rocblas_-1086329028",
+            "0.4124138153774638"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1288_1024_2560_ld_1288_2560_1288",
+            "Gemm_Rocblas_-1086328793",
+            "0.2523892489075661"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1288_1024_5120_ld_1288_5120_1288",
+            "Gemm_Rocblas_-1086328791",
+            "0.46110267052426934"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1320_1024_2560_ld_1320_2560_1320",
+            "Gemm_Rocblas_-1086328793",
+            "0.25414042055606845"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1320_1024_5120_ld_1320_5120_1320",
+            "Gemm_Rocblas_-1086328791",
+            "0.46308638993650675"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1360_1024_2560_ld_1360_2560_1360",
+            "Gemm_Rocblas_-1086328793",
+            "0.25349396973848337"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1360_1024_5120_ld_1360_5120_1360",
+            "Gemm_Rocblas_-1086328791",
+            "0.4627869832329453"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1480_1024_2560_ld_1480_2560_1480",
+            "Gemm_Rocblas_-1086328791",
+            "0.2761755383014679"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1480_1024_5120_ld_1480_5120_1480",
+            "Gemm_Rocblas_-1086328791",
+            "0.5057214837649775"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_2560_256_1792_ld_2560_1792_2560",
+            "Gemm_Rocblas_-1086328770",
+            "0.08643907971680165"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_2624_384_960_ld_2624_960_2624",
+            "Gemm_Rocblas_-1086328804",
+            "0.08170306973159314"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_3800_512_640_ld_3800_640_3800",
+            "Gemm_Rocblas_-1086328988",
+            "0.08198669023811814"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_3808_512_640_ld_3808_640_3808",
+            "Gemm_Rocblas_-1086328757",
+            "0.07946435995399953"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_3816_512_640_ld_3816_640_3816",
+            "Gemm_Rocblas_-1086328769",
+            "0.08588027954101568"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_400_1024_5120_ld_400_5120_400",
+            "Gemm_Rocblas_-1086328792",
+            "0.19207605957984925"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_1184_576_768_ld_1184_576_1184",
+            "Gemm_Rocblas_-1086328437",
+            "0.05592350982129575"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_1272_2560_1024_ld_1272_2560_1272",
+            "Gemm_Rocblas_-1086328448",
+            "0.18242175891995419"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_1288_2560_1024_ld_1288_2560_1288",
+            "Gemm_Rocblas_-1086328438",
+            "0.22339728936553008"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_1360_2560_1024_ld_1360_2560_1360",
+            "Gemm_Rocblas_-1086328461",
+            "0.22382084906101224"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_25600_1408_128_ld_25600_1408_25600",
+            "Gemm_Rocblas_-1086328467",
+            "0.2567772284150124"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_2560_1792_256_ld_2560_1792_2560",
+            "Gemm_Rocblas_-1086328448",
+            "0.07342827968299394"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_2560_2816_256_ld_2560_2816_2560",
+            "Gemm_Rocblas_-1086328448",
+            "0.10835261963307857"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_2624_960_384_ld_2624_960_2624",
+            "Gemm_Rocblas_-1086328437",
+            "0.07192666977643966"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_400_5120_1024_ld_400_5120_400",
+            "Gemm_Rocblas_-1086328448",
+            "0.15598212003707881"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_1408_128_25600_ld_25600_25600_1408",
+            "Gemm_Rocblas_-1086327768",
+            "0.5302139447446453"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_1792_256_2560_ld_2560_2560_1792",
+            "Gemm_Rocblas_-1086327722",
+            "0.11714583955705166"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_192_192_1184_ld_1184_1184_192",
+            "Gemm_Rocblas_-1086327843",
+            "0.02179759992286564"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_192_384_1184_ld_1184_1184_192",
+            "Gemm_Rocblas_-1086327776",
+            "0.024350749980658296"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2304_192_1184_ld_1184_1184_2304",
+            "Gemm_Rocblas_-1086327902",
+            "0.060087899900972845"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2560_1024_1272_ld_1272_1272_2560",
+            "Gemm_Rocblas_-1086327709",
+            "0.19654974967241287"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2560_1024_1288_ld_1288_1288_2560",
+            "Gemm_Rocblas_-1086327709",
+            "0.19881690919399259"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2560_1024_1320_ld_1320_1320_2560",
+            "Gemm_Rocblas_-1086327709",
+            "0.20325048983097085"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2560_1024_1360_ld_1360_1360_2560",
+            "Gemm_Rocblas_-1086327692",
+            "0.21027604922652238"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2560_1024_1480_ld_1480_1480_2560",
+            "Gemm_Rocblas_-1086327709",
+            "0.22655800983309746"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2816_256_2560_ld_2560_2560_2816",
+            "Gemm_Rocblas_-1086327725",
+            "0.17779448896646508"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_5120_1024_1272_ld_1272_1272_5120",
+            "Gemm_Rocblas_-1086327696",
+            "0.38807237728849636"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_5120_1024_1288_ld_1288_1288_5120",
+            "Gemm_Rocblas_-1086327696",
+            "0.392173801597796"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_5120_1024_1320_ld_1320_1320_5120",
+            "Gemm_Rocblas_-1086327696",
+            "0.40196875462660914"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_5120_1024_1480_ld_1480_1480_5120",
+            "Gemm_Rocblas_-1086327713",
+            "0.4495770159092817"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_576_768_1184_ld_1184_1184_576",
+            "Gemm_Rocblas_-1086327902",
+            "0.06060188978910445"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_768_256_2560_ld_2560_2560_768",
+            "Gemm_Rocblas_-1086327776",
+            "0.06976348973810673"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_960_384_2624_ld_2624_2624_960",
+            "Gemm_Rocblas_-1086327772",
+            "0.09951143994927407"
+          ]
+        ],
+        "installed": true,
+        "requested": true,
+        "pid": 1273979,
+        "runtime_validators": [
+          [
+            "PT_VERSION",
+            "2.11.0"
+          ],
+          [
+            "HIP_VERSION",
+            "715"
+          ],
+          [
+            "HIPBLASLT_VERSION",
+            "100401-8d1ae90e"
+          ],
+          [
+            "GCN_ARCH_NAME",
+            "gfx1030"
+          ],
+          [
+            "ROCBLAS_VERSION",
+            "5.6.0.8d1ae90e"
+          ]
+        ],
+        "loaded_row_count": 56,
+        "loaded_solutions": [
+          [
+            "GemmStridedBatchedTunableOp_Half_NN",
+            "nn_592_1024_1024_B_8_ld_592_1024_592",
+            "Gemm_Rocblas_-1086328788",
+            0.298157948255539
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NN",
+            "nn_408_1024_1024_B_8_ld_408_1024_408",
+            "Gemm_Rocblas_-1086329028",
+            0.2614079982042312
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NN",
+            "nn_148_384_192_B_8_ld_148_192_148",
+            "Gemm_Rocblas_-1086328918",
+            0.01884555984288454
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NN",
+            "nn_148_192_192_B_8_ld_148_192_148",
+            "Gemm_Rocblas_-1086328957",
+            0.015069959927350284
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NT",
+            "nt_592_1024_1024_B_8_ld_592_1024_592",
+            "Gemm_Rocblas_-1086328448",
+            0.2941179469227791
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NT",
+            "nt_408_1024_1024_B_8_ld_408_1024_408",
+            "Gemm_Rocblas_-1086328438",
+            0.25244799852371214
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NT",
+            "nt_148_192_384_B_8_ld_148_192_148",
+            "Gemm_Rocblas_-1086328519",
+            0.018451169896870855
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_960_384_2624_ld_2624_2624_960",
+            "Gemm_Rocblas_-1086327772",
+            0.09951143994927407
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_768_256_2560_ld_2560_2560_768",
+            "Gemm_Rocblas_-1086327776",
+            0.06976348973810673
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_576_768_1184_ld_1184_1184_576",
+            "Gemm_Rocblas_-1086327902",
+            0.06060188978910445
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_5120_1024_1480_ld_1480_1480_5120",
+            "Gemm_Rocblas_-1086327713",
+            0.4495770159092817
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_5120_1024_1320_ld_1320_1320_5120",
+            "Gemm_Rocblas_-1086327696",
+            0.40196875462660914
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_192_192_1184_ld_1184_1184_192",
+            "Gemm_Rocblas_-1086327843",
+            0.02179759992286564
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_1792_256_2560_ld_2560_2560_1792",
+            "Gemm_Rocblas_-1086327722",
+            0.11714583955705166
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2560_1024_1320_ld_1320_1320_2560",
+            "Gemm_Rocblas_-1086327709",
+            0.20325048983097085
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_5120_1024_1272_ld_1272_1272_5120",
+            "Gemm_Rocblas_-1086327696",
+            0.38807237728849636
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2304_192_1184_ld_1184_1184_2304",
+            "Gemm_Rocblas_-1086327902",
+            0.060087899900972845
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2560_1024_1272_ld_1272_1272_2560",
+            "Gemm_Rocblas_-1086327709",
+            0.19654974967241287
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_1408_128_25600_ld_25600_25600_1408",
+            "Gemm_Rocblas_-1086327768",
+            0.5302139447446453
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2560_1024_1288_ld_1288_1288_2560",
+            "Gemm_Rocblas_-1086327709",
+            0.19881690919399259
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2560_1024_1480_ld_1480_1480_2560",
+            "Gemm_Rocblas_-1086327709",
+            0.22655800983309746
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_192_384_1184_ld_1184_1184_192",
+            "Gemm_Rocblas_-1086327776",
+            0.024350749980658296
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2560_1024_1360_ld_1360_1360_2560",
+            "Gemm_Rocblas_-1086327692",
+            0.21027604922652238
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_5120_1024_1288_ld_1288_1288_5120",
+            "Gemm_Rocblas_-1086327696",
+            0.392173801597796
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2816_256_2560_ld_2560_2560_2816",
+            "Gemm_Rocblas_-1086327725",
+            0.17779448896646508
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_408_B_8_ld_408_408_1024",
+            "Gemm_Rocblas_-1086327935",
+            0.20437594875693318
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_352_B_8_ld_352_352_1024",
+            "Gemm_Rocblas_-1086327935",
+            0.17336999922990798
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_592_B_8_ld_592_592_1024",
+            "Gemm_Rocblas_-1086327935",
+            0.28746195137500763
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_368_B_8_ld_368_368_1024",
+            "Gemm_Rocblas_-1086327935",
+            0.17994394972920422
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_336_B_8_ld_336_336_1024",
+            "Gemm_Rocblas_-1086327907",
+            0.15408399924635893
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_320_B_8_ld_320_320_1024",
+            "Gemm_Rocblas_-1086327935",
+            0.14730999916791918
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_3816_512_640_ld_3816_640_3816",
+            "Gemm_Rocblas_-1086328769",
+            0.08588027954101568
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_3808_512_640_ld_3808_640_3808",
+            "Gemm_Rocblas_-1086328757",
+            0.07946435995399953
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1184_192_2304_ld_1184_2304_1184",
+            "Gemm_Rocblas_-1086328795",
+            0.054507099986076356
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1480_1024_5120_ld_1480_5120_1480",
+            "Gemm_Rocblas_-1086328791",
+            0.5057214837649775
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1272_1024_5120_ld_1272_5120_1272",
+            "Gemm_Rocblas_-1086329028",
+            0.4124138153774638
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1288_1024_5120_ld_1288_5120_1288",
+            "Gemm_Rocblas_-1086328791",
+            0.46110267052426934
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_2560_256_1792_ld_2560_1792_2560",
+            "Gemm_Rocblas_-1086328770",
+            0.08643907971680165
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1288_1024_2560_ld_1288_2560_1288",
+            "Gemm_Rocblas_-1086328793",
+            0.2523892489075661
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1480_1024_2560_ld_1480_2560_1480",
+            "Gemm_Rocblas_-1086328791",
+            0.2761755383014679
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1320_1024_2560_ld_1320_2560_1320",
+            "Gemm_Rocblas_-1086328793",
+            0.25414042055606845
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_400_1024_5120_ld_400_5120_400",
+            "Gemm_Rocblas_-1086328792",
+            0.19207605957984925
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1360_1024_5120_ld_1360_5120_1360",
+            "Gemm_Rocblas_-1086328791",
+            0.4627869832329453
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1360_1024_2560_ld_1360_2560_1360",
+            "Gemm_Rocblas_-1086328793",
+            0.25349396973848337
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_2624_384_960_ld_2624_960_2624",
+            "Gemm_Rocblas_-1086328804",
+            0.08170306973159314
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1320_1024_5120_ld_1320_5120_1320",
+            "Gemm_Rocblas_-1086328791",
+            0.46308638993650675
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_3800_512_640_ld_3800_640_3800",
+            "Gemm_Rocblas_-1086328988",
+            0.08198669023811814
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_2560_2816_256_ld_2560_2816_2560",
+            "Gemm_Rocblas_-1086328448",
+            0.10835261963307857
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_2624_960_384_ld_2624_960_2624",
+            "Gemm_Rocblas_-1086328437",
+            0.07192666977643966
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_25600_1408_128_ld_25600_1408_25600",
+            "Gemm_Rocblas_-1086328467",
+            0.2567772284150124
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_400_5120_1024_ld_400_5120_400",
+            "Gemm_Rocblas_-1086328448",
+            0.15598212003707881
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_1360_2560_1024_ld_1360_2560_1360",
+            "Gemm_Rocblas_-1086328461",
+            0.22382084906101224
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_2560_1792_256_ld_2560_1792_2560",
+            "Gemm_Rocblas_-1086328448",
+            0.07342827968299394
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_1288_2560_1024_ld_1288_2560_1288",
+            "Gemm_Rocblas_-1086328438",
+            0.22339728936553008
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_1272_2560_1024_ld_1272_2560_1272",
+            "Gemm_Rocblas_-1086328448",
+            0.18242175891995419
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_1184_576_768_ld_1184_576_1184",
+            "Gemm_Rocblas_-1086328437",
+            0.05592350982129575
+          ]
+        ],
+        "automatic_output_csv": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/results/applio_train_ab/v7_math_abba_20261127/hip_1/tunable_runtime_1273979_1795758005305325804/automatic.csv",
+        "effective_environment": {
+          "PYTORCH_TUNABLEOP_HIPBLASLT_ENABLED": "0",
+          "PYTORCH_TUNABLEOP_ROCBLAS_ENABLED": "1",
+          "PYTORCH_TUNABLEOP_ROTATING_BUFFER_SIZE": "0",
+          "PYTORCH_TUNABLEOP_VERBOSE": "0"
+        },
+        "torch_version": "2.11.0+rocm10.0.0",
+        "hip_version": "7.15.26333",
+        "compute_contract": "rocBLAS Half inputs/output with FP32 GEMM accumulation",
+        "effective_flags": {
+          "enabled": true,
+          "tuning_enabled": false,
+          "record_untuned_enabled": false
+        },
+        "source_sha256_after": "1f42809758758fcbf5ed3542d9926d17e14afa320ff49cd213c9301d1d0111ba",
+        "source_unchanged": true
+      },
+      "tunable_csv_requested": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/src/tuning/gfx1030_torch211_rocblas56_winograd.csv",
+      "tunable_csv_effective": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/src/tuning/gfx1030_torch211_rocblas56_winograd.csv",
+      "tunable_environment": {
+        "PYTORCH_TUNABLEOP_HIPBLASLT_ENABLED": "0",
+        "PYTORCH_TUNABLEOP_ROCBLAS_ENABLED": "1",
+        "PYTORCH_TUNABLEOP_ROTATING_BUFFER_SIZE": "0",
+        "PYTORCH_TUNABLEOP_VERBOSE": "0"
+      },
+      "tunable_source_manifest": {
+        "source_csv": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/src/tuning/gfx1030_torch211_rocblas56_winograd.csv",
+        "source_sha256": "1f42809758758fcbf5ed3542d9926d17e14afa320ff49cd213c9301d1d0111ba",
+        "source_bytes": 6074,
+        "source_validators": [
+          [
+            "PT_VERSION",
+            "2.11.0"
+          ],
+          [
+            "HIP_VERSION",
+            "715"
+          ],
+          [
+            "HIPBLASLT_VERSION",
+            "100401-8d1ae90e"
+          ],
+          [
+            "GCN_ARCH_NAME",
+            "gfx1030"
+          ],
+          [
+            "ROCBLAS_VERSION",
+            "5.6.0.8d1ae90e"
+          ]
+        ],
+        "source_row_count": 56,
+        "source_solutions": [
+          [
+            "GemmStridedBatchedTunableOp_Half_NN",
+            "nn_148_192_192_B_8_ld_148_192_148",
+            "Gemm_Rocblas_-1086328957",
+            "0.015069959927350284"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NN",
+            "nn_148_384_192_B_8_ld_148_192_148",
+            "Gemm_Rocblas_-1086328918",
+            "0.01884555984288454"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NN",
+            "nn_408_1024_1024_B_8_ld_408_1024_408",
+            "Gemm_Rocblas_-1086329028",
+            "0.2614079982042312"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NN",
+            "nn_592_1024_1024_B_8_ld_592_1024_592",
+            "Gemm_Rocblas_-1086328788",
+            "0.298157948255539"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NT",
+            "nt_148_192_384_B_8_ld_148_192_148",
+            "Gemm_Rocblas_-1086328519",
+            "0.018451169896870855"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NT",
+            "nt_408_1024_1024_B_8_ld_408_1024_408",
+            "Gemm_Rocblas_-1086328438",
+            "0.25244799852371214"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NT",
+            "nt_592_1024_1024_B_8_ld_592_1024_592",
+            "Gemm_Rocblas_-1086328448",
+            "0.2941179469227791"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_320_B_8_ld_320_320_1024",
+            "Gemm_Rocblas_-1086327935",
+            "0.14730999916791918"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_336_B_8_ld_336_336_1024",
+            "Gemm_Rocblas_-1086327907",
+            "0.15408399924635893"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_352_B_8_ld_352_352_1024",
+            "Gemm_Rocblas_-1086327935",
+            "0.17336999922990798"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_368_B_8_ld_368_368_1024",
+            "Gemm_Rocblas_-1086327935",
+            "0.17994394972920422"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_408_B_8_ld_408_408_1024",
+            "Gemm_Rocblas_-1086327935",
+            "0.20437594875693318"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_592_B_8_ld_592_592_1024",
+            "Gemm_Rocblas_-1086327935",
+            "0.28746195137500763"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1184_192_2304_ld_1184_2304_1184",
+            "Gemm_Rocblas_-1086328795",
+            "0.054507099986076356"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1272_1024_5120_ld_1272_5120_1272",
+            "Gemm_Rocblas_-1086329028",
+            "0.4124138153774638"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1288_1024_2560_ld_1288_2560_1288",
+            "Gemm_Rocblas_-1086328793",
+            "0.2523892489075661"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1288_1024_5120_ld_1288_5120_1288",
+            "Gemm_Rocblas_-1086328791",
+            "0.46110267052426934"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1320_1024_2560_ld_1320_2560_1320",
+            "Gemm_Rocblas_-1086328793",
+            "0.25414042055606845"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1320_1024_5120_ld_1320_5120_1320",
+            "Gemm_Rocblas_-1086328791",
+            "0.46308638993650675"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1360_1024_2560_ld_1360_2560_1360",
+            "Gemm_Rocblas_-1086328793",
+            "0.25349396973848337"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1360_1024_5120_ld_1360_5120_1360",
+            "Gemm_Rocblas_-1086328791",
+            "0.4627869832329453"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1480_1024_2560_ld_1480_2560_1480",
+            "Gemm_Rocblas_-1086328791",
+            "0.2761755383014679"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1480_1024_5120_ld_1480_5120_1480",
+            "Gemm_Rocblas_-1086328791",
+            "0.5057214837649775"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_2560_256_1792_ld_2560_1792_2560",
+            "Gemm_Rocblas_-1086328770",
+            "0.08643907971680165"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_2624_384_960_ld_2624_960_2624",
+            "Gemm_Rocblas_-1086328804",
+            "0.08170306973159314"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_3800_512_640_ld_3800_640_3800",
+            "Gemm_Rocblas_-1086328988",
+            "0.08198669023811814"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_3808_512_640_ld_3808_640_3808",
+            "Gemm_Rocblas_-1086328757",
+            "0.07946435995399953"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_3816_512_640_ld_3816_640_3816",
+            "Gemm_Rocblas_-1086328769",
+            "0.08588027954101568"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_400_1024_5120_ld_400_5120_400",
+            "Gemm_Rocblas_-1086328792",
+            "0.19207605957984925"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_1184_576_768_ld_1184_576_1184",
+            "Gemm_Rocblas_-1086328437",
+            "0.05592350982129575"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_1272_2560_1024_ld_1272_2560_1272",
+            "Gemm_Rocblas_-1086328448",
+            "0.18242175891995419"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_1288_2560_1024_ld_1288_2560_1288",
+            "Gemm_Rocblas_-1086328438",
+            "0.22339728936553008"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_1360_2560_1024_ld_1360_2560_1360",
+            "Gemm_Rocblas_-1086328461",
+            "0.22382084906101224"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_25600_1408_128_ld_25600_1408_25600",
+            "Gemm_Rocblas_-1086328467",
+            "0.2567772284150124"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_2560_1792_256_ld_2560_1792_2560",
+            "Gemm_Rocblas_-1086328448",
+            "0.07342827968299394"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_2560_2816_256_ld_2560_2816_2560",
+            "Gemm_Rocblas_-1086328448",
+            "0.10835261963307857"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_2624_960_384_ld_2624_960_2624",
+            "Gemm_Rocblas_-1086328437",
+            "0.07192666977643966"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_400_5120_1024_ld_400_5120_400",
+            "Gemm_Rocblas_-1086328448",
+            "0.15598212003707881"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_1408_128_25600_ld_25600_25600_1408",
+            "Gemm_Rocblas_-1086327768",
+            "0.5302139447446453"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_1792_256_2560_ld_2560_2560_1792",
+            "Gemm_Rocblas_-1086327722",
+            "0.11714583955705166"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_192_192_1184_ld_1184_1184_192",
+            "Gemm_Rocblas_-1086327843",
+            "0.02179759992286564"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_192_384_1184_ld_1184_1184_192",
+            "Gemm_Rocblas_-1086327776",
+            "0.024350749980658296"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2304_192_1184_ld_1184_1184_2304",
+            "Gemm_Rocblas_-1086327902",
+            "0.060087899900972845"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2560_1024_1272_ld_1272_1272_2560",
+            "Gemm_Rocblas_-1086327709",
+            "0.19654974967241287"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2560_1024_1288_ld_1288_1288_2560",
+            "Gemm_Rocblas_-1086327709",
+            "0.19881690919399259"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2560_1024_1320_ld_1320_1320_2560",
+            "Gemm_Rocblas_-1086327709",
+            "0.20325048983097085"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2560_1024_1360_ld_1360_1360_2560",
+            "Gemm_Rocblas_-1086327692",
+            "0.21027604922652238"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2560_1024_1480_ld_1480_1480_2560",
+            "Gemm_Rocblas_-1086327709",
+            "0.22655800983309746"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2816_256_2560_ld_2560_2560_2816",
+            "Gemm_Rocblas_-1086327725",
+            "0.17779448896646508"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_5120_1024_1272_ld_1272_1272_5120",
+            "Gemm_Rocblas_-1086327696",
+            "0.38807237728849636"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_5120_1024_1288_ld_1288_1288_5120",
+            "Gemm_Rocblas_-1086327696",
+            "0.392173801597796"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_5120_1024_1320_ld_1320_1320_5120",
+            "Gemm_Rocblas_-1086327696",
+            "0.40196875462660914"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_5120_1024_1480_ld_1480_1480_5120",
+            "Gemm_Rocblas_-1086327713",
+            "0.4495770159092817"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_576_768_1184_ld_1184_1184_576",
+            "Gemm_Rocblas_-1086327902",
+            "0.06060188978910445"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_768_256_2560_ld_2560_2560_768",
+            "Gemm_Rocblas_-1086327776",
+            "0.06976348973810673"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_960_384_2624_ld_2624_2624_960",
+            "Gemm_Rocblas_-1086327772",
+            "0.09951143994927407"
+          ]
+        ]
+      },
+      "tunable_source_sha256_after": "1f42809758758fcbf5ed3542d9926d17e14afa320ff49cd213c9301d1d0111ba",
+      "cpp_shim_loaded": true,
+      "hip_so_sha256": "238129bf76e4775caed7fe9f1597560d6436132abbd3d8b61be1160ef03d608e",
+      "cpp_so_sha256": "e63b1f7d0666f210df3ca87258b6df95a3e9fa4eeac64741f6ebdfde39493809",
+      "hook_py_sha256": "a534bb35e9f3eb29255767eb9fd60a6b19ae51553f089bc20831a4f25ea5e2c6",
+      "wall_s": 63.9,
+      "epochs_completed": 6,
+      "epoch_seconds_raw": [
+        10.012897729873657,
+        6.359727382659912,
+        6.298735618591309,
+        6.2795374393463135,
+        6.34377646446228,
+        6.280590295791626
+      ],
+      "epoch_seconds": [
+        10.013,
+        6.36,
+        6.299,
+        6.28,
+        6.344,
+        6.281
+      ],
+      "steady_median_s": 6.29,
+      "projected_100ep_min_steady_only": 10.48,
+      "nonfinite_losses_total": 0,
+      "d_nonfinite_grads_total": 5,
+      "g_nonfinite_grads_total": 11,
+      "final_scale": 32.0,
+      "last_loss_d": 4.004,
+      "last_loss_g": 28.5489,
+      "last_mel": 15.9858,
+      "peak_vram_gb": 4.819,
+      "hip_hits": {
+        "k1_192_192": 5394,
+        "c1d_192_768_K3_S1_D1": 1116,
+        "c1d_768_192_K3_S1_D1": 1116,
+        "k1_192_384": 4650,
+        "k1_1025_192": 186,
+        "c1d_192_384_K5_S1_D1": 5208,
+        "k1_96_192": 744,
+        "k1_256_1152": 744,
+        "k1_192_96": 744,
+        "k1_256_512": 186,
+        "c1d_256_256_K3_S1_D1": 744,
+        "c1d_256_256_K3_S1_D3": 186,
+        "c1d_256_256_K3_S1_D5": 186,
+        "c1d_256_256_K7_S1_D1": 744,
+        "c1d_256_256_K7_S1_D3": 186,
+        "c1d_256_256_K7_S1_D5": 186,
+        "c1d_256_256_K11_S1_D1": 744,
+        "c1d_256_256_K11_S1_D3": 186,
+        "c1d_256_256_K11_S1_D5": 186,
+        "c1d_1_128_K8_S4_D1": 186,
+        "c1d_128_128_K3_S1_D1": 744,
+        "c1d_128_128_K3_S1_D3": 186,
+        "c1d_128_128_K3_S1_D5": 186,
+        "c1d_128_128_K7_S1_D1": 744,
+        "c1d_128_128_K7_S1_D3": 186,
+        "c1d_128_128_K7_S1_D5": 186,
+        "c1d_128_128_K11_S1_D1": 744,
+        "c1d_128_128_K11_S1_D3": 186,
+        "c1d_128_128_K11_S1_D5": 186,
+        "c1d_1_64_K4_S2_D1": 186,
+        "c1d_64_64_K3_S1_D1": 744,
+        "c1d_64_64_K3_S1_D3": 186,
+        "c1d_64_64_K3_S1_D5": 186,
+        "c1d_64_64_K7_S1_D1": 744,
+        "c1d_64_64_K7_S1_D3": 186,
+        "c1d_64_64_K7_S1_D5": 186,
+        "c1d_64_64_K11_S1_D1": 744,
+        "c1d_64_64_K11_S1_D3": 186,
+        "c1d_64_64_K11_S1_D5": 186,
+        "c1d_1_32_K1_S1_D1": 186,
+        "c1d_32_32_K3_S1_D1": 744,
+        "c1d_32_32_K3_S1_D3": 186,
+        "c1d_32_32_K3_S1_D5": 186,
+        "c1d_32_32_K7_S1_D1": 744,
+        "c1d_32_32_K7_S1_D3": 186,
+        "c1d_32_32_K7_S1_D5": 186,
+        "c1d_32_32_K11_S1_D1": 744,
+        "c1d_32_32_K11_S1_D3": 186,
+        "c1d_32_32_K11_S1_D5": 186,
+        "c1d_32_1_K7_S1_D1": 186,
+        "c1d_1_16_K15_S1_D1": 744,
+        "g1d_16_64_G4": 744,
+        "g1d_64_256_G16": 744,
+        "g1d_256_1024_G64": 744,
+        "g1d_1024_1024_G256": 744,
+        "c1d_1024_1024_K5_S1_D1": 744,
+        "c2d_1_32_K5_S3": 5952,
+        "c2d_32_128_K5_S3": 5952,
+        "c2d_128_512_K5_S3": 5952,
+        "c2d_512_1024_K5_S3": 5952,
+        "c2d_1024_1024_K5_S1": 5952,
+        "c2d_1024_1_K3_S1": 5952
+      },
+      "tunable_source_unchanged": true
+    },
+    "hip_2": {
+      "arm": "hip_2",
+      "enable_hip": true,
+      "candidate_env_requested": {
+        "APPLIO_HIP_IMPLICIT": "1",
+        "APPLIO_HIP_DW_MULTIR": "1",
+        "APPLIO_HIP_WN_FUSED": "1",
+        "APPLIO_HIP_CAST_FUSED": "1",
+        "APPLIO_HIP_CPP_AUTOGRAD": "1",
+        "APPLIO_HIP_WINOGRAD": "1"
+      },
+      "candidate_env_effective": {
+        "APPLIO_HIP_IMPLICIT": "1",
+        "APPLIO_HIP_DW_MULTIR": "1",
+        "APPLIO_HIP_WN_FUSED": "1",
+        "APPLIO_HIP_CAST_FUSED": "1",
+        "APPLIO_HIP_CPP_AUTOGRAD": "1",
+        "APPLIO_HIP_WINOGRAD": "1"
+      },
+      "hook_flags_observed": {
+        "enable_hip": true,
+        "enable_conv": true,
+        "enable_implicit": null,
+        "enable_dw_multir": null,
+        "enable_wn_fused": true,
+        "enable_cast_fused": true,
+        "enable_cpp_autograd": true
+      },
+      "rc": 0,
+      "saved_model_ok": true,
+      "saved_models": [
+        {
+          "filename": "hipab_hip_2_1795758061_6e_186s.pth",
+          "sha256": "ff196c01d11686d7bff5f763cbed7d03dedb60352e0299306692fe8abf0ecb04",
+          "bytes": 55179974,
+          "weight_tensors": 457,
+          "epoch": 6,
+          "step": 186,
+          "loaded_on_cpu": true,
+          "all_weights_finite": true
+        }
+      ],
+      "gemm_tuning": {
+        "source_csv": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/src/tuning/gfx1030_torch211_rocblas56_winograd.csv",
+        "source_sha256": "1f42809758758fcbf5ed3542d9926d17e14afa320ff49cd213c9301d1d0111ba",
+        "source_bytes": 6074,
+        "source_validators": [
+          [
+            "PT_VERSION",
+            "2.11.0"
+          ],
+          [
+            "HIP_VERSION",
+            "715"
+          ],
+          [
+            "HIPBLASLT_VERSION",
+            "100401-8d1ae90e"
+          ],
+          [
+            "GCN_ARCH_NAME",
+            "gfx1030"
+          ],
+          [
+            "ROCBLAS_VERSION",
+            "5.6.0.8d1ae90e"
+          ]
+        ],
+        "source_row_count": 56,
+        "source_solutions": [
+          [
+            "GemmStridedBatchedTunableOp_Half_NN",
+            "nn_148_192_192_B_8_ld_148_192_148",
+            "Gemm_Rocblas_-1086328957",
+            "0.015069959927350284"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NN",
+            "nn_148_384_192_B_8_ld_148_192_148",
+            "Gemm_Rocblas_-1086328918",
+            "0.01884555984288454"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NN",
+            "nn_408_1024_1024_B_8_ld_408_1024_408",
+            "Gemm_Rocblas_-1086329028",
+            "0.2614079982042312"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NN",
+            "nn_592_1024_1024_B_8_ld_592_1024_592",
+            "Gemm_Rocblas_-1086328788",
+            "0.298157948255539"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NT",
+            "nt_148_192_384_B_8_ld_148_192_148",
+            "Gemm_Rocblas_-1086328519",
+            "0.018451169896870855"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NT",
+            "nt_408_1024_1024_B_8_ld_408_1024_408",
+            "Gemm_Rocblas_-1086328438",
+            "0.25244799852371214"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NT",
+            "nt_592_1024_1024_B_8_ld_592_1024_592",
+            "Gemm_Rocblas_-1086328448",
+            "0.2941179469227791"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_320_B_8_ld_320_320_1024",
+            "Gemm_Rocblas_-1086327935",
+            "0.14730999916791918"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_336_B_8_ld_336_336_1024",
+            "Gemm_Rocblas_-1086327907",
+            "0.15408399924635893"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_352_B_8_ld_352_352_1024",
+            "Gemm_Rocblas_-1086327935",
+            "0.17336999922990798"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_368_B_8_ld_368_368_1024",
+            "Gemm_Rocblas_-1086327935",
+            "0.17994394972920422"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_408_B_8_ld_408_408_1024",
+            "Gemm_Rocblas_-1086327935",
+            "0.20437594875693318"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_592_B_8_ld_592_592_1024",
+            "Gemm_Rocblas_-1086327935",
+            "0.28746195137500763"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1184_192_2304_ld_1184_2304_1184",
+            "Gemm_Rocblas_-1086328795",
+            "0.054507099986076356"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1272_1024_5120_ld_1272_5120_1272",
+            "Gemm_Rocblas_-1086329028",
+            "0.4124138153774638"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1288_1024_2560_ld_1288_2560_1288",
+            "Gemm_Rocblas_-1086328793",
+            "0.2523892489075661"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1288_1024_5120_ld_1288_5120_1288",
+            "Gemm_Rocblas_-1086328791",
+            "0.46110267052426934"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1320_1024_2560_ld_1320_2560_1320",
+            "Gemm_Rocblas_-1086328793",
+            "0.25414042055606845"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1320_1024_5120_ld_1320_5120_1320",
+            "Gemm_Rocblas_-1086328791",
+            "0.46308638993650675"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1360_1024_2560_ld_1360_2560_1360",
+            "Gemm_Rocblas_-1086328793",
+            "0.25349396973848337"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1360_1024_5120_ld_1360_5120_1360",
+            "Gemm_Rocblas_-1086328791",
+            "0.4627869832329453"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1480_1024_2560_ld_1480_2560_1480",
+            "Gemm_Rocblas_-1086328791",
+            "0.2761755383014679"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1480_1024_5120_ld_1480_5120_1480",
+            "Gemm_Rocblas_-1086328791",
+            "0.5057214837649775"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_2560_256_1792_ld_2560_1792_2560",
+            "Gemm_Rocblas_-1086328770",
+            "0.08643907971680165"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_2624_384_960_ld_2624_960_2624",
+            "Gemm_Rocblas_-1086328804",
+            "0.08170306973159314"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_3800_512_640_ld_3800_640_3800",
+            "Gemm_Rocblas_-1086328988",
+            "0.08198669023811814"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_3808_512_640_ld_3808_640_3808",
+            "Gemm_Rocblas_-1086328757",
+            "0.07946435995399953"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_3816_512_640_ld_3816_640_3816",
+            "Gemm_Rocblas_-1086328769",
+            "0.08588027954101568"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_400_1024_5120_ld_400_5120_400",
+            "Gemm_Rocblas_-1086328792",
+            "0.19207605957984925"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_1184_576_768_ld_1184_576_1184",
+            "Gemm_Rocblas_-1086328437",
+            "0.05592350982129575"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_1272_2560_1024_ld_1272_2560_1272",
+            "Gemm_Rocblas_-1086328448",
+            "0.18242175891995419"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_1288_2560_1024_ld_1288_2560_1288",
+            "Gemm_Rocblas_-1086328438",
+            "0.22339728936553008"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_1360_2560_1024_ld_1360_2560_1360",
+            "Gemm_Rocblas_-1086328461",
+            "0.22382084906101224"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_25600_1408_128_ld_25600_1408_25600",
+            "Gemm_Rocblas_-1086328467",
+            "0.2567772284150124"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_2560_1792_256_ld_2560_1792_2560",
+            "Gemm_Rocblas_-1086328448",
+            "0.07342827968299394"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_2560_2816_256_ld_2560_2816_2560",
+            "Gemm_Rocblas_-1086328448",
+            "0.10835261963307857"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_2624_960_384_ld_2624_960_2624",
+            "Gemm_Rocblas_-1086328437",
+            "0.07192666977643966"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_400_5120_1024_ld_400_5120_400",
+            "Gemm_Rocblas_-1086328448",
+            "0.15598212003707881"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_1408_128_25600_ld_25600_25600_1408",
+            "Gemm_Rocblas_-1086327768",
+            "0.5302139447446453"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_1792_256_2560_ld_2560_2560_1792",
+            "Gemm_Rocblas_-1086327722",
+            "0.11714583955705166"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_192_192_1184_ld_1184_1184_192",
+            "Gemm_Rocblas_-1086327843",
+            "0.02179759992286564"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_192_384_1184_ld_1184_1184_192",
+            "Gemm_Rocblas_-1086327776",
+            "0.024350749980658296"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2304_192_1184_ld_1184_1184_2304",
+            "Gemm_Rocblas_-1086327902",
+            "0.060087899900972845"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2560_1024_1272_ld_1272_1272_2560",
+            "Gemm_Rocblas_-1086327709",
+            "0.19654974967241287"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2560_1024_1288_ld_1288_1288_2560",
+            "Gemm_Rocblas_-1086327709",
+            "0.19881690919399259"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2560_1024_1320_ld_1320_1320_2560",
+            "Gemm_Rocblas_-1086327709",
+            "0.20325048983097085"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2560_1024_1360_ld_1360_1360_2560",
+            "Gemm_Rocblas_-1086327692",
+            "0.21027604922652238"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2560_1024_1480_ld_1480_1480_2560",
+            "Gemm_Rocblas_-1086327709",
+            "0.22655800983309746"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2816_256_2560_ld_2560_2560_2816",
+            "Gemm_Rocblas_-1086327725",
+            "0.17779448896646508"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_5120_1024_1272_ld_1272_1272_5120",
+            "Gemm_Rocblas_-1086327696",
+            "0.38807237728849636"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_5120_1024_1288_ld_1288_1288_5120",
+            "Gemm_Rocblas_-1086327696",
+            "0.392173801597796"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_5120_1024_1320_ld_1320_1320_5120",
+            "Gemm_Rocblas_-1086327696",
+            "0.40196875462660914"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_5120_1024_1480_ld_1480_1480_5120",
+            "Gemm_Rocblas_-1086327713",
+            "0.4495770159092817"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_576_768_1184_ld_1184_1184_576",
+            "Gemm_Rocblas_-1086327902",
+            "0.06060188978910445"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_768_256_2560_ld_2560_2560_768",
+            "Gemm_Rocblas_-1086327776",
+            "0.06976348973810673"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_960_384_2624_ld_2624_2624_960",
+            "Gemm_Rocblas_-1086327772",
+            "0.09951143994927407"
+          ]
+        ],
+        "installed": true,
+        "requested": true,
+        "pid": 1275017,
+        "runtime_validators": [
+          [
+            "PT_VERSION",
+            "2.11.0"
+          ],
+          [
+            "HIP_VERSION",
+            "715"
+          ],
+          [
+            "HIPBLASLT_VERSION",
+            "100401-8d1ae90e"
+          ],
+          [
+            "GCN_ARCH_NAME",
+            "gfx1030"
+          ],
+          [
+            "ROCBLAS_VERSION",
+            "5.6.0.8d1ae90e"
+          ]
+        ],
+        "loaded_row_count": 56,
+        "loaded_solutions": [
+          [
+            "GemmStridedBatchedTunableOp_Half_NN",
+            "nn_592_1024_1024_B_8_ld_592_1024_592",
+            "Gemm_Rocblas_-1086328788",
+            0.298157948255539
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NN",
+            "nn_408_1024_1024_B_8_ld_408_1024_408",
+            "Gemm_Rocblas_-1086329028",
+            0.2614079982042312
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NN",
+            "nn_148_384_192_B_8_ld_148_192_148",
+            "Gemm_Rocblas_-1086328918",
+            0.01884555984288454
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NN",
+            "nn_148_192_192_B_8_ld_148_192_148",
+            "Gemm_Rocblas_-1086328957",
+            0.015069959927350284
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NT",
+            "nt_592_1024_1024_B_8_ld_592_1024_592",
+            "Gemm_Rocblas_-1086328448",
+            0.2941179469227791
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NT",
+            "nt_408_1024_1024_B_8_ld_408_1024_408",
+            "Gemm_Rocblas_-1086328438",
+            0.25244799852371214
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NT",
+            "nt_148_192_384_B_8_ld_148_192_148",
+            "Gemm_Rocblas_-1086328519",
+            0.018451169896870855
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_960_384_2624_ld_2624_2624_960",
+            "Gemm_Rocblas_-1086327772",
+            0.09951143994927407
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_768_256_2560_ld_2560_2560_768",
+            "Gemm_Rocblas_-1086327776",
+            0.06976348973810673
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_576_768_1184_ld_1184_1184_576",
+            "Gemm_Rocblas_-1086327902",
+            0.06060188978910445
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_5120_1024_1480_ld_1480_1480_5120",
+            "Gemm_Rocblas_-1086327713",
+            0.4495770159092817
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_5120_1024_1320_ld_1320_1320_5120",
+            "Gemm_Rocblas_-1086327696",
+            0.40196875462660914
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_192_192_1184_ld_1184_1184_192",
+            "Gemm_Rocblas_-1086327843",
+            0.02179759992286564
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_1792_256_2560_ld_2560_2560_1792",
+            "Gemm_Rocblas_-1086327722",
+            0.11714583955705166
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2560_1024_1320_ld_1320_1320_2560",
+            "Gemm_Rocblas_-1086327709",
+            0.20325048983097085
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_5120_1024_1272_ld_1272_1272_5120",
+            "Gemm_Rocblas_-1086327696",
+            0.38807237728849636
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2304_192_1184_ld_1184_1184_2304",
+            "Gemm_Rocblas_-1086327902",
+            0.060087899900972845
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2560_1024_1272_ld_1272_1272_2560",
+            "Gemm_Rocblas_-1086327709",
+            0.19654974967241287
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_1408_128_25600_ld_25600_25600_1408",
+            "Gemm_Rocblas_-1086327768",
+            0.5302139447446453
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2560_1024_1288_ld_1288_1288_2560",
+            "Gemm_Rocblas_-1086327709",
+            0.19881690919399259
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2560_1024_1480_ld_1480_1480_2560",
+            "Gemm_Rocblas_-1086327709",
+            0.22655800983309746
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_192_384_1184_ld_1184_1184_192",
+            "Gemm_Rocblas_-1086327776",
+            0.024350749980658296
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2560_1024_1360_ld_1360_1360_2560",
+            "Gemm_Rocblas_-1086327692",
+            0.21027604922652238
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_5120_1024_1288_ld_1288_1288_5120",
+            "Gemm_Rocblas_-1086327696",
+            0.392173801597796
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2816_256_2560_ld_2560_2560_2816",
+            "Gemm_Rocblas_-1086327725",
+            0.17779448896646508
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_408_B_8_ld_408_408_1024",
+            "Gemm_Rocblas_-1086327935",
+            0.20437594875693318
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_352_B_8_ld_352_352_1024",
+            "Gemm_Rocblas_-1086327935",
+            0.17336999922990798
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_592_B_8_ld_592_592_1024",
+            "Gemm_Rocblas_-1086327935",
+            0.28746195137500763
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_368_B_8_ld_368_368_1024",
+            "Gemm_Rocblas_-1086327935",
+            0.17994394972920422
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_336_B_8_ld_336_336_1024",
+            "Gemm_Rocblas_-1086327907",
+            0.15408399924635893
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_320_B_8_ld_320_320_1024",
+            "Gemm_Rocblas_-1086327935",
+            0.14730999916791918
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_3816_512_640_ld_3816_640_3816",
+            "Gemm_Rocblas_-1086328769",
+            0.08588027954101568
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_3808_512_640_ld_3808_640_3808",
+            "Gemm_Rocblas_-1086328757",
+            0.07946435995399953
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1184_192_2304_ld_1184_2304_1184",
+            "Gemm_Rocblas_-1086328795",
+            0.054507099986076356
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1480_1024_5120_ld_1480_5120_1480",
+            "Gemm_Rocblas_-1086328791",
+            0.5057214837649775
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1272_1024_5120_ld_1272_5120_1272",
+            "Gemm_Rocblas_-1086329028",
+            0.4124138153774638
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1288_1024_5120_ld_1288_5120_1288",
+            "Gemm_Rocblas_-1086328791",
+            0.46110267052426934
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_2560_256_1792_ld_2560_1792_2560",
+            "Gemm_Rocblas_-1086328770",
+            0.08643907971680165
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1288_1024_2560_ld_1288_2560_1288",
+            "Gemm_Rocblas_-1086328793",
+            0.2523892489075661
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1480_1024_2560_ld_1480_2560_1480",
+            "Gemm_Rocblas_-1086328791",
+            0.2761755383014679
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1320_1024_2560_ld_1320_2560_1320",
+            "Gemm_Rocblas_-1086328793",
+            0.25414042055606845
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_400_1024_5120_ld_400_5120_400",
+            "Gemm_Rocblas_-1086328792",
+            0.19207605957984925
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1360_1024_5120_ld_1360_5120_1360",
+            "Gemm_Rocblas_-1086328791",
+            0.4627869832329453
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1360_1024_2560_ld_1360_2560_1360",
+            "Gemm_Rocblas_-1086328793",
+            0.25349396973848337
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_2624_384_960_ld_2624_960_2624",
+            "Gemm_Rocblas_-1086328804",
+            0.08170306973159314
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1320_1024_5120_ld_1320_5120_1320",
+            "Gemm_Rocblas_-1086328791",
+            0.46308638993650675
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_3800_512_640_ld_3800_640_3800",
+            "Gemm_Rocblas_-1086328988",
+            0.08198669023811814
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_2560_2816_256_ld_2560_2816_2560",
+            "Gemm_Rocblas_-1086328448",
+            0.10835261963307857
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_2624_960_384_ld_2624_960_2624",
+            "Gemm_Rocblas_-1086328437",
+            0.07192666977643966
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_25600_1408_128_ld_25600_1408_25600",
+            "Gemm_Rocblas_-1086328467",
+            0.2567772284150124
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_400_5120_1024_ld_400_5120_400",
+            "Gemm_Rocblas_-1086328448",
+            0.15598212003707881
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_1360_2560_1024_ld_1360_2560_1360",
+            "Gemm_Rocblas_-1086328461",
+            0.22382084906101224
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_2560_1792_256_ld_2560_1792_2560",
+            "Gemm_Rocblas_-1086328448",
+            0.07342827968299394
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_1288_2560_1024_ld_1288_2560_1288",
+            "Gemm_Rocblas_-1086328438",
+            0.22339728936553008
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_1272_2560_1024_ld_1272_2560_1272",
+            "Gemm_Rocblas_-1086328448",
+            0.18242175891995419
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_1184_576_768_ld_1184_576_1184",
+            "Gemm_Rocblas_-1086328437",
+            0.05592350982129575
+          ]
+        ],
+        "automatic_output_csv": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/results/applio_train_ab/v7_math_abba_20261127/hip_2/tunable_runtime_1275017_1795758068059300708/automatic.csv",
+        "effective_environment": {
+          "PYTORCH_TUNABLEOP_HIPBLASLT_ENABLED": "0",
+          "PYTORCH_TUNABLEOP_ROCBLAS_ENABLED": "1",
+          "PYTORCH_TUNABLEOP_ROTATING_BUFFER_SIZE": "0",
+          "PYTORCH_TUNABLEOP_VERBOSE": "0"
+        },
+        "torch_version": "2.11.0+rocm10.0.0",
+        "hip_version": "7.15.26333",
+        "compute_contract": "rocBLAS Half inputs/output with FP32 GEMM accumulation",
+        "effective_flags": {
+          "enabled": true,
+          "tuning_enabled": false,
+          "record_untuned_enabled": false
+        },
+        "source_sha256_after": "1f42809758758fcbf5ed3542d9926d17e14afa320ff49cd213c9301d1d0111ba",
+        "source_unchanged": true
+      },
+      "tunable_csv_requested": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/src/tuning/gfx1030_torch211_rocblas56_winograd.csv",
+      "tunable_csv_effective": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/src/tuning/gfx1030_torch211_rocblas56_winograd.csv",
+      "tunable_environment": {
+        "PYTORCH_TUNABLEOP_HIPBLASLT_ENABLED": "0",
+        "PYTORCH_TUNABLEOP_ROCBLAS_ENABLED": "1",
+        "PYTORCH_TUNABLEOP_ROTATING_BUFFER_SIZE": "0",
+        "PYTORCH_TUNABLEOP_VERBOSE": "0"
+      },
+      "tunable_source_manifest": {
+        "source_csv": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/src/tuning/gfx1030_torch211_rocblas56_winograd.csv",
+        "source_sha256": "1f42809758758fcbf5ed3542d9926d17e14afa320ff49cd213c9301d1d0111ba",
+        "source_bytes": 6074,
+        "source_validators": [
+          [
+            "PT_VERSION",
+            "2.11.0"
+          ],
+          [
+            "HIP_VERSION",
+            "715"
+          ],
+          [
+            "HIPBLASLT_VERSION",
+            "100401-8d1ae90e"
+          ],
+          [
+            "GCN_ARCH_NAME",
+            "gfx1030"
+          ],
+          [
+            "ROCBLAS_VERSION",
+            "5.6.0.8d1ae90e"
+          ]
+        ],
+        "source_row_count": 56,
+        "source_solutions": [
+          [
+            "GemmStridedBatchedTunableOp_Half_NN",
+            "nn_148_192_192_B_8_ld_148_192_148",
+            "Gemm_Rocblas_-1086328957",
+            "0.015069959927350284"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NN",
+            "nn_148_384_192_B_8_ld_148_192_148",
+            "Gemm_Rocblas_-1086328918",
+            "0.01884555984288454"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NN",
+            "nn_408_1024_1024_B_8_ld_408_1024_408",
+            "Gemm_Rocblas_-1086329028",
+            "0.2614079982042312"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NN",
+            "nn_592_1024_1024_B_8_ld_592_1024_592",
+            "Gemm_Rocblas_-1086328788",
+            "0.298157948255539"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NT",
+            "nt_148_192_384_B_8_ld_148_192_148",
+            "Gemm_Rocblas_-1086328519",
+            "0.018451169896870855"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NT",
+            "nt_408_1024_1024_B_8_ld_408_1024_408",
+            "Gemm_Rocblas_-1086328438",
+            "0.25244799852371214"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_NT",
+            "nt_592_1024_1024_B_8_ld_592_1024_592",
+            "Gemm_Rocblas_-1086328448",
+            "0.2941179469227791"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_320_B_8_ld_320_320_1024",
+            "Gemm_Rocblas_-1086327935",
+            "0.14730999916791918"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_336_B_8_ld_336_336_1024",
+            "Gemm_Rocblas_-1086327907",
+            "0.15408399924635893"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_352_B_8_ld_352_352_1024",
+            "Gemm_Rocblas_-1086327935",
+            "0.17336999922990798"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_368_B_8_ld_368_368_1024",
+            "Gemm_Rocblas_-1086327935",
+            "0.17994394972920422"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_408_B_8_ld_408_408_1024",
+            "Gemm_Rocblas_-1086327935",
+            "0.20437594875693318"
+          ],
+          [
+            "GemmStridedBatchedTunableOp_Half_TN",
+            "tn_1024_1024_592_B_8_ld_592_592_1024",
+            "Gemm_Rocblas_-1086327935",
+            "0.28746195137500763"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1184_192_2304_ld_1184_2304_1184",
+            "Gemm_Rocblas_-1086328795",
+            "0.054507099986076356"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1272_1024_5120_ld_1272_5120_1272",
+            "Gemm_Rocblas_-1086329028",
+            "0.4124138153774638"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1288_1024_2560_ld_1288_2560_1288",
+            "Gemm_Rocblas_-1086328793",
+            "0.2523892489075661"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1288_1024_5120_ld_1288_5120_1288",
+            "Gemm_Rocblas_-1086328791",
+            "0.46110267052426934"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1320_1024_2560_ld_1320_2560_1320",
+            "Gemm_Rocblas_-1086328793",
+            "0.25414042055606845"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1320_1024_5120_ld_1320_5120_1320",
+            "Gemm_Rocblas_-1086328791",
+            "0.46308638993650675"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1360_1024_2560_ld_1360_2560_1360",
+            "Gemm_Rocblas_-1086328793",
+            "0.25349396973848337"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1360_1024_5120_ld_1360_5120_1360",
+            "Gemm_Rocblas_-1086328791",
+            "0.4627869832329453"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1480_1024_2560_ld_1480_2560_1480",
+            "Gemm_Rocblas_-1086328791",
+            "0.2761755383014679"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_1480_1024_5120_ld_1480_5120_1480",
+            "Gemm_Rocblas_-1086328791",
+            "0.5057214837649775"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_2560_256_1792_ld_2560_1792_2560",
+            "Gemm_Rocblas_-1086328770",
+            "0.08643907971680165"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_2624_384_960_ld_2624_960_2624",
+            "Gemm_Rocblas_-1086328804",
+            "0.08170306973159314"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_3800_512_640_ld_3800_640_3800",
+            "Gemm_Rocblas_-1086328988",
+            "0.08198669023811814"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_3808_512_640_ld_3808_640_3808",
+            "Gemm_Rocblas_-1086328757",
+            "0.07946435995399953"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_3816_512_640_ld_3816_640_3816",
+            "Gemm_Rocblas_-1086328769",
+            "0.08588027954101568"
+          ],
+          [
+            "GemmTunableOp_Half_NN",
+            "nn_400_1024_5120_ld_400_5120_400",
+            "Gemm_Rocblas_-1086328792",
+            "0.19207605957984925"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_1184_576_768_ld_1184_576_1184",
+            "Gemm_Rocblas_-1086328437",
+            "0.05592350982129575"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_1272_2560_1024_ld_1272_2560_1272",
+            "Gemm_Rocblas_-1086328448",
+            "0.18242175891995419"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_1288_2560_1024_ld_1288_2560_1288",
+            "Gemm_Rocblas_-1086328438",
+            "0.22339728936553008"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_1360_2560_1024_ld_1360_2560_1360",
+            "Gemm_Rocblas_-1086328461",
+            "0.22382084906101224"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_25600_1408_128_ld_25600_1408_25600",
+            "Gemm_Rocblas_-1086328467",
+            "0.2567772284150124"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_2560_1792_256_ld_2560_1792_2560",
+            "Gemm_Rocblas_-1086328448",
+            "0.07342827968299394"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_2560_2816_256_ld_2560_2816_2560",
+            "Gemm_Rocblas_-1086328448",
+            "0.10835261963307857"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_2624_960_384_ld_2624_960_2624",
+            "Gemm_Rocblas_-1086328437",
+            "0.07192666977643966"
+          ],
+          [
+            "GemmTunableOp_Half_NT",
+            "nt_400_5120_1024_ld_400_5120_400",
+            "Gemm_Rocblas_-1086328448",
+            "0.15598212003707881"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_1408_128_25600_ld_25600_25600_1408",
+            "Gemm_Rocblas_-1086327768",
+            "0.5302139447446453"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_1792_256_2560_ld_2560_2560_1792",
+            "Gemm_Rocblas_-1086327722",
+            "0.11714583955705166"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_192_192_1184_ld_1184_1184_192",
+            "Gemm_Rocblas_-1086327843",
+            "0.02179759992286564"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_192_384_1184_ld_1184_1184_192",
+            "Gemm_Rocblas_-1086327776",
+            "0.024350749980658296"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2304_192_1184_ld_1184_1184_2304",
+            "Gemm_Rocblas_-1086327902",
+            "0.060087899900972845"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2560_1024_1272_ld_1272_1272_2560",
+            "Gemm_Rocblas_-1086327709",
+            "0.19654974967241287"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2560_1024_1288_ld_1288_1288_2560",
+            "Gemm_Rocblas_-1086327709",
+            "0.19881690919399259"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2560_1024_1320_ld_1320_1320_2560",
+            "Gemm_Rocblas_-1086327709",
+            "0.20325048983097085"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2560_1024_1360_ld_1360_1360_2560",
+            "Gemm_Rocblas_-1086327692",
+            "0.21027604922652238"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2560_1024_1480_ld_1480_1480_2560",
+            "Gemm_Rocblas_-1086327709",
+            "0.22655800983309746"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_2816_256_2560_ld_2560_2560_2816",
+            "Gemm_Rocblas_-1086327725",
+            "0.17779448896646508"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_5120_1024_1272_ld_1272_1272_5120",
+            "Gemm_Rocblas_-1086327696",
+            "0.38807237728849636"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_5120_1024_1288_ld_1288_1288_5120",
+            "Gemm_Rocblas_-1086327696",
+            "0.392173801597796"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_5120_1024_1320_ld_1320_1320_5120",
+            "Gemm_Rocblas_-1086327696",
+            "0.40196875462660914"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_5120_1024_1480_ld_1480_1480_5120",
+            "Gemm_Rocblas_-1086327713",
+            "0.4495770159092817"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_576_768_1184_ld_1184_1184_576",
+            "Gemm_Rocblas_-1086327902",
+            "0.06060188978910445"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_768_256_2560_ld_2560_2560_768",
+            "Gemm_Rocblas_-1086327776",
+            "0.06976348973810673"
+          ],
+          [
+            "GemmTunableOp_Half_TN",
+            "tn_960_384_2624_ld_2624_2624_960",
+            "Gemm_Rocblas_-1086327772",
+            "0.09951143994927407"
+          ]
+        ]
+      },
+      "tunable_source_sha256_after": "1f42809758758fcbf5ed3542d9926d17e14afa320ff49cd213c9301d1d0111ba",
+      "cpp_shim_loaded": true,
+      "hip_so_sha256": "238129bf76e4775caed7fe9f1597560d6436132abbd3d8b61be1160ef03d608e",
+      "cpp_so_sha256": "e63b1f7d0666f210df3ca87258b6df95a3e9fa4eeac64741f6ebdfde39493809",
+      "hook_py_sha256": "a534bb35e9f3eb29255767eb9fd60a6b19ae51553f089bc20831a4f25ea5e2c6",
+      "wall_s": 62.41,
+      "epochs_completed": 6,
+      "epoch_seconds_raw": [
+        9.783188343048096,
+        6.430458307266235,
+        6.2820658683776855,
+        6.28571629524231,
+        6.362921237945557,
+        6.284122943878174
+      ],
+      "epoch_seconds": [
+        9.783,
+        6.43,
+        6.282,
+        6.286,
+        6.363,
+        6.284
+      ],
+      "steady_median_s": 6.285,
+      "projected_100ep_min_steady_only": 10.47,
+      "nonfinite_losses_total": 0,
+      "d_nonfinite_grads_total": 5,
+      "g_nonfinite_grads_total": 10,
+      "final_scale": 64.0,
+      "last_loss_d": 4.0027,
+      "last_loss_g": 29.5214,
+      "last_mel": 16.239,
+      "peak_vram_gb": 4.823,
+      "hip_hits": {
+        "k1_192_192": 5394,
+        "c1d_192_768_K3_S1_D1": 1116,
+        "c1d_768_192_K3_S1_D1": 1116,
+        "k1_192_384": 4650,
+        "k1_1025_192": 186,
+        "c1d_192_384_K5_S1_D1": 5208,
+        "k1_96_192": 744,
+        "k1_256_1152": 744,
+        "k1_192_96": 744,
+        "k1_256_512": 186,
+        "c1d_256_256_K3_S1_D1": 744,
+        "c1d_256_256_K3_S1_D3": 186,
+        "c1d_256_256_K3_S1_D5": 186,
+        "c1d_256_256_K7_S1_D1": 744,
+        "c1d_256_256_K7_S1_D3": 186,
+        "c1d_256_256_K7_S1_D5": 186,
+        "c1d_256_256_K11_S1_D1": 744,
+        "c1d_256_256_K11_S1_D3": 186,
+        "c1d_256_256_K11_S1_D5": 186,
+        "c1d_1_128_K8_S4_D1": 186,
+        "c1d_128_128_K3_S1_D1": 744,
+        "c1d_128_128_K3_S1_D3": 186,
+        "c1d_128_128_K3_S1_D5": 186,
+        "c1d_128_128_K7_S1_D1": 744,
+        "c1d_128_128_K7_S1_D3": 186,
+        "c1d_128_128_K7_S1_D5": 186,
+        "c1d_128_128_K11_S1_D1": 744,
+        "c1d_128_128_K11_S1_D3": 186,
+        "c1d_128_128_K11_S1_D5": 186,
+        "c1d_1_64_K4_S2_D1": 186,
+        "c1d_64_64_K3_S1_D1": 744,
+        "c1d_64_64_K3_S1_D3": 186,
+        "c1d_64_64_K3_S1_D5": 186,
+        "c1d_64_64_K7_S1_D1": 744,
+        "c1d_64_64_K7_S1_D3": 186,
+        "c1d_64_64_K7_S1_D5": 186,
+        "c1d_64_64_K11_S1_D1": 744,
+        "c1d_64_64_K11_S1_D3": 186,
+        "c1d_64_64_K11_S1_D5": 186,
+        "c1d_1_32_K1_S1_D1": 186,
+        "c1d_32_32_K3_S1_D1": 744,
+        "c1d_32_32_K3_S1_D3": 186,
+        "c1d_32_32_K3_S1_D5": 186,
+        "c1d_32_32_K7_S1_D1": 744,
+        "c1d_32_32_K7_S1_D3": 186,
+        "c1d_32_32_K7_S1_D5": 186,
+        "c1d_32_32_K11_S1_D1": 744,
+        "c1d_32_32_K11_S1_D3": 186,
+        "c1d_32_32_K11_S1_D5": 186,
+        "c1d_32_1_K7_S1_D1": 186,
+        "c1d_1_16_K15_S1_D1": 744,
+        "g1d_16_64_G4": 744,
+        "g1d_64_256_G16": 744,
+        "g1d_256_1024_G64": 744,
+        "g1d_1024_1024_G256": 744,
+        "c1d_1024_1024_K5_S1_D1": 744,
+        "c2d_1_32_K5_S3": 5952,
+        "c2d_32_128_K5_S3": 5952,
+        "c2d_128_512_K5_S3": 5952,
+        "c2d_512_1024_K5_S3": 5952,
+        "c2d_1024_1024_K5_S1": 5952,
+        "c2d_1024_1_K3_S1": 5952
+      },
+      "tunable_source_unchanged": true
+    },
+    "base_2": {
+      "arm": "base_2",
+      "enable_hip": false,
+      "candidate_env_requested": {
+        "APPLIO_HIP_IMPLICIT": "1",
+        "APPLIO_HIP_DW_MULTIR": "1",
+        "APPLIO_HIP_WN_FUSED": "1",
+        "APPLIO_HIP_CAST_FUSED": "1",
+        "APPLIO_HIP_CPP_AUTOGRAD": "1",
+        "APPLIO_HIP_WINOGRAD": "1"
+      },
+      "candidate_env_effective": {
+        "APPLIO_HIP_IMPLICIT": "0",
+        "APPLIO_HIP_DW_MULTIR": "0",
+        "APPLIO_HIP_WN_FUSED": "0",
+        "APPLIO_HIP_CAST_FUSED": "0",
+        "APPLIO_HIP_CPP_AUTOGRAD": "0",
+        "APPLIO_HIP_WINOGRAD": "0"
+      },
+      "hook_flags_observed": {
+        "enable_hip": false,
+        "enable_conv": false,
+        "enable_implicit": null,
+        "enable_dw_multir": null,
+        "enable_wn_fused": false,
+        "enable_cast_fused": false,
+        "enable_cpp_autograd": false
+      },
+      "rc": 0,
+      "saved_model_ok": true,
+      "saved_models": [
+        {
+          "filename": "hipab_base_2_1795758123_6e_186s.pth",
+          "sha256": "e9593a14f3653f98d623fbb8557e80434cc7186799240dfe7ef978a031b82a27",
+          "bytes": 55180437,
+          "weight_tensors": 457,
+          "epoch": 6,
+          "step": 186,
+          "loaded_on_cpu": true,
+          "all_weights_finite": true
+        }
+      ],
+      "gemm_tuning": {
+        "installed": false,
+        "requested": false
+      },
+      "tunable_csv_requested": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/src/tuning/gfx1030_torch211_rocblas56_winograd.csv",
+      "tunable_csv_effective": "",
+      "tunable_environment": {
+        "PYTORCH_TUNABLEOP_HIPBLASLT_ENABLED": "0",
+        "PYTORCH_TUNABLEOP_ROCBLAS_ENABLED": "1",
+        "PYTORCH_TUNABLEOP_ROTATING_BUFFER_SIZE": "0",
+        "PYTORCH_TUNABLEOP_VERBOSE": "0",
+        "PYTORCH_TUNABLEOP_ENABLED": "0",
+        "PYTORCH_TUNABLEOP_TUNING": "0",
+        "PYTORCH_TUNABLEOP_RECORD_UNTUNED": "0"
+      },
+      "tunable_source_manifest": null,
+      "tunable_source_sha256_after": null,
+      "cpp_shim_loaded": true,
+      "hip_so_sha256": "238129bf76e4775caed7fe9f1597560d6436132abbd3d8b61be1160ef03d608e",
+      "cpp_so_sha256": "e63b1f7d0666f210df3ca87258b6df95a3e9fa4eeac64741f6ebdfde39493809",
+      "hook_py_sha256": "a534bb35e9f3eb29255767eb9fd60a6b19ae51553f089bc20831a4f25ea5e2c6",
+      "wall_s": 93.88,
+      "epochs_completed": 6,
+      "epoch_seconds_raw": [
+        15.35283374786377,
+        11.469789266586304,
+        11.709572553634644,
+        11.456618070602417,
+        11.399797201156616,
+        11.535459041595459
+      ],
+      "epoch_seconds": [
+        15.353,
+        11.47,
+        11.71,
+        11.457,
+        11.4,
+        11.535
+      ],
+      "steady_median_s": 11.496,
+      "projected_100ep_min_steady_only": 19.16,
+      "nonfinite_losses_total": 0,
+      "d_nonfinite_grads_total": 5,
+      "g_nonfinite_grads_total": 10,
+      "final_scale": 64.0,
+      "last_loss_d": 4.0797,
+      "last_loss_g": 29.1408,
+      "last_mel": 16.2226,
+      "peak_vram_gb": 4.47,
+      "hip_hits": {},
+      "tunable_source_unchanged": true
+    }
+  },
+  "order": [
+    "base_1",
+    "hip_1",
+    "hip_2",
+    "base_2"
+  ],
+  "base_steady_raw": [
+    11.3278329372406,
+    11.414881229400635,
+    11.396362543106079,
+    11.473206043243408,
+    11.709572553634644,
+    11.456618070602417,
+    11.399797201156616,
+    11.535459041595459
+  ],
+  "hip_steady_raw": [
+    6.298735618591309,
+    6.2795374393463135,
+    6.34377646446228,
+    6.280590295791626,
+    6.2820658683776855,
+    6.28571629524231,
+    6.362921237945557,
+    6.284122943878174
+  ],
+  "base_median_s": 11.436,
+  "hip_median_s": 6.285,
+  "base_mean_s": 11.464,
+  "hip_mean_s": 6.302,
+  "base_100ep_min_steady_only": 19.06,
+  "hip_100ep_min_steady_only": 10.47,
+  "steady_speedup": 1.82,
+  "cli_wall_speedup": 1.483,
+  "saved_min_per_100ep_steady_only": 8.58,
+  "applio_tracked_manifest_after": {
+    "~/DevSpace/applio-lab/.github/FUNDING.yml": "6a996bd93e102f8f75e940b3f3d72824081a173ade7db9863a17ccecf2b4d5c5",
+    "~/DevSpace/applio-lab/.github/ISSUE_TEMPLATE/BUG.yml": "34a021a240f3e159a7d987313ef92fb289b1aedbbb0755b03f2ed8b9d5f19b09",
+    "~/DevSpace/applio-lab/.github/ISSUE_TEMPLATE/FEATURE.yml": "ea4966c7b56f1e9627219d32fd0bbc1b98982d9b0fc02376acb62ea4950b2fc0",
+    "~/DevSpace/applio-lab/.github/PULL_REQUEST_TEMPLATE.md": "f56cf9c85c5a09c685b9a501710659af2456467dbf22ff3dd1f4ee88c943da85",
+    "~/DevSpace/applio-lab/.github/workflows/code_formatter.yml": "9a84d7ce8ac6e19c1c2f2b3460a5880e79190f0518828202c1039b6e4dfd96df",
+    "~/DevSpace/applio-lab/.github/workflows/pre_compiled.yml": "5d7ad99938ef7cd39df466cb5e4a41df1b4c157c6f281e3fba7caf699315ebb0",
+    "~/DevSpace/applio-lab/.github/workflows/release.yml": "769937420314d60b51305313d962c94ceec90b037faeefb7e310151126c3cb84",
+    "~/DevSpace/applio-lab/.gitignore": "bc3e58796a292a3e9812acad5967ad7f37fdfe06ca23666a77996f289c0169fe",
+    "~/DevSpace/applio-lab/Dockerfile": "f43aeed9d506542b71b1343468e27edf1dad52fecaef92eb51f30f2c8221a5dc",
+    "~/DevSpace/applio-lab/Dockerfile_cuda": "96151238aac615fe4ed6c70218512356414abaf5cf2bfc280bedf1e984c9febf",
+    "~/DevSpace/applio-lab/LICENSE": "7823c04ca7103c5e6f20b497ed1f4fcfd08356e7a6766c30121cdafb0823fe44",
+    "~/DevSpace/applio-lab/Makefile": "3f0c2e8f815aef41da5ec7b799519b567aa0b265bf68f1fc8412145de70fa9c2",
+    "~/DevSpace/applio-lab/README.md": "928e819a57602cd4b580e45753bd9f3c35dc329a66fdf7de83c2b485d6d0aa78",
+    "~/DevSpace/applio-lab/TERMS_OF_USE.md": "5b48dd52928c086c9b4d23ceef6ca762824acd69c77189a2f642ee3107be6c9b",
+    "~/DevSpace/applio-lab/app.py": "818344b123a7897cf02481219c2feb4cf5a3f594e06f5e8036de857093b9a102",
+    "~/DevSpace/applio-lab/assets/Applio.ipynb": "b24f1fdda437feb393284b112d623249d60774de63ee085722e378afbed35270",
+    "~/DevSpace/applio-lab/assets/Applio_Kaggle.ipynb": "5075034acc43988c776e35882bd1dcdb2ca932b901d8581e9aec37a29de6306e",
+    "~/DevSpace/applio-lab/assets/Applio_NoUI.ipynb": "eeb0469dd3c39964c5035e9d08dc579448180d71ddd6198aa72a803bad5b08cf",
+    "~/DevSpace/applio-lab/assets/ICON.ico": "5d2843663c19fa88f1ce3c77c95ac6792bdb629ffb95efda7c849c820d7e344e",
+    "~/DevSpace/applio-lab/assets/audios/audio-others/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "~/DevSpace/applio-lab/assets/config_template.json": "c1a12140f7f1348243909472b1e3e71be8149fcfe9277d378d617f8f947d6bf0",
+    "~/DevSpace/applio-lab/assets/discord_presence.py": "e56611ef0e67051f567d76876c63128839f5b5b143efed30204329e9a5b4c969",
+    "~/DevSpace/applio-lab/assets/formant_shift/f2m.json": "e3d5a95ded0e1d35eb11fcbdfae297cebf89dee52f36142ddefa5f943fbf7762",
+    "~/DevSpace/applio-lab/assets/formant_shift/m2f.json": "f4b2ba21aaf02961951749d615efed9f0b81d649cfea4f7bed1c10c9b01049ef",
+    "~/DevSpace/applio-lab/assets/formant_shift/random.json": "48b64a182745802dfc831d37ea61db2056c72bdbbb1173d16cf04c4b82044c4a",
+    "~/DevSpace/applio-lab/assets/i18n/i18n.py": "b4ccd7ddc493b161d8706430411e01f221a0c1b70e5870291d74d01c30a3e7fe",
+    "~/DevSpace/applio-lab/assets/i18n/languages/af_AF.json": "f062b4ede30e79e008877f65c3b3e00e6d5ff3617dea1cd1c78e4863f9eaf937",
+    "~/DevSpace/applio-lab/assets/i18n/languages/am_AM.json": "709f95e915efbf4020f8d63831bd63a5fc51b0a04934f7e8d2251a166d0842c8",
+    "~/DevSpace/applio-lab/assets/i18n/languages/ar_AR.json": "c5e49981a5af792834fbd8be19466cc2a201f32bbb7cf21f49d37e7b365af2f7",
+    "~/DevSpace/applio-lab/assets/i18n/languages/az_AZ.json": "c43354e7d297bd2e743e6b34464a8ec2948f48ff73ea5d0407a7370f593e0cf8",
+    "~/DevSpace/applio-lab/assets/i18n/languages/ba_BA.json": "0ed9733e04bffdff76196823a42084afd192ac036aa150fdc5d5ce0c31b49aa3",
+    "~/DevSpace/applio-lab/assets/i18n/languages/be_BE.json": "d3c0dc1e46278c7d0b186edb77697f92a0dca52ef62e8cf0bdc340f6a86a3553",
+    "~/DevSpace/applio-lab/assets/i18n/languages/bn_BN.json": "a0af99cd7d5e7dbc75ccfc1136184ad388ed1648075c16e8040de3855c0733ae",
+    "~/DevSpace/applio-lab/assets/i18n/languages/bs_BS.json": "988a18949056e560c8904444aa173cfab67de0f0924db962d4c52ebd6292f16f",
+    "~/DevSpace/applio-lab/assets/i18n/languages/ca_CA.json": "ea65c9f3b58139c34960a306c8c0351ce9149555b25457b37771da8fbf6604f8",
+    "~/DevSpace/applio-lab/assets/i18n/languages/ceb_CEB.json": "913c5b10cd3fb5723cd65cf020d424a496726592988ed7b681eb6230dfa05cdc",
+    "~/DevSpace/applio-lab/assets/i18n/languages/cs_CS.json": "09404ee912fc7e20070a01bbcc19cc161f94c328248801d173a9d1c91c8d56dd",
+    "~/DevSpace/applio-lab/assets/i18n/languages/de_DE.json": "ea2806eb8331b80266aabe62018055be6d9d7a69f66b3cb2f8174b452f8d2eff",
+    "~/DevSpace/applio-lab/assets/i18n/languages/el_EL.json": "a8e71473f650bf1b0f1cd47a51a97d7d5d83b2dec6b399e9ab6d1be6e633cb20",
+    "~/DevSpace/applio-lab/assets/i18n/languages/en_US.json": "39a89d0916050862efa6d58033e0247a623287156d0acf63c00da2005e38b6d6",
+    "~/DevSpace/applio-lab/assets/i18n/languages/es_ES.json": "3254a0fc779dca1c6bacae31ca4d87392cc53352ce65694c3d779321a8728a1a",
+    "~/DevSpace/applio-lab/assets/i18n/languages/eu_EU.json": "5d556689c0c4d7fc1c9c3828ef3c808b3f431345d37bc8cd282c07fc3591b777",
+    "~/DevSpace/applio-lab/assets/i18n/languages/fa_FA.json": "508d61e174d0110508c89459be335a9078c3433d68a0cdd786435999d456d384",
+    "~/DevSpace/applio-lab/assets/i18n/languages/fj_FJ.json": "1c4477e6c04250f2c02418d067402392ce64413739cc76e88c821dca7f4d32eb",
+    "~/DevSpace/applio-lab/assets/i18n/languages/fr_FR.json": "5de250fdc967909dce04eb2561a481b914c85c3b4870f881034ae958c021fb91",
+    "~/DevSpace/applio-lab/assets/i18n/languages/ga_GA.json": "40daa933244216ca4efe20dd5a6468a97f3ab52bc961146f889275f0f5703f1b",
+    "~/DevSpace/applio-lab/assets/i18n/languages/gu_GU.json": "2b7c2679e88ebd2711e7748328038e0b650a937c2ffbe0002a66efe8590fbfd1",
+    "~/DevSpace/applio-lab/assets/i18n/languages/he_HE.json": "e3041abdba2704ae43c2649ea6905ab7ff835515b2e8e7c5d87a4dc58cb34b81",
+    "~/DevSpace/applio-lab/assets/i18n/languages/hi_IN.json": "3d9ba18f76573f47ae7c103dcadae322fde510dd611eeafa996fb355efde4af9",
+    "~/DevSpace/applio-lab/assets/i18n/languages/hr_HR.json": "47740e193d05c11612441f7407ceefc616c1acea0be4d3c5bff7d1ab001e2931",
+    "~/DevSpace/applio-lab/assets/i18n/languages/ht_HT.json": "a4fb7d5e82f0555ed68f21207945e7addf9b8523aa9f9862a69d4390b82ead6f",
+    "~/DevSpace/applio-lab/assets/i18n/languages/hu_HU.json": "acb261c6c0d61eeb60136afbbfbdf6969117a2f5c6f51321a76278d43303ab0e",
+    "~/DevSpace/applio-lab/assets/i18n/languages/id_ID.json": "6a4561fb06ee5e5f41754dea44c456b49c259c5b24272ca6ef348bff0524df78",
+    "~/DevSpace/applio-lab/assets/i18n/languages/it_IT.json": "98e1bd4aa85757c9a1ab5a45cea0149dee6b08431ec4f5be5683612c32c72857",
+    "~/DevSpace/applio-lab/assets/i18n/languages/ja_JA.json": "1653c2d9fe76ff4987776fec5ee4eb22dbd1ebdc24ad2b9e31bd91c66be00822",
+    "~/DevSpace/applio-lab/assets/i18n/languages/jv_JV.json": "4895f49e3d13e520a2f1c223ddf572e1adf6a57bc184810609d348b9e946dce1",
+    "~/DevSpace/applio-lab/assets/i18n/languages/ko_KO.json": "511f8d62e7576b16e376bb7e2e134d72d433f67e1f68a40e0367c71040fc1948",
+    "~/DevSpace/applio-lab/assets/i18n/languages/lt_LT.json": "6f663bd961af27731e8bb902b9614acd2288ef5f648690972e0e5557d930486a",
+    "~/DevSpace/applio-lab/assets/i18n/languages/lv_LV.json": "1c7293d5f123e79ee12e7064c842d8c944dc4275126bddf268e560a15af1115c",
+    "~/DevSpace/applio-lab/assets/i18n/languages/mg_MG.json": "9d0c72ab9038c72a97343943fabe3fe4a70337b3e963214909e49fffe25a82b9",
+    "~/DevSpace/applio-lab/assets/i18n/languages/ml_IN.json": "a58d8cc1008443d14e46ef8a77d828182e1041075fc0dc5a6c107457b8b081c8",
+    "~/DevSpace/applio-lab/assets/i18n/languages/mr_MR.json": "ef7d8bc24de23e9071d22ddd14c053b2abf903649a24f55d96034c7d13e2ff66",
+    "~/DevSpace/applio-lab/assets/i18n/languages/ms_MS.json": "fe25cd3b83a8ce463955b46c54f4b155927942eab0c719c29b0cb9893fcc5026",
+    "~/DevSpace/applio-lab/assets/i18n/languages/mt_MT.json": "e0406d1ee4d1ee1f9e1120d6bfd40b6259f6e7da082caac75bb01d99e0095c0b",
+    "~/DevSpace/applio-lab/assets/i18n/languages/nl_NL.json": "d7821da9672923fd5a4f43b423ef5d4add35110e35a504480acbbcb4bb2bcf04",
+    "~/DevSpace/applio-lab/assets/i18n/languages/otq_OTQ.json": "98d1efc3cb2092b311333cdc8e1184b68d232b8473df0ed79589f2066fedd67d",
+    "~/DevSpace/applio-lab/assets/i18n/languages/pa_PA.json": "7a37bdd62952d4a5ce78764d2e23939ff207bedc188269070fe324feb3117d1f",
+    "~/DevSpace/applio-lab/assets/i18n/languages/pl_PL.json": "74a4b30b7031fdc20c131f88f196fdfa448b57ec751f26210f913b9070de67b1",
+    "~/DevSpace/applio-lab/assets/i18n/languages/pt_BR.json": "d933c46a45ceaf2a257543ba548bcb17e4aeee55354a40c8839281b553e24d07",
+    "~/DevSpace/applio-lab/assets/i18n/languages/pt_PT.json": "ccab6ac43d3b1baed6e1b868158d1ed6f6feaf7a226ff9787bd69c451b538d62",
+    "~/DevSpace/applio-lab/assets/i18n/languages/ro_RO.json": "2db0093021585c9abbef167304e24c0fd1b8a523d62997ba71769dc21b7c4a76",
+    "~/DevSpace/applio-lab/assets/i18n/languages/ru_RU.json": "a4ff6502599cf371f5795b48bac83d596c30e314cb5b041f471a7262f8d2b612",
+    "~/DevSpace/applio-lab/assets/i18n/languages/sk_SK.json": "5c61ffbc1b01e692e772f755ecf02a2c739fae565dd81fad9e1d55058a7297f5",
+    "~/DevSpace/applio-lab/assets/i18n/languages/sm_SM.json": "d5b800df5714c21353b5c125f30edc986089a0826629ec66ff5a9255ecbff2ed",
+    "~/DevSpace/applio-lab/assets/i18n/languages/sr_RS.json": "80ed7f3174dca90f5e079be4c18240b4ca91963b5076db944656ece15dddc0a5",
+    "~/DevSpace/applio-lab/assets/i18n/languages/sw_SW.json": "5aaa194e06e12b0c92125e6de66af1300cb239ead811397d280b8f3f77d0efd7",
+    "~/DevSpace/applio-lab/assets/i18n/languages/ta_IN.json": "ea513b3effbaab115e6acb61dba6814065ba0f3583e1f6d8865a9b11b40f842c",
+    "~/DevSpace/applio-lab/assets/i18n/languages/te_TE.json": "4252fe0b25d00fe85a022345a3046e0ec2cb1d84789d30557330d4d4aa018778",
+    "~/DevSpace/applio-lab/assets/i18n/languages/th_TH.json": "c1756b995e67a851a7dfa88c523255041725d8ba0b179b31906368a75a85136f",
+    "~/DevSpace/applio-lab/assets/i18n/languages/to_TO.json": "dddc1b037196f46c914c61ad3188c28ec993f02a4991a00ba40da624b5343e45",
+    "~/DevSpace/applio-lab/assets/i18n/languages/tr_TR.json": "13994775c090d2349411bdfcd309d1640f88a2ea8eb28ad1f16711be62558709",
+    "~/DevSpace/applio-lab/assets/i18n/languages/uk_UK.json": "be6e3f57c4ab199f4d92b1c911db96665cef20becb79f60a06c77b69d2952a4d",
+    "~/DevSpace/applio-lab/assets/i18n/languages/ur_UR.json": "6c7b77ae0a1a8f493d0e6a0b71c87209907ca58d87ba5b4a42cacfa6f6318d0a",
+    "~/DevSpace/applio-lab/assets/i18n/languages/vi_VI.json": "20854b93673726f7156265473897ec06a35eee1b79b47be4251843828cf953b1",
+    "~/DevSpace/applio-lab/assets/i18n/languages/wu_WU.json": "cf6cbf4649f5a12b70ff1a214b89b2518e7d5904fca3178a441c00583894af9d",
+    "~/DevSpace/applio-lab/assets/i18n/languages/zh_CN.json": "17b0e9097bafd5f6c1429f3c765d4090ab37fedccfe5b8761dfd8b062c19385c",
+    "~/DevSpace/applio-lab/assets/i18n/scan.py": "54140ce9a5d8595f859f18b5d72adeddfa06617bae141147be6177ba06cdf1e4",
+    "~/DevSpace/applio-lab/assets/installation_checker.py": "733e2d68503c5b261234225760d14ff106a558ddd49e1e07f81cfcb86d82760c",
+    "~/DevSpace/applio-lab/assets/presets/Default.json": "db3b63f799dfec807c78b06cca2a078d605eeaf8a7634fc2556000ddf761fbe4",
+    "~/DevSpace/applio-lab/assets/presets/Good for Anything.json": "66d6bffa04cac17bf5f53a2acb4df71d0f17dec6b4ebdb99897639df06959f33",
+    "~/DevSpace/applio-lab/assets/presets/Music.json": "b469f1452e7dc8608c97846fabcb57368f30a2bbc7a7042b328afd0ce3d283cd",
+    "~/DevSpace/applio-lab/assets/themes/Applio.py": "d5887fcc1ad1ec083da815d15e82f3adcf27d832b1070f282b0c25ec1697d8d3",
+    "~/DevSpace/applio-lab/assets/themes/loadThemes.py": "0d932ecfcb9978afb5df20495a4d9af9d4294fe20f724f61bf73249d4548f25e",
+    "~/DevSpace/applio-lab/assets/themes/theme_list.json": "ed173631a30833dff5854f82ccc64e922df3cd05a0d23627cdd570cd01769a1b",
+    "~/DevSpace/applio-lab/assets/version_checker.py": "995a01842439052a84765cf1322d4de790d50cedc0d74358b307dc36e0210fac",
+    "~/DevSpace/applio-lab/assets/zluda/patch-zluda-hip57.bat": "a639e8cc72407907df9f8afa41644faff3b75d7bec9bd9adfa461fefd2f31e9b",
+    "~/DevSpace/applio-lab/assets/zluda/patch-zluda-hip61.bat": "3e70bd4047162fc26627b366638318ae32d7368248ff3f0295f5574788a02d63",
+    "~/DevSpace/applio-lab/assets/zluda/patch-zluda-hip62.bat": "7f2c1ea0535a9091c5dea164f78e92a146362f4e2ed867c87a8848e7424a7173",
+    "~/DevSpace/applio-lab/assets/zluda/patch-zluda-hip64.bat": "63c043e6a8ebf7b19b21970b55d9831f3826fd36c4b1764ece0b98436695f21a",
+    "~/DevSpace/applio-lab/assets/zluda/run-applio-amd.bat": "f77924dd33493468eca9602cd28c0029c73e25d0d06dd62203d73e1de4ca5bae",
+    "~/DevSpace/applio-lab/core.py": "fd288f0d20f7796723f72e9075c8dc274a058b8b772b3bf2420b5a449159dd5b",
+    "~/DevSpace/applio-lab/docker-compose.yaml": "aa1579ab2cce4611ad7bbb22ddf083ae52a02c8f3f3d121eb0175afe7d64f3e4",
+    "~/DevSpace/applio-lab/logs/mute/extracted/mute.npy": "16ef62b957887ac9f0913aa5158f18983afff1ef5a3e4c5fd067ac20fc380d54",
+    "~/DevSpace/applio-lab/logs/mute/f0/mute.wav.npy": "9b9acf9ab7facdb032e1d687fe35182670b0b94566c4b209ae48c239d19956a6",
+    "~/DevSpace/applio-lab/logs/mute/f0_voiced/mute.wav.npy": "30792849c8e72d67e6691754077f2888b101cb741e9c7f193c91dd9692870c87",
+    "~/DevSpace/applio-lab/logs/mute/sliced_audios/mute24000.wav": "e138a168dcf5304a4c6a2d1eccd5e10fcb031d07982530e6495caa6817efe607",
+    "~/DevSpace/applio-lab/logs/mute/sliced_audios/mute32000.wav": "9edcf85ec77e88bd01edf3d887bdc418d3596d573f7ad2694da546f41dae6baf",
+    "~/DevSpace/applio-lab/logs/mute/sliced_audios/mute40000.wav": "67a816e77b50cb9f016e49e5c01f07e080c4e3b82b7a8ac3e64bcb143f90f31b",
+    "~/DevSpace/applio-lab/logs/mute/sliced_audios/mute44100.wav": "55c55a03e13a694bcad2057d1a17392970886b17051443ddaf3666083609ee04",
+    "~/DevSpace/applio-lab/logs/mute/sliced_audios/mute48000.wav": "2f2bb4daaa106e351aebb001e5a25de985c0b472f22e8d60676bc924a79056ee",
+    "~/DevSpace/applio-lab/logs/mute/sliced_audios_16k/mute.wav": "9e233e86ba1be365e1133f157d56b61110086b89650ecfbdfc013c759e466250",
+    "~/DevSpace/applio-lab/logs/mute_spin-v2/extracted/mute.npy": "5ebd6d8f23d493025ff6ee48117a1a0634b1a25f04c362e5f3ec47eb7996e7fe",
+    "~/DevSpace/applio-lab/logs/mute_spin-v2/f0/mute.wav.npy": "9b9acf9ab7facdb032e1d687fe35182670b0b94566c4b209ae48c239d19956a6",
+    "~/DevSpace/applio-lab/logs/mute_spin-v2/f0_voiced/mute.wav.npy": "30792849c8e72d67e6691754077f2888b101cb741e9c7f193c91dd9692870c87",
+    "~/DevSpace/applio-lab/logs/mute_spin-v2/sliced_audios/mute24000.wav": "e138a168dcf5304a4c6a2d1eccd5e10fcb031d07982530e6495caa6817efe607",
+    "~/DevSpace/applio-lab/logs/mute_spin-v2/sliced_audios/mute32000.wav": "9edcf85ec77e88bd01edf3d887bdc418d3596d573f7ad2694da546f41dae6baf",
+    "~/DevSpace/applio-lab/logs/mute_spin-v2/sliced_audios/mute40000.wav": "67a816e77b50cb9f016e49e5c01f07e080c4e3b82b7a8ac3e64bcb143f90f31b",
+    "~/DevSpace/applio-lab/logs/mute_spin-v2/sliced_audios/mute48000.wav": "2f2bb4daaa106e351aebb001e5a25de985c0b472f22e8d60676bc924a79056ee",
+    "~/DevSpace/applio-lab/logs/mute_spin-v2/sliced_audios_16k/mute.wav": "9e233e86ba1be365e1133f157d56b61110086b89650ecfbdfc013c759e466250",
+    "~/DevSpace/applio-lab/logs/mute_spin/extracted/mute.npy": "997d1ba7055e5567344fe2dbf34be29dd5de70a66cf1cfc32ff98326f957618d",
+    "~/DevSpace/applio-lab/logs/mute_spin/f0/mute.wav.npy": "9b9acf9ab7facdb032e1d687fe35182670b0b94566c4b209ae48c239d19956a6",
+    "~/DevSpace/applio-lab/logs/mute_spin/f0_voiced/mute.wav.npy": "30792849c8e72d67e6691754077f2888b101cb741e9c7f193c91dd9692870c87",
+    "~/DevSpace/applio-lab/logs/mute_spin/sliced_audios/mute24000.wav": "e138a168dcf5304a4c6a2d1eccd5e10fcb031d07982530e6495caa6817efe607",
+    "~/DevSpace/applio-lab/logs/mute_spin/sliced_audios/mute32000.wav": "9edcf85ec77e88bd01edf3d887bdc418d3596d573f7ad2694da546f41dae6baf",
+    "~/DevSpace/applio-lab/logs/mute_spin/sliced_audios/mute40000.wav": "67a816e77b50cb9f016e49e5c01f07e080c4e3b82b7a8ac3e64bcb143f90f31b",
+    "~/DevSpace/applio-lab/logs/mute_spin/sliced_audios/mute48000.wav": "2f2bb4daaa106e351aebb001e5a25de985c0b472f22e8d60676bc924a79056ee",
+    "~/DevSpace/applio-lab/logs/mute_spin/sliced_audios_16k/mute.wav": "9e233e86ba1be365e1133f157d56b61110086b89650ecfbdfc013c759e466250",
+    "~/DevSpace/applio-lab/logs/reference/contentvec/feats.npy": "29f222c312b1b449f4defa82938a4d1b910f22d1861cdb4d23475f14cd39ca5f",
+    "~/DevSpace/applio-lab/logs/reference/create_reference.py": "05299d2bd78058c91871b4c20633c3e81a469005c3d3b1bfc2b554f69406a639",
+    "~/DevSpace/applio-lab/logs/reference/pitch_coarse.npy": "d8164c4678a265c064b26d8927fda314b75db407e13c7ff59a8645d8a911ae70",
+    "~/DevSpace/applio-lab/logs/reference/pitch_fine.npy": "83408eddb152bfc49214693d8e6eec5127fd5f308aecfd40edc69b6119f818eb",
+    "~/DevSpace/applio-lab/logs/reference/reference.wav": "d84b4a9de2592488f5ec75b1072f87114bfac80fa625d323f941273f5a4f32ff",
+    "~/DevSpace/applio-lab/logs/reference/spin-v2/feats.npy": "b9b539aa9aae0bbfe80d0fe54c496c4eada98890a12185f20ebd5b2bff2d32e5",
+    "~/DevSpace/applio-lab/logs/reference/spin/feats.npy": "b3ec6620a520b4f9a77d7dc170d06b63efa31b9ec2ac6410447ea6aaa3f5aafb",
+    "~/DevSpace/applio-lab/requirements.txt": "8480329e18b22f2c1ca58a480f9154472eafd05f9b5c05fae0cbb8c60864e84c",
+    "~/DevSpace/applio-lab/run-applio.bat": "c0049d2e38ebde18d7fbaceedad4f0511320e91840979659d06e47a68d424d19",
+    "~/DevSpace/applio-lab/run-applio.sh": "b8b715039ce128fb680709ac1f6804f50c3d9419f8bd21514e6eeb14a753a514",
+    "~/DevSpace/applio-lab/run-install.bat": "b9f5d901a505e84519e6923a096f576f8e3d1b3764bf4a840ce09fd1082f562f",
+    "~/DevSpace/applio-lab/run-install.sh": "eb436bc7ecac7ef0363194afbb032ee4c970f7df778f3d880d265f211f77e2c3",
+    "~/DevSpace/applio-lab/run-tensorboard.bat": "b40be4368cd70f3f077a9b2322cf0847e7614f1cbb7966d89fa15fe2c46abd32",
+    "~/DevSpace/applio-lab/run-tensorboard.sh": "a7290345dee24f5c71e84ac92700c62d8119481696bcdf341556a81331bb66d2",
+    "~/DevSpace/applio-lab/rvc/configs/24000.json": "02bf451cc543972c5709f579782bc0d42011e014696c7fe06f7709f1f5fda8b0",
+    "~/DevSpace/applio-lab/rvc/configs/32000.json": "63907268b20fe62022751a69f0a20d0e313758b4024e20cd79234bb9a24aeef2",
+    "~/DevSpace/applio-lab/rvc/configs/40000.json": "0fe59d9cfcaf043b74e81fb87fd420574ff009cd6de5458f202e2c134a1bddad",
+    "~/DevSpace/applio-lab/rvc/configs/48000.json": "b2b26b08298348ef5b77f39596b2248bd08d0e0ec695e3d8ddecf808cc9a5bcc",
+    "~/DevSpace/applio-lab/rvc/configs/config.py": "0b67ee39eddedb8c4a8b27b1172b9de6839d9034fbb3c223690b44c6bb717409",
+    "~/DevSpace/applio-lab/rvc/infer/infer.py": "d69d1f0d0dd7d9ec56d1d147f6d5b0500facde7a9bae6b77ccafe550267f80e2",
+    "~/DevSpace/applio-lab/rvc/infer/pipeline.py": "9b79d6f1ccd52e33db4b02c50666adfb16c9b5548b04ab84df16253592b2f8c6",
+    "~/DevSpace/applio-lab/rvc/lib/algorithm/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "~/DevSpace/applio-lab/rvc/lib/algorithm/attentions.py": "34c2c0b01d1a39c1162954b6c296e19193bbad2f153d6f2bb1a86ffd6f3f2966",
+    "~/DevSpace/applio-lab/rvc/lib/algorithm/commons.py": "086405204a4c06f941c9341259d572ea361f79e4de5a4ee1e800e11c5bfab34e",
+    "~/DevSpace/applio-lab/rvc/lib/algorithm/discriminators.py": "f269a5c7cb79d0a40f614703cd3ef4d51348466912771b7decae33478723bce5",
+    "~/DevSpace/applio-lab/rvc/lib/algorithm/encoders.py": "81631dc60772eb0b287b7fbbf07d2c929836f93ee80fe9bec5d6997635143506",
+    "~/DevSpace/applio-lab/rvc/lib/algorithm/generators/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "~/DevSpace/applio-lab/rvc/lib/algorithm/generators/hifigan.py": "1d2c21548c47ed38ef5ce8656ef29c1150d322e4b0e3ec17fda5529bea189c87",
+    "~/DevSpace/applio-lab/rvc/lib/algorithm/generators/hifigan_mrf.py": "29bef7717e675611488d1c35bc85c7afa492dbb94b9c6e0892cf07515be80d2a",
+    "~/DevSpace/applio-lab/rvc/lib/algorithm/generators/hifigan_nsf.py": "e30e15c1a19879bfdc06cd7ab9df2838a88f090e7fffa7a2e29fadfca7ea6f49",
+    "~/DevSpace/applio-lab/rvc/lib/algorithm/generators/refinegan.py": "f2dfcb537687418b76a2335fc79aa3e3e596bbec63e56502052915ecea9d0122",
+    "~/DevSpace/applio-lab/rvc/lib/algorithm/modules.py": "76a39721b39e20284e52512201f8106248893c3f9a6618c28ec83db4c422064a",
+    "~/DevSpace/applio-lab/rvc/lib/algorithm/normalization.py": "a341c27623a2f42c43547a3ed96789aecea20b7f4e6b5420cfe14cc84cb57172",
+    "~/DevSpace/applio-lab/rvc/lib/algorithm/residuals.py": "bb34c5746642cb9e7265beba6df5ce890a8cabbf553c63a79084778934572f7f",
+    "~/DevSpace/applio-lab/rvc/lib/algorithm/synthesizers.py": "d373936c510fdc80abd5213ae6b18bd0ad35650a7bc338bc1f7ea6916bc82f0d",
+    "~/DevSpace/applio-lab/rvc/lib/platform.py": "287037f79b92227e5953ba60e8efb5f1dc0aee4191667f26096373cd9f12511a",
+    "~/DevSpace/applio-lab/rvc/lib/predictors/F0Extractor.py": "88bc65263c40b722c5c8fad7b3e2e24392a7417e2f62d6d960f68db7a4eb0111",
+    "~/DevSpace/applio-lab/rvc/lib/predictors/FCPE.py": "f7c317cedcb05746b709bb59bc06df3bafeea31ad4f2350d4343ce197d46b76a",
+    "~/DevSpace/applio-lab/rvc/lib/predictors/RMVPE.py": "75eb5e640b1b5ac96eb5eea3d5bb2f82a4e3aa63834051980f1afda75054de07",
+    "~/DevSpace/applio-lab/rvc/lib/predictors/f0.py": "d65ee386617e5c522bd67b87e7669881bb914576163697fb21da1a2d294119ea",
+    "~/DevSpace/applio-lab/rvc/lib/tools/analyzer.py": "9b54885d42c05762f7bdd7d2c4595939d687f0d4fd1a452bdf1df7d5732e215a",
+    "~/DevSpace/applio-lab/rvc/lib/tools/gdown.py": "55e344e0034239161f99d6ce2f3a6ebf53e2eff9ca54757484cdf68f81113b6e",
+    "~/DevSpace/applio-lab/rvc/lib/tools/launch_tensorboard.py": "91f9c80bb48b149f22e63e58e3648f24984ba3787c4fe2b86d2580cb35de77f3",
+    "~/DevSpace/applio-lab/rvc/lib/tools/model_download.py": "07df4bbdff70af505c904efd86427e1c7513f1b17811369fa7a68a8990d27405",
+    "~/DevSpace/applio-lab/rvc/lib/tools/prerequisites_download.py": "266d963c7183d2762f6154bb5b2ae01f55e8716cc2c8a69c023de1296a216474",
+    "~/DevSpace/applio-lab/rvc/lib/tools/pretrained_selector.py": "c97364b1a4790ce0fb7317c1d0ff1e7c1dba117afe80494de6b236d9b638e6b2",
+    "~/DevSpace/applio-lab/rvc/lib/tools/split_audio.py": "7bae66fc26afe8e2d56b75870f365976217c654431c189c0cc90fa17e42b81d4",
+    "~/DevSpace/applio-lab/rvc/lib/tools/tts.py": "b7907aa0d195ea1eb1a0dce725908e498e4e0d2927ce259f58ac4604402f8eab",
+    "~/DevSpace/applio-lab/rvc/lib/tools/tts_voices.json": "650ede74f72ff1eb2c9c36f34e2b7ffa8f0445e53b1a318a23215a4119cb8d14",
+    "~/DevSpace/applio-lab/rvc/lib/utils.py": "00633bd320e14192a04ef7a85fa4d5966b5094e0f851353f258fc31a899222bd",
+    "~/DevSpace/applio-lab/rvc/lib/zluda.py": "d0a403ab827e1e66c18a6b40db6fb88efbf818bf8dfc79aa8f991551d344b637",
+    "~/DevSpace/applio-lab/rvc/models/embedders/.gitkeep": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "~/DevSpace/applio-lab/rvc/models/embedders/embedders_custom/.gitkeep": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "~/DevSpace/applio-lab/rvc/models/formant/.gitkeep": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "~/DevSpace/applio-lab/rvc/models/predictors/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "~/DevSpace/applio-lab/rvc/models/pretraineds/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "~/DevSpace/applio-lab/rvc/models/pretraineds/custom/.gitkeep": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "~/DevSpace/applio-lab/rvc/models/pretraineds/hifi-gan/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "~/DevSpace/applio-lab/rvc/realtime/audio.py": "2a127e1df0aa3f82849584cfce8d33505da9a455849a16853ae28678feaba4bc",
+    "~/DevSpace/applio-lab/rvc/realtime/callbacks.py": "5c026a9306167f05ea6a47c288c780ea219148c284f35953211a1cb671264ab7",
+    "~/DevSpace/applio-lab/rvc/realtime/client.py": "baa55692fba6c2e07cd2937dd350f89f0460a08396e2ea15605ffc2a53165578",
+    "~/DevSpace/applio-lab/rvc/realtime/core.py": "abbe47243b4fbf88b4abede9b3ca31bc783d310ead2399c1a51fda19b4e940c0",
+    "~/DevSpace/applio-lab/rvc/realtime/pipeline.py": "b8597ac314dc64af30aeea44d2939490efe6ed752bf30cbf14c2688f1551f824",
+    "~/DevSpace/applio-lab/rvc/realtime/utils/torch.py": "9b01e6aba7972ec6bff1fbb384a7be68d365695bd0e27fc916c32e181180fc1f",
+    "~/DevSpace/applio-lab/rvc/realtime/utils/vad.py": "f8f426fb0d9d7ff15470282551e3841f0d19403ff153eae8841c0330d3597ec6",
+    "~/DevSpace/applio-lab/rvc/realtime/worker.py": "b348676d313b79af4f76c4ef73a8dd928b6822f01d286c748221d59b7942dd37",
+    "~/DevSpace/applio-lab/rvc/train/anyprecision_optimizer.py": "5f517ebecce1364c3750cac72b51f846060c7053c45ad1ae2acecef0e1fb4598",
+    "~/DevSpace/applio-lab/rvc/train/data_utils.py": "e736d02dc9b677aad1db9e2ac143d559f9b486ec7ecfa75f6e996ebe0a235c65",
+    "~/DevSpace/applio-lab/rvc/train/extract/extract.py": "ab518b02150f9a67601916402b0f7ff3908419529bb32f8c78b0290f0ab9ef74",
+    "~/DevSpace/applio-lab/rvc/train/extract/preparing_files.py": "eb5c714805768182019a67a862c0a2ba6ae14bb39628e72628719af48314dba7",
+    "~/DevSpace/applio-lab/rvc/train/losses.py": "2b41edd0c11a60fcccb6a731c41462abd762dcf82a96648bccbcac50897b7c3e",
+    "~/DevSpace/applio-lab/rvc/train/mel_processing.py": "8967c33fbec09c0d7a01967d0dac83222f8c48c803269fd9b4f926f018f14d27",
+    "~/DevSpace/applio-lab/rvc/train/preprocess/preprocess.py": "06316185550382ace00a59ee2e71a4a57891155a81c286ed8c433cf097dc742d",
+    "~/DevSpace/applio-lab/rvc/train/preprocess/slicer.py": "c168b04740ecc381fc732cf4904d43fd998965edb8fcb4797e827d0c59601f12",
+    "~/DevSpace/applio-lab/rvc/train/process/change_info.py": "0db67292d632c0001c569915a7ecdf3af74d57a61daba06869b88b41b4a5bd24",
+    "~/DevSpace/applio-lab/rvc/train/process/extract_index.py": "b0da6c9d3f7e4f9b6c30111d5dd281b41c79194afcdf0e6047ee8a8ecc8ce7b7",
+    "~/DevSpace/applio-lab/rvc/train/process/extract_model.py": "884821c84a271c3b2ea00e2b4610202c8501ea17d9c501cdb6e33a01e2935f72",
+    "~/DevSpace/applio-lab/rvc/train/process/model_blender.py": "25c98230fb4dd20e3b996515f32a22598348086411c785684a444371d69f6de3",
+    "~/DevSpace/applio-lab/rvc/train/process/model_information.py": "319584e8ec308511142b5b2e213dbb044f46d31956f9f4abdad78d8f86c94fc4",
+    "~/DevSpace/applio-lab/rvc/train/train.py": "9188a3f716db06998d6647f59367216b13f002f29f0778cf9e8c970163064273",
+    "~/DevSpace/applio-lab/rvc/train/utils.py": "653d4588a423c3fef69523c7aab17c9756a488ebd1eb14cd74d7d677207a9a40",
+    "~/DevSpace/applio-lab/tabs/download/download.py": "8875bf4a00c6f0b6f443983d609b36c061458b3eea2acfe5dcb999d97916f241",
+    "~/DevSpace/applio-lab/tabs/extra/extra.py": "d09af1868ccfe9a67a5b72bd13cb97f39b44cdae4424a5d67352e47bc53af16b",
+    "~/DevSpace/applio-lab/tabs/extra/model_information.py": "5bef0cefae35d8b6161cc5750d27d06211734912a3f3168299c46e5013a67f92",
+    "~/DevSpace/applio-lab/tabs/extra/sections/analyzer.py": "407bdece29b3efd92bb5bdc7318c9a9e19e589c7c3f6a4d12f8030d713f76efc",
+    "~/DevSpace/applio-lab/tabs/extra/sections/f0_extractor.py": "c3e30ca2338bfbb870cddcb3536db6876917fe053ef131be9a8900db8906d4cd",
+    "~/DevSpace/applio-lab/tabs/extra/sections/processing.py": "cfc88c0d13ce31e0d0b5a3e95c7659ac18d18ef2dba60f700f923b0b0ccdba17",
+    "~/DevSpace/applio-lab/tabs/inference/inference.py": "04b84a82887dfa8ac3735a749fa3ee49f9425cd1d530c2e514d7289bbd95516b",
+    "~/DevSpace/applio-lab/tabs/plugins/plugins.py": "29b95409b06051ae3c562ebe03a9ed3f72e640e59394304961cc5a2291c44379",
+    "~/DevSpace/applio-lab/tabs/plugins/plugins_core.py": "e735df0b35a2001ac990a24b595aef504714caf7bf113666c34936476d0fa13a",
+    "~/DevSpace/applio-lab/tabs/realtime/main.js": "de906ff0b6b46ddc2544501bf284c4c7a4f82a5996f293d9e0396eec2f640958",
+    "~/DevSpace/applio-lab/tabs/realtime/realtime.py": "508bc570ef8be4de8f7db942134f6ecc51614b0746d2a5496317fb75e3280cf5",
+    "~/DevSpace/applio-lab/tabs/report/main.js": "bf1f77cdb2af77df1e57ef7608fd4c755b8022ae22afb10da68dfda997cdd466",
+    "~/DevSpace/applio-lab/tabs/report/record_button.js": "3d7cdc2e34f3193b11440b6466eca40a38ac8e26bfb65a56e26199557c0fc5c3",
+    "~/DevSpace/applio-lab/tabs/report/recorder.js": "d091178cf9a2ebbc666c92fead91f36ad98b60f409012a61e69a3f9c663a2f98",
+    "~/DevSpace/applio-lab/tabs/report/report.py": "98a251b85923681d4958267e13031895303ba15dd67ff5f761960f9831b3d5cd",
+    "~/DevSpace/applio-lab/tabs/settings/sections/filter.py": "4a9a12e3e86dff811bd153286bcfe5cac059ce5aacfb203c279f9c49eafcbb39",
+    "~/DevSpace/applio-lab/tabs/settings/sections/lang.py": "24a539250647aa2420f953c166ca23bb8dff6c15aadb09e0b11b34d73b062773",
+    "~/DevSpace/applio-lab/tabs/settings/sections/model_author.py": "5ebf56f8be3b1aa3f3617e95737507d7eaa1abb4634f54733c02b5035bc42613",
+    "~/DevSpace/applio-lab/tabs/settings/sections/precision.py": "ae460eb3b7940759546bd9e91c14ea6947c2f3434e704ee5ec19a9fc5c3e92b2",
+    "~/DevSpace/applio-lab/tabs/settings/sections/presence.py": "10bd7868b5f44cccaf1ff300c0c95a3c08847b02b9df70e92b7d5c5dd6a81cb5",
+    "~/DevSpace/applio-lab/tabs/settings/sections/realtime_audio.py": "1cb823227ce5455286d8ebca5177e2ed5dd3f26b80bce2b63dd0f5ed2344d781",
+    "~/DevSpace/applio-lab/tabs/settings/sections/restart.py": "5bbe4d906b908e5b6bce1566e02f0f7c95b17a4bf303b3b55f563d4e751ea941",
+    "~/DevSpace/applio-lab/tabs/settings/sections/rmvpe_high_register.py": "79d5fa382d30b1fc0c3323724f26a8f219f6473f2e614a8be3306e3ea792beee",
+    "~/DevSpace/applio-lab/tabs/settings/sections/themes.py": "86b7ec2c829f1aa440ed4d5646d566142776e755ee3f0634496ae7c5449d8334",
+    "~/DevSpace/applio-lab/tabs/settings/sections/version.py": "dfe2cc41fafa599906b3cbaf2bcf2e3f11a62d5c35bda29759b1f8111ef8be36",
+    "~/DevSpace/applio-lab/tabs/settings/settings.py": "b9a378994eb9d674614b02f799ee305b09fb5af166c69425d5727d264283029f",
+    "~/DevSpace/applio-lab/tabs/tensorboard/tensorboard.py": "d96b93a54740e9710f7b14344ac2785286320c46af0fca4964f8687727fd099a",
+    "~/DevSpace/applio-lab/tabs/train/train.py": "817a08471d82662070d277e48c7cf252e7c2716f928f30c47b2e03b8d2f82f89",
+    "~/DevSpace/applio-lab/tabs/tts/tts.py": "24d8cbe2030e1a0231b35d69e7460040b97338ec38d500a8f23313a7ec947180",
+    "~/DevSpace/applio-lab/tabs/voice_blender/voice_blender.py": "5d5500690741169ef31de29375fe00764a9582d41a9396489f8737ba4ea5495b"
+  },
+  "artifact_manifest_after": {
+    "hip_src_sha256": "1a6a315b83b5b74056553ef44bbf48c30b1e9feff9d1520ed2f60dab297c1aeb",
+    "hip_so_sha256": "238129bf76e4775caed7fe9f1597560d6436132abbd3d8b61be1160ef03d608e",
+    "cpp_src_sha256": "a37741149e8819eac4edc595983426d5eb1f205c4b1a6a1bbaba57b1d7261c53",
+    "cpp_so_sha256": "e63b1f7d0666f210df3ca87258b6df95a3e9fa4eeac64741f6ebdfde39493809",
+    "hook_py_sha256": "a534bb35e9f3eb29255767eb9fd60a6b19ae51553f089bc20831a4f25ea5e2c6",
+    "sitecustomize_sha256": "96a7aed06240b6a060c4e264caf4d3f542630e76cd392d7bd3c9b9721b4b3975",
+    "harness_sha256": "bb10c2034f093c12d4ba6f7b3b2a7ec28707d0b057ea56440c0f78b10e772219",
+    "source_files": {
+      "src/applio_autograd_cpp.h": "d5efef086eab55b60a4351e7ba0da0776a65b6b4e91749de48274e9c55de17df",
+      "src/applio_cast_fusion.py": "deb61ec0757137589e9cb38fd75eecb93aab2872cc70c1fd5d591b0aa6ead36c",
+      "src/applio_cast_fusion_cpp.h": "56343834934e498ddd5467fb5adde37c11ef9de3128072ad9da8e57173e197fe",
+      "src/applio_gemm_tuning.py": "7ab7a47f7e7a69896086d727200ed3154224f5154cf217d9ce7f242e888a884c",
+      "src/applio_hip_cpp.cpp": "a37741149e8819eac4edc595983426d5eb1f205c4b1a6a1bbaba57b1d7261c53",
+      "src/applio_hip_hook.py": "a534bb35e9f3eb29255767eb9fd60a6b19ae51553f089bc20831a4f25ea5e2c6",
+      "src/hip_inject/sitecustomize.py": "96a7aed06240b6a060c4e264caf4d3f542630e76cd392d7bd3c9b9721b4b3975",
+      "src/rdna2_applio_full.hip": "1a6a315b83b5b74056553ef44bbf48c30b1e9feff9d1520ed2f60dab297c1aeb",
+      "src/rdna2_cast_fusion.hip": "7166b345789eb5540030a265f3e7b58bd8135d16934bf0b3d4d9af9dbda54ae9",
+      "src/v7_dw_multir.hip": "488c0375d4b1495149a3f7ab505ad928e60a234ac5b52f582755defb04e8cf79",
+      "src/v7_gemm_layout.hip": "4216e6898dce5a4e6f14816422e1f8ed3f16ddb2ca5335a306d84da6ed302f2d",
+      "src/v7_gemm_layout_cpp.h": "8497de5ad289a5a3d1eff26320c4e28ff207772fedb3304c8b7bcd78feabeb03",
+      "src/v7_gemm_padded.hip": "6c627b5607fc5f9a562d3d7a3066ebbe5b959ef17f64313ac52da10da5e7ed72",
+      "src/v7_gemm_padded_cpp.h": "be6df6b974f6b00eb5ca294faccbf260dd734f08e9b8d459dc3fb98cbe3fc30a",
+      "src/v7_gemm_split_cpp.h": "142b22954648702680a875ed6ef797f060e7b4d216c5d4ca6807af02e1ccf9b8",
+      "src/v7_implicit.hip": "bb3f8f271d6f518b9551465d6fe0ec865bf0dd460076e8d4096ebbc49f46e034",
+      "src/v7_implicit_packedx.hip": "c5244290e4fd8e60c7fdd2ec20a3dbc2746ea66c10a55161a28340c4dbb7f82d",
+      "src/v7_winograd.hip": "b8c39d7b246ae26cbc4347d0532b748d6fc4e74fa39f705e7dbe324e5ae17476",
+      "src/v7_winograd_cpp.h": "e776d0b57c512231653f1bf6ebcb81d8737536d8f3fca8acf6d310f11c58d611"
+    },
+    "build_script_sha256": "62421e308e01e58594dd859de4f16341c23a74e804f0c9425978b770b265fd64"
+  },
+  "tunable_source_sha256_after": "1f42809758758fcbf5ed3542d9926d17e14afa320ff49cd213c9301d1d0111ba",
+  "tunable_source_unchanged": true,
+  "applio_lab_unchanged": true,
+  "artifacts_unchanged_during_run": true,
+  "applio_tracked_changed_paths": [],
+  "artifact_changed_keys": []
+}

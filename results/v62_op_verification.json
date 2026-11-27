@@ -1,0 +1,1374 @@
+{
+  "schema": "applio_v62_op_verification",
+  "gemm_tuning": {
+    "source_csv": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/src/tuning/gfx1030_torch211_rocblas56_winograd.csv",
+    "source_sha256": "1f42809758758fcbf5ed3542d9926d17e14afa320ff49cd213c9301d1d0111ba",
+    "source_bytes": 6074,
+    "source_validators": [
+      [
+        "PT_VERSION",
+        "2.11.0"
+      ],
+      [
+        "HIP_VERSION",
+        "715"
+      ],
+      [
+        "HIPBLASLT_VERSION",
+        "100401-8d1ae90e"
+      ],
+      [
+        "GCN_ARCH_NAME",
+        "gfx1030"
+      ],
+      [
+        "ROCBLAS_VERSION",
+        "5.6.0.8d1ae90e"
+      ]
+    ],
+    "source_row_count": 56,
+    "source_solutions": [
+      [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_148_192_192_B_8_ld_148_192_148",
+        "Gemm_Rocblas_-1086328957",
+        "0.015069959927350284"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_148_384_192_B_8_ld_148_192_148",
+        "Gemm_Rocblas_-1086328918",
+        "0.01884555984288454"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_408_1024_1024_B_8_ld_408_1024_408",
+        "Gemm_Rocblas_-1086329028",
+        "0.2614079982042312"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_592_1024_1024_B_8_ld_592_1024_592",
+        "Gemm_Rocblas_-1086328788",
+        "0.298157948255539"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_148_192_384_B_8_ld_148_192_148",
+        "Gemm_Rocblas_-1086328519",
+        "0.018451169896870855"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_408_1024_1024_B_8_ld_408_1024_408",
+        "Gemm_Rocblas_-1086328438",
+        "0.25244799852371214"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_592_1024_1024_B_8_ld_592_1024_592",
+        "Gemm_Rocblas_-1086328448",
+        "0.2941179469227791"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_320_B_8_ld_320_320_1024",
+        "Gemm_Rocblas_-1086327935",
+        "0.14730999916791918"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_336_B_8_ld_336_336_1024",
+        "Gemm_Rocblas_-1086327907",
+        "0.15408399924635893"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_352_B_8_ld_352_352_1024",
+        "Gemm_Rocblas_-1086327935",
+        "0.17336999922990798"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_368_B_8_ld_368_368_1024",
+        "Gemm_Rocblas_-1086327935",
+        "0.17994394972920422"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_408_B_8_ld_408_408_1024",
+        "Gemm_Rocblas_-1086327935",
+        "0.20437594875693318"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_592_B_8_ld_592_592_1024",
+        "Gemm_Rocblas_-1086327935",
+        "0.28746195137500763"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1184_192_2304_ld_1184_2304_1184",
+        "Gemm_Rocblas_-1086328795",
+        "0.054507099986076356"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1272_1024_5120_ld_1272_5120_1272",
+        "Gemm_Rocblas_-1086329028",
+        "0.4124138153774638"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1288_1024_2560_ld_1288_2560_1288",
+        "Gemm_Rocblas_-1086328793",
+        "0.2523892489075661"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1288_1024_5120_ld_1288_5120_1288",
+        "Gemm_Rocblas_-1086328791",
+        "0.46110267052426934"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1320_1024_2560_ld_1320_2560_1320",
+        "Gemm_Rocblas_-1086328793",
+        "0.25414042055606845"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1320_1024_5120_ld_1320_5120_1320",
+        "Gemm_Rocblas_-1086328791",
+        "0.46308638993650675"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1360_1024_2560_ld_1360_2560_1360",
+        "Gemm_Rocblas_-1086328793",
+        "0.25349396973848337"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1360_1024_5120_ld_1360_5120_1360",
+        "Gemm_Rocblas_-1086328791",
+        "0.4627869832329453"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1480_1024_2560_ld_1480_2560_1480",
+        "Gemm_Rocblas_-1086328791",
+        "0.2761755383014679"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1480_1024_5120_ld_1480_5120_1480",
+        "Gemm_Rocblas_-1086328791",
+        "0.5057214837649775"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_2560_256_1792_ld_2560_1792_2560",
+        "Gemm_Rocblas_-1086328770",
+        "0.08643907971680165"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_2624_384_960_ld_2624_960_2624",
+        "Gemm_Rocblas_-1086328804",
+        "0.08170306973159314"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_3800_512_640_ld_3800_640_3800",
+        "Gemm_Rocblas_-1086328988",
+        "0.08198669023811814"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_3808_512_640_ld_3808_640_3808",
+        "Gemm_Rocblas_-1086328757",
+        "0.07946435995399953"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_3816_512_640_ld_3816_640_3816",
+        "Gemm_Rocblas_-1086328769",
+        "0.08588027954101568"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_400_1024_5120_ld_400_5120_400",
+        "Gemm_Rocblas_-1086328792",
+        "0.19207605957984925"
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_1184_576_768_ld_1184_576_1184",
+        "Gemm_Rocblas_-1086328437",
+        "0.05592350982129575"
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_1272_2560_1024_ld_1272_2560_1272",
+        "Gemm_Rocblas_-1086328448",
+        "0.18242175891995419"
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_1288_2560_1024_ld_1288_2560_1288",
+        "Gemm_Rocblas_-1086328438",
+        "0.22339728936553008"
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_1360_2560_1024_ld_1360_2560_1360",
+        "Gemm_Rocblas_-1086328461",
+        "0.22382084906101224"
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_25600_1408_128_ld_25600_1408_25600",
+        "Gemm_Rocblas_-1086328467",
+        "0.2567772284150124"
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_2560_1792_256_ld_2560_1792_2560",
+        "Gemm_Rocblas_-1086328448",
+        "0.07342827968299394"
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_2560_2816_256_ld_2560_2816_2560",
+        "Gemm_Rocblas_-1086328448",
+        "0.10835261963307857"
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_2624_960_384_ld_2624_960_2624",
+        "Gemm_Rocblas_-1086328437",
+        "0.07192666977643966"
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_400_5120_1024_ld_400_5120_400",
+        "Gemm_Rocblas_-1086328448",
+        "0.15598212003707881"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_1408_128_25600_ld_25600_25600_1408",
+        "Gemm_Rocblas_-1086327768",
+        "0.5302139447446453"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_1792_256_2560_ld_2560_2560_1792",
+        "Gemm_Rocblas_-1086327722",
+        "0.11714583955705166"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_192_192_1184_ld_1184_1184_192",
+        "Gemm_Rocblas_-1086327843",
+        "0.02179759992286564"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_192_384_1184_ld_1184_1184_192",
+        "Gemm_Rocblas_-1086327776",
+        "0.024350749980658296"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_2304_192_1184_ld_1184_1184_2304",
+        "Gemm_Rocblas_-1086327902",
+        "0.060087899900972845"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_2560_1024_1272_ld_1272_1272_2560",
+        "Gemm_Rocblas_-1086327709",
+        "0.19654974967241287"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_2560_1024_1288_ld_1288_1288_2560",
+        "Gemm_Rocblas_-1086327709",
+        "0.19881690919399259"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_2560_1024_1320_ld_1320_1320_2560",
+        "Gemm_Rocblas_-1086327709",
+        "0.20325048983097085"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_2560_1024_1360_ld_1360_1360_2560",
+        "Gemm_Rocblas_-1086327692",
+        "0.21027604922652238"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_2560_1024_1480_ld_1480_1480_2560",
+        "Gemm_Rocblas_-1086327709",
+        "0.22655800983309746"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_2816_256_2560_ld_2560_2560_2816",
+        "Gemm_Rocblas_-1086327725",
+        "0.17779448896646508"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_5120_1024_1272_ld_1272_1272_5120",
+        "Gemm_Rocblas_-1086327696",
+        "0.38807237728849636"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_5120_1024_1288_ld_1288_1288_5120",
+        "Gemm_Rocblas_-1086327696",
+        "0.392173801597796"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_5120_1024_1320_ld_1320_1320_5120",
+        "Gemm_Rocblas_-1086327696",
+        "0.40196875462660914"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_5120_1024_1480_ld_1480_1480_5120",
+        "Gemm_Rocblas_-1086327713",
+        "0.4495770159092817"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_576_768_1184_ld_1184_1184_576",
+        "Gemm_Rocblas_-1086327902",
+        "0.06060188978910445"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_768_256_2560_ld_2560_2560_768",
+        "Gemm_Rocblas_-1086327776",
+        "0.06976348973810673"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_960_384_2624_ld_2624_2624_960",
+        "Gemm_Rocblas_-1086327772",
+        "0.09951143994927407"
+      ]
+    ],
+    "installed": true,
+    "requested": true,
+    "pid": 1302553,
+    "runtime_validators": [
+      [
+        "PT_VERSION",
+        "2.11.0"
+      ],
+      [
+        "HIP_VERSION",
+        "715"
+      ],
+      [
+        "HIPBLASLT_VERSION",
+        "100401-8d1ae90e"
+      ],
+      [
+        "GCN_ARCH_NAME",
+        "gfx1030"
+      ],
+      [
+        "ROCBLAS_VERSION",
+        "5.6.0.8d1ae90e"
+      ]
+    ],
+    "loaded_row_count": 56,
+    "loaded_solutions": [
+      [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_592_1024_1024_B_8_ld_592_1024_592",
+        "Gemm_Rocblas_-1086328788",
+        0.298157948255539
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_408_1024_1024_B_8_ld_408_1024_408",
+        "Gemm_Rocblas_-1086329028",
+        0.2614079982042312
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_148_384_192_B_8_ld_148_192_148",
+        "Gemm_Rocblas_-1086328918",
+        0.01884555984288454
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_148_192_192_B_8_ld_148_192_148",
+        "Gemm_Rocblas_-1086328957",
+        0.015069959927350284
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_592_1024_1024_B_8_ld_592_1024_592",
+        "Gemm_Rocblas_-1086328448",
+        0.2941179469227791
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_408_1024_1024_B_8_ld_408_1024_408",
+        "Gemm_Rocblas_-1086328438",
+        0.25244799852371214
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_148_192_384_B_8_ld_148_192_148",
+        "Gemm_Rocblas_-1086328519",
+        0.018451169896870855
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_960_384_2624_ld_2624_2624_960",
+        "Gemm_Rocblas_-1086327772",
+        0.09951143994927407
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_768_256_2560_ld_2560_2560_768",
+        "Gemm_Rocblas_-1086327776",
+        0.06976348973810673
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_576_768_1184_ld_1184_1184_576",
+        "Gemm_Rocblas_-1086327902",
+        0.06060188978910445
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_5120_1024_1480_ld_1480_1480_5120",
+        "Gemm_Rocblas_-1086327713",
+        0.4495770159092817
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_5120_1024_1320_ld_1320_1320_5120",
+        "Gemm_Rocblas_-1086327696",
+        0.40196875462660914
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_192_192_1184_ld_1184_1184_192",
+        "Gemm_Rocblas_-1086327843",
+        0.02179759992286564
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_1792_256_2560_ld_2560_2560_1792",
+        "Gemm_Rocblas_-1086327722",
+        0.11714583955705166
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_2560_1024_1320_ld_1320_1320_2560",
+        "Gemm_Rocblas_-1086327709",
+        0.20325048983097085
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_5120_1024_1272_ld_1272_1272_5120",
+        "Gemm_Rocblas_-1086327696",
+        0.38807237728849636
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_2304_192_1184_ld_1184_1184_2304",
+        "Gemm_Rocblas_-1086327902",
+        0.060087899900972845
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_2560_1024_1272_ld_1272_1272_2560",
+        "Gemm_Rocblas_-1086327709",
+        0.19654974967241287
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_1408_128_25600_ld_25600_25600_1408",
+        "Gemm_Rocblas_-1086327768",
+        0.5302139447446453
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_2560_1024_1288_ld_1288_1288_2560",
+        "Gemm_Rocblas_-1086327709",
+        0.19881690919399259
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_2560_1024_1480_ld_1480_1480_2560",
+        "Gemm_Rocblas_-1086327709",
+        0.22655800983309746
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_192_384_1184_ld_1184_1184_192",
+        "Gemm_Rocblas_-1086327776",
+        0.024350749980658296
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_2560_1024_1360_ld_1360_1360_2560",
+        "Gemm_Rocblas_-1086327692",
+        0.21027604922652238
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_5120_1024_1288_ld_1288_1288_5120",
+        "Gemm_Rocblas_-1086327696",
+        0.392173801597796
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_2816_256_2560_ld_2560_2560_2816",
+        "Gemm_Rocblas_-1086327725",
+        0.17779448896646508
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_408_B_8_ld_408_408_1024",
+        "Gemm_Rocblas_-1086327935",
+        0.20437594875693318
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_352_B_8_ld_352_352_1024",
+        "Gemm_Rocblas_-1086327935",
+        0.17336999922990798
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_592_B_8_ld_592_592_1024",
+        "Gemm_Rocblas_-1086327935",
+        0.28746195137500763
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_368_B_8_ld_368_368_1024",
+        "Gemm_Rocblas_-1086327935",
+        0.17994394972920422
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_336_B_8_ld_336_336_1024",
+        "Gemm_Rocblas_-1086327907",
+        0.15408399924635893
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_320_B_8_ld_320_320_1024",
+        "Gemm_Rocblas_-1086327935",
+        0.14730999916791918
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_3816_512_640_ld_3816_640_3816",
+        "Gemm_Rocblas_-1086328769",
+        0.08588027954101568
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_3808_512_640_ld_3808_640_3808",
+        "Gemm_Rocblas_-1086328757",
+        0.07946435995399953
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1184_192_2304_ld_1184_2304_1184",
+        "Gemm_Rocblas_-1086328795",
+        0.054507099986076356
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1480_1024_5120_ld_1480_5120_1480",
+        "Gemm_Rocblas_-1086328791",
+        0.5057214837649775
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1272_1024_5120_ld_1272_5120_1272",
+        "Gemm_Rocblas_-1086329028",
+        0.4124138153774638
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1288_1024_5120_ld_1288_5120_1288",
+        "Gemm_Rocblas_-1086328791",
+        0.46110267052426934
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_2560_256_1792_ld_2560_1792_2560",
+        "Gemm_Rocblas_-1086328770",
+        0.08643907971680165
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1288_1024_2560_ld_1288_2560_1288",
+        "Gemm_Rocblas_-1086328793",
+        0.2523892489075661
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1480_1024_2560_ld_1480_2560_1480",
+        "Gemm_Rocblas_-1086328791",
+        0.2761755383014679
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1320_1024_2560_ld_1320_2560_1320",
+        "Gemm_Rocblas_-1086328793",
+        0.25414042055606845
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_400_1024_5120_ld_400_5120_400",
+        "Gemm_Rocblas_-1086328792",
+        0.19207605957984925
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1360_1024_5120_ld_1360_5120_1360",
+        "Gemm_Rocblas_-1086328791",
+        0.4627869832329453
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1360_1024_2560_ld_1360_2560_1360",
+        "Gemm_Rocblas_-1086328793",
+        0.25349396973848337
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_2624_384_960_ld_2624_960_2624",
+        "Gemm_Rocblas_-1086328804",
+        0.08170306973159314
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1320_1024_5120_ld_1320_5120_1320",
+        "Gemm_Rocblas_-1086328791",
+        0.46308638993650675
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_3800_512_640_ld_3800_640_3800",
+        "Gemm_Rocblas_-1086328988",
+        0.08198669023811814
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_2560_2816_256_ld_2560_2816_2560",
+        "Gemm_Rocblas_-1086328448",
+        0.10835261963307857
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_2624_960_384_ld_2624_960_2624",
+        "Gemm_Rocblas_-1086328437",
+        0.07192666977643966
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_25600_1408_128_ld_25600_1408_25600",
+        "Gemm_Rocblas_-1086328467",
+        0.2567772284150124
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_400_5120_1024_ld_400_5120_400",
+        "Gemm_Rocblas_-1086328448",
+        0.15598212003707881
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_1360_2560_1024_ld_1360_2560_1360",
+        "Gemm_Rocblas_-1086328461",
+        0.22382084906101224
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_2560_1792_256_ld_2560_1792_2560",
+        "Gemm_Rocblas_-1086328448",
+        0.07342827968299394
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_1288_2560_1024_ld_1288_2560_1288",
+        "Gemm_Rocblas_-1086328438",
+        0.22339728936553008
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_1272_2560_1024_ld_1272_2560_1272",
+        "Gemm_Rocblas_-1086328448",
+        0.18242175891995419
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_1184_576_768_ld_1184_576_1184",
+        "Gemm_Rocblas_-1086328437",
+        0.05592350982129575
+      ]
+    ],
+    "automatic_output_csv": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/results/tunable_runtime_1302553_1795759660650802007/automatic.csv",
+    "effective_environment": {
+      "PYTORCH_TUNABLEOP_HIPBLASLT_ENABLED": "0",
+      "PYTORCH_TUNABLEOP_ROCBLAS_ENABLED": "1",
+      "PYTORCH_TUNABLEOP_ROTATING_BUFFER_SIZE": "0",
+      "PYTORCH_TUNABLEOP_VERBOSE": "0"
+    },
+    "torch_version": "2.11.0+rocm10.0.0",
+    "hip_version": "7.15.26333",
+    "compute_contract": "rocBLAS Half inputs/output with FP32 GEMM accumulation",
+    "effective_flags": {
+      "enabled": true,
+      "tuning_enabled": false,
+      "record_untuned_enabled": false
+    },
+    "source_sha256_after": "1f42809758758fcbf5ed3542d9926d17e14afa320ff49cd213c9301d1d0111ba",
+    "source_unchanged": true
+  },
+  "convs": [
+    {
+      "op": "c1d",
+      "shape": [
+        8,
+        128,
+        128,
+        3200,
+        11,
+        1,
+        1,
+        5
+      ],
+      "fwd_nrmse": 0.000288,
+      "dx_nrmse": 0.000293,
+      "dw_nrmse": 0.000207,
+      "db_nrmse": 0.000207
+    },
+    {
+      "op": "c1d",
+      "shape": [
+        8,
+        128,
+        128,
+        3200,
+        7,
+        1,
+        3,
+        9
+      ],
+      "fwd_nrmse": 0.000292,
+      "dx_nrmse": 0.000294,
+      "dw_nrmse": 0.000207,
+      "db_nrmse": 0.000226
+    },
+    {
+      "op": "c1d",
+      "shape": [
+        8,
+        128,
+        128,
+        3200,
+        3,
+        1,
+        1,
+        1
+      ],
+      "fwd_nrmse": 0.000207,
+      "dx_nrmse": 0.000207,
+      "dw_nrmse": 0.000207,
+      "db_nrmse": 0.000169
+    },
+    {
+      "op": "c1d",
+      "shape": [
+        8,
+        64,
+        64,
+        6400,
+        7,
+        1,
+        1,
+        3
+      ],
+      "fwd_nrmse": 0.000207,
+      "dx_nrmse": 0.000207,
+      "dw_nrmse": 0.000209,
+      "db_nrmse": 0.000226
+    },
+    {
+      "op": "c1d",
+      "shape": [
+        8,
+        32,
+        32,
+        12800,
+        11,
+        1,
+        1,
+        5
+      ],
+      "fwd_nrmse": 0.000208,
+      "dx_nrmse": 0.000208,
+      "dw_nrmse": 0.000208,
+      "db_nrmse": 0.000248
+    },
+    {
+      "op": "c1d",
+      "shape": [
+        8,
+        256,
+        256,
+        320,
+        11,
+        1,
+        3,
+        15
+      ],
+      "fwd_nrmse": 0.000295,
+      "dx_nrmse": 0.000293,
+      "dw_nrmse": 0.000207,
+      "db_nrmse": 0.000219
+    },
+    {
+      "op": "c1d",
+      "shape": [
+        8,
+        256,
+        256,
+        320,
+        3,
+        1,
+        5,
+        5
+      ],
+      "fwd_nrmse": 0.000295,
+      "dx_nrmse": 0.000298,
+      "dw_nrmse": 0.000206,
+      "db_nrmse": 0.00022
+    },
+    {
+      "op": "c1d",
+      "shape": [
+        8,
+        192,
+        384,
+        148,
+        5,
+        1,
+        1,
+        2
+      ],
+      "fwd_nrmse": 0.000293,
+      "dx_nrmse": 0.000296,
+      "dw_nrmse": 0.000208,
+      "db_nrmse": 0.0002
+    },
+    {
+      "op": "c1d",
+      "shape": [
+        8,
+        192,
+        768,
+        330,
+        3,
+        1,
+        1,
+        0
+      ],
+      "fwd_nrmse": 0.000292,
+      "dx_nrmse": 0.000297,
+      "dw_nrmse": 0.000207,
+      "db_nrmse": 0.000206
+    },
+    {
+      "op": "c1d",
+      "shape": [
+        8,
+        768,
+        192,
+        150,
+        3,
+        1,
+        1,
+        0
+      ],
+      "fwd_nrmse": 0.000293,
+      "dx_nrmse": 0.000297,
+      "dw_nrmse": 0.000208,
+      "db_nrmse": 0.000194
+    },
+    {
+      "op": "c1d",
+      "shape": [
+        8,
+        1024,
+        1024,
+        50,
+        5,
+        1,
+        1,
+        2
+      ],
+      "fwd_nrmse": 0.000293,
+      "dx_nrmse": 0.000296,
+      "dw_nrmse": 0.000208,
+      "db_nrmse": 0.000213
+    },
+    {
+      "op": "c1d",
+      "shape": [
+        8,
+        1,
+        32,
+        12800,
+        1,
+        1,
+        1,
+        0
+      ],
+      "dw_nrmse": 0.000131,
+      "db_nrmse": 0.000217
+    },
+    {
+      "op": "c1d",
+      "shape": [
+        8,
+        1,
+        64,
+        12800,
+        4,
+        2,
+        1,
+        1
+      ],
+      "dw_nrmse": 0.000202,
+      "db_nrmse": 0.000192
+    },
+    {
+      "op": "c1d",
+      "shape": [
+        8,
+        1,
+        128,
+        12800,
+        8,
+        4,
+        1,
+        2
+      ],
+      "dw_nrmse": 0.000213,
+      "db_nrmse": 0.000215
+    },
+    {
+      "op": "c1d",
+      "shape": [
+        8,
+        32,
+        1,
+        12800,
+        7,
+        1,
+        1,
+        3
+      ],
+      "dw_nrmse": 0.000202,
+      "db_nrmse": 0.000295
+    },
+    {
+      "op": "c1d",
+      "shape": [
+        8,
+        1,
+        16,
+        12800,
+        15,
+        1,
+        1,
+        7
+      ],
+      "dw_nrmse": 0.0002,
+      "db_nrmse": 0.000177
+    },
+    {
+      "op": "c1d",
+      "shape": [
+        4,
+        128,
+        128,
+        323,
+        5,
+        1,
+        1,
+        2
+      ],
+      "fwd_nrmse": 0.000293,
+      "dx_nrmse": 0.000294,
+      "dw_nrmse": 0.000208,
+      "db_nrmse": 0.000205
+    },
+    {
+      "op": "c1d",
+      "shape": [
+        6,
+        192,
+        384,
+        149,
+        5,
+        1,
+        1,
+        2
+      ],
+      "fwd_nrmse": 0.000294,
+      "dx_nrmse": 0.000296,
+      "dw_nrmse": 0.000207,
+      "db_nrmse": 0.000217
+    },
+    {
+      "op": "c1d_k1",
+      "shape": [
+        8,
+        192,
+        192,
+        148
+      ],
+      "fwd_nrmse": 0.00029,
+      "dx_nrmse": 0.000207,
+      "dw_nrmse": 0.000208,
+      "db_nrmse": 0.000202
+    },
+    {
+      "op": "c1d_k1",
+      "shape": [
+        8,
+        192,
+        384,
+        328
+      ],
+      "fwd_nrmse": 0.000294,
+      "dx_nrmse": 0.000208,
+      "dw_nrmse": 0.000206,
+      "db_nrmse": 0.000203
+    },
+    {
+      "op": "c1d_k1",
+      "shape": [
+        8,
+        1025,
+        192,
+        148
+      ],
+      "fwd_nrmse": 0.000295,
+      "dx_nrmse": 0.000207,
+      "dw_nrmse": 0.000208,
+      "db_nrmse": 0.000189
+    },
+    {
+      "op": "c1d_k1",
+      "shape": [
+        8,
+        256,
+        1152,
+        1
+      ],
+      "fwd_nrmse": 0.000292,
+      "dx_nrmse": 0.000207,
+      "dw_nrmse": 0.000207,
+      "db_nrmse": 0.00021
+    },
+    {
+      "op": "c2d",
+      "shape": [
+        8,
+        1,
+        32,
+        6400,
+        2,
+        5,
+        3,
+        2
+      ],
+      "fwd_nrmse": 0.000208,
+      "dx_nrmse": 0.000208,
+      "dw_nrmse": 0.000188,
+      "db_nrmse": 0.000202
+    },
+    {
+      "op": "c2d",
+      "shape": [
+        8,
+        32,
+        128,
+        2134,
+        2,
+        5,
+        3,
+        2
+      ],
+      "fwd_nrmse": 0.000207,
+      "dx_nrmse": 0.000208,
+      "dw_nrmse": 0.000206,
+      "db_nrmse": 0.000203
+    },
+    {
+      "op": "c2d",
+      "shape": [
+        8,
+        128,
+        512,
+        119,
+        17,
+        5,
+        3,
+        2
+      ],
+      "fwd_nrmse": 0.000291,
+      "dx_nrmse": 0.000289,
+      "dw_nrmse": 0.000208,
+      "db_nrmse": 0.000218
+    },
+    {
+      "op": "c2d",
+      "shape": [
+        8,
+        512,
+        1024,
+        21,
+        23,
+        5,
+        3,
+        2
+      ],
+      "fwd_nrmse": 0.000293,
+      "dx_nrmse": 0.000283,
+      "dw_nrmse": 0.000208,
+      "db_nrmse": 0.000213
+    },
+    {
+      "op": "c2d",
+      "shape": [
+        8,
+        1024,
+        1024,
+        80,
+        2,
+        5,
+        1,
+        2
+      ],
+      "fwd_nrmse": 0.001524,
+      "dx_nrmse": 0.001509,
+      "dw_nrmse": 0.001515,
+      "db_nrmse": 0.000205
+    },
+    {
+      "op": "c2d",
+      "shape": [
+        8,
+        1024,
+        1024,
+        53,
+        3,
+        5,
+        1,
+        2
+      ],
+      "fwd_nrmse": 0.001524,
+      "dx_nrmse": 0.001507,
+      "dw_nrmse": 0.001514,
+      "db_nrmse": 0.000203
+    },
+    {
+      "op": "c2d",
+      "shape": [
+        8,
+        1024,
+        1024,
+        32,
+        5,
+        5,
+        1,
+        2
+      ],
+      "fwd_nrmse": 0.001537,
+      "dx_nrmse": 0.001524,
+      "dw_nrmse": 0.001527,
+      "db_nrmse": 0.000212
+    },
+    {
+      "op": "c2d",
+      "shape": [
+        8,
+        1024,
+        1024,
+        23,
+        7,
+        5,
+        1,
+        2
+      ],
+      "fwd_nrmse": 0.001526,
+      "dx_nrmse": 0.001515,
+      "dw_nrmse": 0.001516,
+      "db_nrmse": 0.000206
+    },
+    {
+      "op": "c2d",
+      "shape": [
+        8,
+        1024,
+        1024,
+        15,
+        11,
+        5,
+        1,
+        2
+      ],
+      "fwd_nrmse": 0.001537,
+      "dx_nrmse": 0.00152,
+      "dw_nrmse": 0.001528,
+      "db_nrmse": 0.000203
+    },
+    {
+      "op": "c2d",
+      "shape": [
+        8,
+        1024,
+        1024,
+        10,
+        17,
+        5,
+        1,
+        2
+      ],
+      "fwd_nrmse": 0.001521,
+      "dx_nrmse": 0.001505,
+      "dw_nrmse": 0.001512,
+      "db_nrmse": 0.000206
+    },
+    {
+      "op": "c2d",
+      "shape": [
+        8,
+        1024,
+        1024,
+        7,
+        23,
+        5,
+        1,
+        2
+      ],
+      "fwd_nrmse": 0.001562,
+      "dx_nrmse": 0.001547,
+      "dw_nrmse": 0.001556,
+      "db_nrmse": 0.000208
+    },
+    {
+      "op": "c2d",
+      "shape": [
+        8,
+        1024,
+        1024,
+        5,
+        37,
+        5,
+        1,
+        2
+      ],
+      "fwd_nrmse": 0.001622,
+      "dx_nrmse": 0.001609,
+      "dw_nrmse": 0.001594,
+      "db_nrmse": 0.000204
+    },
+    {
+      "op": "c2d",
+      "shape": [
+        8,
+        1024,
+        1,
+        80,
+        2,
+        3,
+        1,
+        1
+      ],
+      "fwd_nrmse": 0.000214,
+      "dx_nrmse": 0.000207,
+      "dw_nrmse": 0.000212,
+      "db_nrmse": 0.000369
+    },
+    {
+      "op": "gconv1d",
+      "shape": [
+        8,
+        16,
+        64,
+        12800,
+        4
+      ],
+      "fwd_nrmse": 0.000207,
+      "dx_nrmse": 0.000207,
+      "dw_nrmse": 0.000205,
+      "db_nrmse": 0.000153
+    },
+    {
+      "op": "gconv1d",
+      "shape": [
+        8,
+        1024,
+        1024,
+        200,
+        256
+      ],
+      "fwd_nrmse": 0.000207,
+      "dx_nrmse": 0.000207,
+      "dw_nrmse": 0.000207,
+      "db_nrmse": 0.000218
+    },
+    {
+      "op": "gconv1d_lds_guard",
+      "rc": -2,
+      "pass": true
+    }
+  ],
+  "adamw": {
+    "unsupported_group_fallback_pass": true,
+    "unsupported_kwargs_fallback_pass": true,
+    "per_tensor_step_and_native_resume_pass": true,
+    "found_inf_0bit_skip_pass": true,
+    "snapshot_G_fp64_0bit_max_abs": 0.0,
+    "snapshot_D_fp64_0bit_max_abs": 0.0
+  },
+  "mpd_and_linear1": {
+    "spectral_norm_guard_pass": true,
+    "linear1_dtype": "torch.float16",
+    "linear1_dtype_matches_baseline": true,
+    "mpd_dstep_grad_nrmse_nat_vs_fp32": 0.000667,
+    "mpd_dstep_grad_nrmse_hip_vs_fp32": 0.000557,
+    "mpd_dstep_grad_nrmse_hip_vs_fp32_raw": 0.0005572645676940814,
+    "mpd_dstep_grad_nrmse_hip_vs_nat": 0.000533,
+    "mpd_gstep_dyhat_nrmse_nat_vs_fp32": 0.004786,
+    "mpd_gstep_dyhat_nrmse_hip_vs_fp32": 0.004321,
+    "mpd_gstep_dyhat_nrmse_hip_vs_nat": 0.003835
+  }
+}

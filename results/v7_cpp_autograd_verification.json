@@ -1,0 +1,1107 @@
+{
+  "status": "pass",
+  "conv_cases": [
+    {
+      "case": "k1",
+      "dtype": "torch.float32",
+      "needs": [
+        false,
+        true,
+        true
+      ],
+      "fused_cast": false,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "k1",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        true,
+        true
+      ],
+      "fused_cast": false,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "k1",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        false,
+        false
+      ],
+      "fused_cast": false,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "k1",
+      "dtype": "torch.float32",
+      "needs": [
+        false,
+        true,
+        true
+      ],
+      "fused_cast": true,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "k1",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        true,
+        true
+      ],
+      "fused_cast": true,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "k1",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        false,
+        false
+      ],
+      "fused_cast": true,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "k1",
+      "dtype": "torch.float16",
+      "needs": [
+        true,
+        true,
+        false
+      ],
+      "fused_cast": true,
+      "bias": false,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c1_hip",
+      "dtype": "torch.float32",
+      "needs": [
+        false,
+        true,
+        true
+      ],
+      "fused_cast": false,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c1_hip",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        true,
+        true
+      ],
+      "fused_cast": false,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c1_hip",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        false,
+        false
+      ],
+      "fused_cast": false,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c1_hip",
+      "dtype": "torch.float32",
+      "needs": [
+        false,
+        true,
+        true
+      ],
+      "fused_cast": true,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c1_hip",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        true,
+        true
+      ],
+      "fused_cast": true,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c1_hip",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        false,
+        false
+      ],
+      "fused_cast": true,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c1_hip",
+      "dtype": "torch.float16",
+      "needs": [
+        true,
+        true,
+        false
+      ],
+      "fused_cast": true,
+      "bias": false,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c1_bgemm",
+      "dtype": "torch.float32",
+      "needs": [
+        false,
+        true,
+        true
+      ],
+      "fused_cast": false,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c1_bgemm",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        true,
+        true
+      ],
+      "fused_cast": false,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c1_bgemm",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        false,
+        false
+      ],
+      "fused_cast": false,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c1_bgemm",
+      "dtype": "torch.float32",
+      "needs": [
+        false,
+        true,
+        true
+      ],
+      "fused_cast": true,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c1_bgemm",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        true,
+        true
+      ],
+      "fused_cast": true,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c1_bgemm",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        false,
+        false
+      ],
+      "fused_cast": true,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c1_bgemm",
+      "dtype": "torch.float16",
+      "needs": [
+        true,
+        true,
+        false
+      ],
+      "fused_cast": true,
+      "bias": false,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c1_native",
+      "dtype": "torch.float32",
+      "needs": [
+        false,
+        true,
+        true
+      ],
+      "fused_cast": false,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c1_native",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        true,
+        true
+      ],
+      "fused_cast": false,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c1_native",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        false,
+        false
+      ],
+      "fused_cast": false,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c1_native",
+      "dtype": "torch.float32",
+      "needs": [
+        false,
+        true,
+        true
+      ],
+      "fused_cast": true,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c1_native",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        true,
+        true
+      ],
+      "fused_cast": true,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c1_native",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        false,
+        false
+      ],
+      "fused_cast": true,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c1_native",
+      "dtype": "torch.float16",
+      "needs": [
+        true,
+        true,
+        false
+      ],
+      "fused_cast": true,
+      "bias": false,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "g1_hip",
+      "dtype": "torch.float32",
+      "needs": [
+        false,
+        true,
+        true
+      ],
+      "fused_cast": false,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "g1_hip",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        true,
+        true
+      ],
+      "fused_cast": false,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "g1_hip",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        false,
+        false
+      ],
+      "fused_cast": false,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "g1_hip",
+      "dtype": "torch.float32",
+      "needs": [
+        false,
+        true,
+        true
+      ],
+      "fused_cast": true,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "g1_hip",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        true,
+        true
+      ],
+      "fused_cast": true,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "g1_hip",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        false,
+        false
+      ],
+      "fused_cast": true,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "g1_hip",
+      "dtype": "torch.float16",
+      "needs": [
+        true,
+        true,
+        false
+      ],
+      "fused_cast": true,
+      "bias": false,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "g1_native_dw",
+      "dtype": "torch.float32",
+      "needs": [
+        false,
+        true,
+        true
+      ],
+      "fused_cast": false,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "g1_native_dw",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        true,
+        true
+      ],
+      "fused_cast": false,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "g1_native_dw",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        false,
+        false
+      ],
+      "fused_cast": false,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "g1_native_dw",
+      "dtype": "torch.float32",
+      "needs": [
+        false,
+        true,
+        true
+      ],
+      "fused_cast": true,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "g1_native_dw",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        true,
+        true
+      ],
+      "fused_cast": true,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "g1_native_dw",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        false,
+        false
+      ],
+      "fused_cast": true,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "g1_native_dw",
+      "dtype": "torch.float16",
+      "needs": [
+        true,
+        true,
+        false
+      ],
+      "fused_cast": true,
+      "bias": false,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c2_hip",
+      "dtype": "torch.float32",
+      "needs": [
+        false,
+        true,
+        true
+      ],
+      "fused_cast": false,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c2_hip",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        true,
+        true
+      ],
+      "fused_cast": false,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c2_hip",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        false,
+        false
+      ],
+      "fused_cast": false,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c2_hip",
+      "dtype": "torch.float32",
+      "needs": [
+        false,
+        true,
+        true
+      ],
+      "fused_cast": true,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c2_hip",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        true,
+        true
+      ],
+      "fused_cast": true,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c2_hip",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        false,
+        false
+      ],
+      "fused_cast": true,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c2_hip",
+      "dtype": "torch.float16",
+      "needs": [
+        true,
+        true,
+        false
+      ],
+      "fused_cast": true,
+      "bias": false,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c2_bgemm",
+      "dtype": "torch.float32",
+      "needs": [
+        false,
+        true,
+        true
+      ],
+      "fused_cast": false,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c2_bgemm",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        true,
+        true
+      ],
+      "fused_cast": false,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c2_bgemm",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        false,
+        false
+      ],
+      "fused_cast": false,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c2_bgemm",
+      "dtype": "torch.float32",
+      "needs": [
+        false,
+        true,
+        true
+      ],
+      "fused_cast": true,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c2_bgemm",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        true,
+        true
+      ],
+      "fused_cast": true,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c2_bgemm",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        false,
+        false
+      ],
+      "fused_cast": true,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c2_bgemm",
+      "dtype": "torch.float16",
+      "needs": [
+        true,
+        true,
+        false
+      ],
+      "fused_cast": true,
+      "bias": false,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c2_native",
+      "dtype": "torch.float32",
+      "needs": [
+        false,
+        true,
+        true
+      ],
+      "fused_cast": false,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c2_native",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        true,
+        true
+      ],
+      "fused_cast": false,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c2_native",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        false,
+        false
+      ],
+      "fused_cast": false,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c2_native",
+      "dtype": "torch.float32",
+      "needs": [
+        false,
+        true,
+        true
+      ],
+      "fused_cast": true,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c2_native",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        true,
+        true
+      ],
+      "fused_cast": true,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c2_native",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        false,
+        false
+      ],
+      "fused_cast": true,
+      "bias": true,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c2_native",
+      "dtype": "torch.float16",
+      "needs": [
+        true,
+        true,
+        false
+      ],
+      "fused_cast": true,
+      "bias": false,
+      "shadow": false,
+      "noncontiguous": false,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    },
+    {
+      "case": "c1_hip",
+      "dtype": "torch.float32",
+      "needs": [
+        true,
+        true,
+        true
+      ],
+      "fused_cast": true,
+      "bias": true,
+      "shadow": true,
+      "noncontiguous": true,
+      "output_exact": true,
+      "grads_exact": true,
+      "cpp_node": "CppFunction"
+    }
+  ],
+  "real_fake": [
+    {
+      "fused_cast": false,
+      "cpp": false,
+      "weight_and_bias_grad": 120000
+    },
+    {
+      "fused_cast": false,
+      "cpp": true,
+      "weight_and_bias_grad": 120000
+    },
+    {
+      "fused_cast": true,
+      "cpp": false,
+      "weight_and_bias_grad": 120000
+    },
+    {
+      "fused_cast": true,
+      "cpp": true,
+      "weight_and_bias_grad": 120000
+    }
+  ],
+  "weight_norm": {
+    "shared_fp32_wn": true,
+    "independent_half_grad_boundaries": true,
+    "grads_exact": true
+  },
+  "g_cache": {
+    "cache_storage_reused": true,
+    "outputs_exact": true,
+    "input_grad_exact": true
+  },
+  "microbench": [
+    {
+      "case": "k1",
+      "python": {
+        "host_wall_ms": 0.21278372496453812,
+        "event_ms": 0.21233806610107422
+      },
+      "cpp": {
+        "host_wall_ms": 0.15460351260117022,
+        "event_ms": 0.15437594652175904
+      }
+    },
+    {
+      "case": "c1_native",
+      "python": {
+        "host_wall_ms": 0.3517969749736949,
+        "event_ms": 0.3515183925628662
+      },
+      "cpp": {
+        "host_wall_ms": 0.2723934125242522,
+        "event_ms": 0.27213590145111083
+      }
+    },
+    {
+      "case": "c2_hip",
+      "python": {
+        "host_wall_ms": 0.08211103740904946,
+        "event_ms": 0.08183797597885131
+      },
+      "cpp": {
+        "host_wall_ms": 0.06148355005279882,
+        "event_ms": 0.06126222610473633
+      }
+    },
+    {
+      "case": "c2_bgemm",
+      "python": {
+        "host_wall_ms": 0.18305756257177563,
+        "event_ms": 0.182781183719635
+      },
+      "cpp": {
+        "host_wall_ms": 0.1474798125855159,
+        "event_ms": 0.14726971387863158
+      }
+    }
+  ]
+}

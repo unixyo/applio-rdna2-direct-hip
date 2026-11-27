@@ -1,0 +1,2863 @@
+{
+  "phase": "replay",
+  "torch": "2.11.0+rocm10.0.0",
+  "hip": "7.15.26333",
+  "device": "AMD Radeon RX 6900 XT",
+  "cases": [
+    {
+      "family": "c1d",
+      "b": 8,
+      "ci": 128,
+      "co": 128,
+      "h": 3200,
+      "q": 1,
+      "k": 7,
+      "d": 1,
+      "s": 1,
+      "direction": "fwd",
+      "padding": 3,
+      "output_height": 3200,
+      "input_shape": [
+        8,
+        128,
+        3200
+      ],
+      "weight_shape": [
+        128,
+        128,
+        7
+      ],
+      "output_shape": [
+        8,
+        128,
+        3200
+      ],
+      "baseline_nrmse": [
+        0.0002955710254002052
+      ],
+      "tuned_nrmse": [
+        0.0002955710254002052
+      ],
+      "on_vs_off_nrmse": [
+        0.0
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.20349874099095663,
+          "on": 0.2034162481625875,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.20358375708262125,
+          "off": 0.20368709166844687,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.20413625240325928,
+          "on": 0.20378291606903076,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.20355957746505737,
+          "off": 0.20295625925064087,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.20359291632970175,
+      "on_ms": 0.2035716672738393,
+      "speedup": 1.000104381204649,
+      "saved_ms": 2.1249055862454513e-05
+    },
+    {
+      "family": "c1d",
+      "b": 8,
+      "ci": 128,
+      "co": 128,
+      "h": 3200,
+      "q": 1,
+      "k": 7,
+      "d": 1,
+      "s": 1,
+      "direction": "dx",
+      "padding": 3,
+      "output_height": 3200,
+      "input_shape": [
+        8,
+        128,
+        3200
+      ],
+      "weight_shape": [
+        128,
+        128,
+        7
+      ],
+      "output_shape": [
+        8,
+        128,
+        3200
+      ],
+      "baseline_nrmse": [
+        0.00029406926732269414
+      ],
+      "tuned_nrmse": [
+        0.00029406926732269414
+      ],
+      "on_vs_off_nrmse": [
+        0.0
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.2046210765838623,
+          "on": 0.20483124256134033,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.20455374320348105,
+          "off": 0.20574541886647543,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.20370290676752725,
+          "on": 0.20577208201090494,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.20400625467300415,
+          "off": 0.20429958899815878,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.20446033279101056,
+      "on_ms": 0.2046924928824107,
+      "speedup": 0.9988658104255269,
+      "saved_ms": -0.00023216009140014648
+    },
+    {
+      "family": "c1d",
+      "b": 8,
+      "ci": 128,
+      "co": 128,
+      "h": 3200,
+      "q": 1,
+      "k": 7,
+      "d": 1,
+      "s": 1,
+      "direction": "dw",
+      "padding": 3,
+      "output_height": 3200,
+      "input_shape": [
+        8,
+        128,
+        3200
+      ],
+      "weight_shape": [
+        128,
+        128,
+        7
+      ],
+      "output_shape": [
+        8,
+        128,
+        3200
+      ],
+      "baseline_nrmse": [
+        0.00020710672006736568
+      ],
+      "tuned_nrmse": [
+        0.00020710672006736568
+      ],
+      "on_vs_off_nrmse": [
+        0.0
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.4224392573038737,
+          "on": 0.4227559169133504,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.4219692548116048,
+          "off": 0.422765851020813,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.4221925735473633,
+          "on": 0.42271673679351807,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.42270251115163165,
+          "off": 0.42395909627278644,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.4226025541623434,
+      "on_ms": 0.42270962397257483,
+      "speedup": 0.999746706002988,
+      "saved_ms": -0.00010706981023145268
+    },
+    {
+      "family": "c1d",
+      "b": 8,
+      "ci": 128,
+      "co": 128,
+      "h": 3200,
+      "q": 1,
+      "k": 11,
+      "d": 1,
+      "s": 1,
+      "direction": "fwd",
+      "padding": 5,
+      "output_height": 3200,
+      "input_shape": [
+        8,
+        128,
+        3200
+      ],
+      "weight_shape": [
+        128,
+        128,
+        11
+      ],
+      "output_shape": [
+        8,
+        128,
+        3200
+      ],
+      "baseline_nrmse": [
+        0.00029303457022610734
+      ],
+      "tuned_nrmse": [
+        0.00029303457022610734
+      ],
+      "on_vs_off_nrmse": [
+        0.0
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.3003650903701782,
+          "on": 0.30092183748881024,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.30082358916600543,
+          "off": 0.30060933033625287,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.29965607325236004,
+          "on": 0.30162932475407916,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.30686267217000324,
+          "off": 0.3111494183540344,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.3004872103532156,
+      "on_ms": 0.3012755811214447,
+      "speedup": 0.9973832238069393,
+      "saved_ms": -0.0007883707682291297
+    },
+    {
+      "family": "c1d",
+      "b": 8,
+      "ci": 128,
+      "co": 128,
+      "h": 3200,
+      "q": 1,
+      "k": 11,
+      "d": 1,
+      "s": 1,
+      "direction": "dx",
+      "padding": 5,
+      "output_height": 3200,
+      "input_shape": [
+        8,
+        128,
+        3200
+      ],
+      "weight_shape": [
+        128,
+        128,
+        11
+      ],
+      "output_shape": [
+        8,
+        128,
+        3200
+      ],
+      "baseline_nrmse": [
+        0.00029348203911550073
+      ],
+      "tuned_nrmse": [
+        0.00029348443824851387
+      ],
+      "on_vs_off_nrmse": [
+        1.1572387566484745e-05
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.3361459970474243,
+          "on": 0.332880159219106,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.33607184886932373,
+          "off": 0.34393258889516193,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.3484508991241455,
+          "on": 0.3426876465479533,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.34376684824625653,
+          "off": 0.35146840413411456,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.3461917440096537,
+      "on_ms": 0.33937974770863855,
+      "speedup": 1.020071899831994,
+      "saved_ms": 0.006811996301015144
+    },
+    {
+      "family": "c1d",
+      "b": 8,
+      "ci": 128,
+      "co": 128,
+      "h": 3200,
+      "q": 1,
+      "k": 11,
+      "d": 1,
+      "s": 1,
+      "direction": "dw",
+      "padding": 5,
+      "output_height": 3200,
+      "input_shape": [
+        8,
+        128,
+        3200
+      ],
+      "weight_shape": [
+        128,
+        128,
+        11
+      ],
+      "output_shape": [
+        8,
+        128,
+        3200
+      ],
+      "baseline_nrmse": [
+        0.00020765739715346098
+      ],
+      "tuned_nrmse": [
+        0.00020765753377209004
+      ],
+      "on_vs_off_nrmse": [
+        2.593132043785746e-05
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.6854117711385092,
+          "on": 0.6316211620966593,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.6322069962819418,
+          "off": 0.6967434883117676,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.687188466389974,
+          "on": 0.627951979637146,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.642162005106608,
+          "off": 0.695895274480184,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.691541870435079,
+      "on_ms": 0.6319140791893005,
+      "speedup": 1.0943605993433103,
+      "saved_ms": 0.05962779124577844
+    },
+    {
+      "family": "c1d",
+      "b": 8,
+      "ci": 256,
+      "co": 256,
+      "h": 320,
+      "q": 1,
+      "k": 3,
+      "d": 1,
+      "s": 1,
+      "direction": "fwd",
+      "padding": 1,
+      "output_height": 320,
+      "input_shape": [
+        8,
+        256,
+        320
+      ],
+      "weight_shape": [
+        256,
+        256,
+        3
+      ],
+      "output_shape": [
+        8,
+        256,
+        320
+      ],
+      "baseline_nrmse": [
+        0.000294118841442677
+      ],
+      "tuned_nrmse": [
+        0.0002941355901973118
+      ],
+      "on_vs_off_nrmse": [
+        1.3927937812080196e-05
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.05240325133005778,
+          "on": 0.05215658247470856,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.05217316746711731,
+          "off": 0.053730751077334084,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.0525698314110438,
+          "on": 0.05229658385117849,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.05228325227896372,
+          "off": 0.052533164620399475,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.052551498015721634,
+      "on_ms": 0.05222820987304051,
+      "speedup": 1.0061899142908974,
+      "saved_ms": 0.0003232881426811218
+    },
+    {
+      "family": "c1d",
+      "b": 8,
+      "ci": 256,
+      "co": 256,
+      "h": 320,
+      "q": 1,
+      "k": 3,
+      "d": 1,
+      "s": 1,
+      "direction": "dx",
+      "padding": 1,
+      "output_height": 320,
+      "input_shape": [
+        8,
+        256,
+        320
+      ],
+      "weight_shape": [
+        256,
+        256,
+        3
+      ],
+      "output_shape": [
+        8,
+        256,
+        320
+      ],
+      "baseline_nrmse": [
+        0.00029724401986168435
+      ],
+      "tuned_nrmse": [
+        0.00029724401986168435
+      ],
+      "on_vs_off_nrmse": [
+        0.0
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.049138168493906655,
+          "on": 0.048004080851872764,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.04910325010617574,
+          "off": 0.047956580917040505,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.04838158190250397,
+          "on": 0.047913248340288796,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.04780991872151693,
+          "off": 0.047889833648999534,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.04816908140977223,
+      "on_ms": 0.04795866459608078,
+      "speedup": 1.0043874619000264,
+      "saved_ms": 0.0002104168136914525
+    },
+    {
+      "family": "c1d",
+      "b": 8,
+      "ci": 256,
+      "co": 256,
+      "h": 320,
+      "q": 1,
+      "k": 3,
+      "d": 1,
+      "s": 1,
+      "direction": "dw",
+      "padding": 1,
+      "output_height": 320,
+      "input_shape": [
+        8,
+        256,
+        320
+      ],
+      "weight_shape": [
+        256,
+        256,
+        3
+      ],
+      "output_shape": [
+        8,
+        256,
+        320
+      ],
+      "baseline_nrmse": [
+        0.0002073484792150268
+      ],
+      "tuned_nrmse": [
+        0.00020734746330219552
+      ],
+      "on_vs_off_nrmse": [
+        2.357942497693486e-05
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.1585605045159658,
+          "on": 0.08010566731293996,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.08111399908860524,
+          "off": 0.15771291653315225,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.15764300028483072,
+          "on": 0.08064733445644379,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.07990983128547668,
+          "off": 0.15617632865905762,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.1576779584089915,
+      "on_ms": 0.08037650088469186,
+      "speedup": 1.9617420100832244,
+      "saved_ms": 0.07730145752429962
+    },
+    {
+      "family": "c1d",
+      "b": 8,
+      "ci": 256,
+      "co": 256,
+      "h": 320,
+      "q": 1,
+      "k": 7,
+      "d": 1,
+      "s": 1,
+      "direction": "fwd",
+      "padding": 3,
+      "output_height": 320,
+      "input_shape": [
+        8,
+        256,
+        320
+      ],
+      "weight_shape": [
+        256,
+        256,
+        7
+      ],
+      "output_shape": [
+        8,
+        256,
+        320
+      ],
+      "baseline_nrmse": [
+        0.0002924857430316418
+      ],
+      "tuned_nrmse": [
+        0.0002925291846181707
+      ],
+      "on_vs_off_nrmse": [
+        1.6445083773022027e-05
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.11783966422080994,
+          "on": 0.1089965005715688,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.11006308595339458,
+          "off": 0.12056307991345723,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.12152974804242452,
+          "on": 0.11284650365511577,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.1133097509543101,
+          "off": 0.12233966588973999,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.12104641397794087,
+      "on_ms": 0.11145479480425517,
+      "speedup": 1.086058380803905,
+      "saved_ms": 0.0095916191736857
+    },
+    {
+      "family": "c1d",
+      "b": 8,
+      "ci": 256,
+      "co": 256,
+      "h": 320,
+      "q": 1,
+      "k": 7,
+      "d": 1,
+      "s": 1,
+      "direction": "dx",
+      "padding": 3,
+      "output_height": 320,
+      "input_shape": [
+        8,
+        256,
+        320
+      ],
+      "weight_shape": [
+        256,
+        256,
+        7
+      ],
+      "output_shape": [
+        8,
+        256,
+        320
+      ],
+      "baseline_nrmse": [
+        0.00029382109629146
+      ],
+      "tuned_nrmse": [
+        0.0002938283137139854
+      ],
+      "on_vs_off_nrmse": [
+        1.570764559873372e-05
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.10821808377901714,
+          "on": 0.0939181645711263,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.09423975149790446,
+          "off": 0.09646650155385335,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.09682308634122212,
+          "on": 0.09589817126592,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.0958097477753957,
+          "off": 0.09748233358065288,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.0971527099609375,
+      "on_ms": 0.09502474963665009,
+      "speedup": 1.0223937482858327,
+      "saved_ms": 0.0021279603242874146
+    },
+    {
+      "family": "c1d",
+      "b": 8,
+      "ci": 256,
+      "co": 256,
+      "h": 320,
+      "q": 1,
+      "k": 7,
+      "d": 1,
+      "s": 1,
+      "direction": "dw",
+      "padding": 3,
+      "output_height": 320,
+      "input_shape": [
+        8,
+        256,
+        320
+      ],
+      "weight_shape": [
+        256,
+        256,
+        7
+      ],
+      "output_shape": [
+        8,
+        256,
+        320
+      ],
+      "baseline_nrmse": [
+        0.00020747494361798372
+      ],
+      "tuned_nrmse": [
+        0.00020747428586274632
+      ],
+      "on_vs_off_nrmse": [
+        1.9094141704040273e-05
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.25089265902837116,
+          "on": 0.13770641883214316,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.13819966713587442,
+          "off": 0.2542628248532613,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.25766609112421673,
+          "on": 0.1378397544225057,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.13737307985623678,
+          "off": 0.2558927536010742,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.25507778922716773,
+      "on_ms": 0.13777308662732443,
+      "speedup": 1.8514340897155914,
+      "saved_ms": 0.1173047025998433
+    },
+    {
+      "family": "c1d",
+      "b": 8,
+      "ci": 256,
+      "co": 256,
+      "h": 320,
+      "q": 1,
+      "k": 11,
+      "d": 1,
+      "s": 1,
+      "direction": "fwd",
+      "padding": 5,
+      "output_height": 320,
+      "input_shape": [
+        8,
+        256,
+        320
+      ],
+      "weight_shape": [
+        256,
+        256,
+        11
+      ],
+      "output_shape": [
+        8,
+        256,
+        320
+      ],
+      "baseline_nrmse": [
+        0.0002915533022505382
+      ],
+      "tuned_nrmse": [
+        0.0002915533022505382
+      ],
+      "on_vs_off_nrmse": [
+        0.0
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.14899967114130655,
+          "on": 0.148649662733078,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.1489264170328776,
+          "off": 0.1502672533194224,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.14969133337338766,
+          "on": 0.14882133404413858,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.14942716558774313,
+          "off": 0.1497521698474884,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.14972175161043805,
+      "on_ms": 0.1488738755385081,
+      "speedup": 1.0056952643226558,
+      "saved_ms": 0.0008478760719299594
+    },
+    {
+      "family": "c1d",
+      "b": 8,
+      "ci": 256,
+      "co": 256,
+      "h": 320,
+      "q": 1,
+      "k": 11,
+      "d": 1,
+      "s": 1,
+      "direction": "dx",
+      "padding": 5,
+      "output_height": 320,
+      "input_shape": [
+        8,
+        256,
+        320
+      ],
+      "weight_shape": [
+        256,
+        256,
+        11
+      ],
+      "output_shape": [
+        8,
+        256,
+        320
+      ],
+      "baseline_nrmse": [
+        0.00029391769766929526
+      ],
+      "tuned_nrmse": [
+        0.00029394435213480317
+      ],
+      "on_vs_off_nrmse": [
+        1.6816499177109793e-05
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.13269725441932678,
+          "on": 0.12548724810282388,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.1258055865764618,
+          "off": 0.13289058208465576,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.13314058383305868,
+          "on": 0.12805641690889993,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.13039391239484152,
+          "off": 0.13658716281255087,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.13301558295885724,
+      "on_ms": 0.12693100174268085,
+      "speedup": 1.0479361316986315,
+      "saved_ms": 0.006084581216176388
+    },
+    {
+      "family": "c1d",
+      "b": 8,
+      "ci": 256,
+      "co": 256,
+      "h": 320,
+      "q": 1,
+      "k": 11,
+      "d": 1,
+      "s": 1,
+      "direction": "dw",
+      "padding": 5,
+      "output_height": 320,
+      "input_shape": [
+        8,
+        256,
+        320
+      ],
+      "weight_shape": [
+        256,
+        256,
+        11
+      ],
+      "output_shape": [
+        8,
+        256,
+        320
+      ],
+      "baseline_nrmse": [
+        0.000207049618441854
+      ],
+      "tuned_nrmse": [
+        0.00020704900033335352
+      ],
+      "on_vs_off_nrmse": [
+        1.886853110703637e-05
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.23278284072875977,
+          "on": 0.1966929237047831,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.1968962550163269,
+          "off": 0.23218284050623575,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.2327728271484375,
+          "on": 0.19754624366760254,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.19852282603581747,
+          "off": 0.23800617456436157,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.23277783393859863,
+      "on_ms": 0.19722124934196472,
+      "speedup": 1.1802877971581138,
+      "saved_ms": 0.03555658459663391
+    },
+    {
+      "family": "k1",
+      "b": 8,
+      "ci": 192,
+      "co": 192,
+      "h": 148,
+      "q": 1,
+      "k": 1,
+      "d": 1,
+      "s": 1,
+      "direction": "fwd",
+      "padding": 0,
+      "output_height": 148,
+      "input_shape": [
+        8,
+        192,
+        148
+      ],
+      "weight_shape": [
+        192,
+        192,
+        1
+      ],
+      "output_shape": [
+        8,
+        192,
+        148
+      ],
+      "baseline_nrmse": [
+        0.00029684735410484504
+      ],
+      "tuned_nrmse": [
+        0.0002968420834325706
+      ],
+      "on_vs_off_nrmse": [
+        6.667998094183385e-06
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.023628249764442444,
+          "on": 0.019059166312217712,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.018244917194048565,
+          "off": 0.023269166549046833,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.022961584230264027,
+          "on": 0.01749408369263013,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.0219308336575826,
+          "off": 0.02358991652727127,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.02342954153815905,
+      "on_ms": 0.01865204175313314,
+      "speedup": 1.2561381669769955,
+      "saved_ms": 0.00477749978502591
+    },
+    {
+      "family": "k1",
+      "b": 8,
+      "ci": 192,
+      "co": 192,
+      "h": 148,
+      "q": 1,
+      "k": 1,
+      "d": 1,
+      "s": 1,
+      "direction": "dx",
+      "padding": 0,
+      "output_height": 148,
+      "input_shape": [
+        8,
+        192,
+        148
+      ],
+      "weight_shape": [
+        192,
+        192,
+        1
+      ],
+      "output_shape": [
+        8,
+        192,
+        148
+      ],
+      "baseline_nrmse": [
+        0.00020670973817714987
+      ],
+      "tuned_nrmse": [
+        0.00020670973817714987
+      ],
+      "on_vs_off_nrmse": [
+        0.0
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.011094833413759867,
+          "on": 0.01182333379983902,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.012362500031789144,
+          "off": 0.010794999698797861,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.010729999591906866,
+          "on": 0.012030000487963358,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.011630833148956299,
+          "off": 0.010626666247844696,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.010762499645352364,
+      "on_ms": 0.011926667143901188,
+      "speedup": 0.9023895372862709,
+      "saved_ms": -0.0011641674985488244
+    },
+    {
+      "family": "k1",
+      "b": 8,
+      "ci": 192,
+      "co": 192,
+      "h": 148,
+      "q": 1,
+      "k": 1,
+      "d": 1,
+      "s": 1,
+      "direction": "dw",
+      "padding": 0,
+      "output_height": 148,
+      "input_shape": [
+        8,
+        192,
+        148
+      ],
+      "weight_shape": [
+        192,
+        192,
+        1
+      ],
+      "output_shape": [
+        8,
+        192,
+        148
+      ],
+      "baseline_nrmse": [
+        0.00020839381429320876
+      ],
+      "tuned_nrmse": [
+        0.00020839294889624744
+      ],
+      "on_vs_off_nrmse": [
+        1.9910744801681593e-05
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.10106566548347473,
+          "on": 0.02602825065453847,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.025529916087786358,
+          "off": 0.1006464958190918,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.10024974743525188,
+          "on": 0.026033249994119007,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.025928333401679993,
+          "off": 0.10066308577855428,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.10065479079882303,
+      "on_ms": 0.02597829202810923,
+      "speedup": 3.874573073930794,
+      "saved_ms": 0.0746764987707138
+    },
+    {
+      "family": "k1",
+      "b": 8,
+      "ci": 192,
+      "co": 384,
+      "h": 148,
+      "q": 1,
+      "k": 1,
+      "d": 1,
+      "s": 1,
+      "direction": "fwd",
+      "padding": 0,
+      "output_height": 148,
+      "input_shape": [
+        8,
+        192,
+        148
+      ],
+      "weight_shape": [
+        384,
+        192,
+        1
+      ],
+      "output_shape": [
+        8,
+        384,
+        148
+      ],
+      "baseline_nrmse": [
+        0.000296452894906524
+      ],
+      "tuned_nrmse": [
+        0.000296452894906524
+      ],
+      "on_vs_off_nrmse": [
+        0.0
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.029840834438800812,
+          "on": 0.02333158254623413,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.0230699156721433,
+          "off": 0.03044416755437851,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.03001825014750163,
+          "on": 0.02348574995994568,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.02398575097322464,
+          "off": 0.030193333824475605,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.030105791985988617,
+      "on_ms": 0.023408666253089905,
+      "speedup": 1.2860959979731739,
+      "saved_ms": 0.006697125732898712
+    },
+    {
+      "family": "k1",
+      "b": 8,
+      "ci": 192,
+      "co": 384,
+      "h": 148,
+      "q": 1,
+      "k": 1,
+      "d": 1,
+      "s": 1,
+      "direction": "dx",
+      "padding": 0,
+      "output_height": 148,
+      "input_shape": [
+        8,
+        192,
+        148
+      ],
+      "weight_shape": [
+        384,
+        192,
+        1
+      ],
+      "output_shape": [
+        8,
+        384,
+        148
+      ],
+      "baseline_nrmse": [
+        0.0002070796522779178
+      ],
+      "tuned_nrmse": [
+        0.000207079596737203
+      ],
+      "on_vs_off_nrmse": [
+        1.2370030874201521e-05
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.023440750936667126,
+          "on": 0.014529999345541,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.014381666978200277,
+          "off": 0.020434082796176273,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.02021658296386401,
+          "on": 0.014612499624490738,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.014825833340485891,
+          "off": 0.020364083349704742,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.020399083072940506,
+      "on_ms": 0.01457124948501587,
+      "speedup": 1.3999542794128674,
+      "saved_ms": 0.005827833587924637
+    },
+    {
+      "family": "k1",
+      "b": 8,
+      "ci": 192,
+      "co": 384,
+      "h": 148,
+      "q": 1,
+      "k": 1,
+      "d": 1,
+      "s": 1,
+      "direction": "dw",
+      "padding": 0,
+      "output_height": 148,
+      "input_shape": [
+        8,
+        192,
+        148
+      ],
+      "weight_shape": [
+        384,
+        192,
+        1
+      ],
+      "output_shape": [
+        8,
+        384,
+        148
+      ],
+      "baseline_nrmse": [
+        0.00020821991204284182
+      ],
+      "tuned_nrmse": [
+        0.00020821947859599735
+      ],
+      "on_vs_off_nrmse": [
+        1.5206555008797823e-05
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.04491824905077616,
+          "on": 0.02893991768360138,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.028676584362983704,
+          "off": 0.043366581201553345,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.043456584215164185,
+          "on": 0.02879658341407776,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.028339917461077373,
+          "off": 0.04372325042883555,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.04358991732199986,
+      "on_ms": 0.02873658388853073,
+      "speedup": 1.5168788848070893,
+      "saved_ms": 0.014853333433469132
+    },
+    {
+      "family": "extra",
+      "b": 8,
+      "ci": 192,
+      "co": 384,
+      "h": 328,
+      "q": 1,
+      "k": 5,
+      "d": 1,
+      "s": 1,
+      "direction": "fwd",
+      "padding": 2,
+      "output_height": 328,
+      "input_shape": [
+        8,
+        192,
+        328
+      ],
+      "weight_shape": [
+        384,
+        192,
+        5
+      ],
+      "output_shape": [
+        8,
+        384,
+        328
+      ],
+      "baseline_nrmse": [
+        0.0002926602435176575
+      ],
+      "tuned_nrmse": [
+        0.0002926602435176575
+      ],
+      "on_vs_off_nrmse": [
+        0.0
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.09949808319409688,
+          "on": 0.09334983428319295,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.09293983379999797,
+          "off": 0.09943891565004985,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.09714982906977336,
+          "on": 0.0947130819161733,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.09445316592852275,
+          "off": 0.09987891713778178,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.09946849942207336,
+      "on_ms": 0.09390150010585785,
+      "speedup": 1.0592855205714464,
+      "saved_ms": 0.005566999316215515
+    },
+    {
+      "family": "extra",
+      "b": 8,
+      "ci": 192,
+      "co": 384,
+      "h": 328,
+      "q": 1,
+      "k": 5,
+      "d": 1,
+      "s": 1,
+      "direction": "dx",
+      "padding": 2,
+      "output_height": 328,
+      "input_shape": [
+        8,
+        192,
+        328
+      ],
+      "weight_shape": [
+        384,
+        192,
+        5
+      ],
+      "output_shape": [
+        8,
+        384,
+        328
+      ],
+      "baseline_nrmse": [
+        0.0002952904458370504
+      ],
+      "tuned_nrmse": [
+        0.0002952904458370504
+      ],
+      "on_vs_off_nrmse": [
+        0.0
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.08911299705505371,
+          "on": 0.07986400028069814,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.08011483152707417,
+          "off": 0.08951316277186076,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.08823724587758382,
+          "on": 0.08233233292897542,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.08128483096758525,
+          "off": 0.0891081690788269,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.08911058306694031,
+      "on_ms": 0.08069983124732971,
+      "speedup": 1.1042226692374764,
+      "saved_ms": 0.008410751819610596
+    },
+    {
+      "family": "extra",
+      "b": 8,
+      "ci": 192,
+      "co": 384,
+      "h": 328,
+      "q": 1,
+      "k": 5,
+      "d": 1,
+      "s": 1,
+      "direction": "dw",
+      "padding": 2,
+      "output_height": 328,
+      "input_shape": [
+        8,
+        192,
+        328
+      ],
+      "weight_shape": [
+        384,
+        192,
+        5
+      ],
+      "output_shape": [
+        8,
+        384,
+        328
+      ],
+      "baseline_nrmse": [
+        0.00020658616521149648
+      ],
+      "tuned_nrmse": [
+        0.00020658514306320816
+      ],
+      "on_vs_off_nrmse": [
+        1.88733221028704e-05
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.21097199122111002,
+          "on": 0.11057150363922119,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.10787983735402425,
+          "off": 0.21031699577967325,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.2097004254659017,
+          "on": 0.1075730820496877,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.10868974526723225,
+          "off": 0.21070041259129843,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.21050870418548584,
+      "on_ms": 0.10828479131062825,
+      "speedup": 1.9440283500350082,
+      "saved_ms": 0.10222391287485759
+    },
+    {
+      "family": "extra",
+      "b": 8,
+      "ci": 192,
+      "co": 768,
+      "h": 148,
+      "q": 1,
+      "k": 3,
+      "d": 1,
+      "s": 1,
+      "direction": "fwd",
+      "padding": 1,
+      "output_height": 148,
+      "input_shape": [
+        8,
+        192,
+        148
+      ],
+      "weight_shape": [
+        768,
+        192,
+        3
+      ],
+      "output_shape": [
+        8,
+        768,
+        148
+      ],
+      "baseline_nrmse": [
+        0.0002938838985787622
+      ],
+      "tuned_nrmse": [
+        0.0002938838985787622
+      ],
+      "on_vs_off_nrmse": [
+        0.0
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.06516991555690765,
+          "on": 0.06532983481884003,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.06540650129318237,
+          "off": 0.06452158093452454,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.065441499153773,
+          "on": 0.06515899797280629,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.06517233451207478,
+          "off": 0.0647207498550415,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.06494533270597458,
+      "on_ms": 0.0652510846654574,
+      "speedup": 0.9953142241075316,
+      "saved_ms": -0.0003057519594828195
+    },
+    {
+      "family": "extra",
+      "b": 8,
+      "ci": 192,
+      "co": 768,
+      "h": 148,
+      "q": 1,
+      "k": 3,
+      "d": 1,
+      "s": 1,
+      "direction": "dx",
+      "padding": 1,
+      "output_height": 148,
+      "input_shape": [
+        8,
+        192,
+        148
+      ],
+      "weight_shape": [
+        768,
+        192,
+        3
+      ],
+      "output_shape": [
+        8,
+        768,
+        148
+      ],
+      "baseline_nrmse": [
+        0.0002961576042442859
+      ],
+      "tuned_nrmse": [
+        0.0002961576042442859
+      ],
+      "on_vs_off_nrmse": [
+        0.0
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.0781823347012202,
+          "on": 0.06915741662184398,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.06878491739432017,
+          "off": 0.07755650083223979,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.07786816855271657,
+          "on": 0.06848408281803131,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.06889816621939342,
+          "off": 0.07650233308474223,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.07771233469247818,
+      "on_ms": 0.0688415418068568,
+      "speedup": 1.1288581378742135,
+      "saved_ms": 0.008870792885621384
+    },
+    {
+      "family": "extra",
+      "b": 8,
+      "ci": 192,
+      "co": 768,
+      "h": 148,
+      "q": 1,
+      "k": 3,
+      "d": 1,
+      "s": 1,
+      "direction": "dw",
+      "padding": 1,
+      "output_height": 148,
+      "input_shape": [
+        8,
+        192,
+        148
+      ],
+      "weight_shape": [
+        768,
+        192,
+        3
+      ],
+      "output_shape": [
+        8,
+        768,
+        148
+      ],
+      "baseline_nrmse": [
+        0.00020790196093914588
+      ],
+      "tuned_nrmse": [
+        0.00020790196093914588
+      ],
+      "on_vs_off_nrmse": [
+        0.0
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.08266399800777435,
+          "on": 0.0788081685702006,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.0784740000963211,
+          "off": 0.08049983282883962,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.08047641813755035,
+          "on": 0.07885983089605968,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.07861566543579102,
+          "off": 0.08139983316262563,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.08094983299573262,
+      "on_ms": 0.07871191700299582,
+      "speedup": 1.0284317302633046,
+      "saved_ms": 0.0022379159927368025
+    },
+    {
+      "family": "extra",
+      "b": 8,
+      "ci": 768,
+      "co": 192,
+      "h": 148,
+      "q": 1,
+      "k": 3,
+      "d": 1,
+      "s": 1,
+      "direction": "fwd",
+      "padding": 1,
+      "output_height": 148,
+      "input_shape": [
+        8,
+        768,
+        148
+      ],
+      "weight_shape": [
+        192,
+        768,
+        3
+      ],
+      "output_shape": [
+        8,
+        192,
+        148
+      ],
+      "baseline_nrmse": [
+        0.00029488357686417363
+      ],
+      "tuned_nrmse": [
+        0.00029496146764938243
+      ],
+      "on_vs_off_nrmse": [
+        2.0771529878936025e-05
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.14526633421579996,
+          "on": 0.0962714950243632,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.09643141428629558,
+          "off": 0.14592717091242471,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.143909752368927,
+          "on": 0.09636641542116801,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.09634558359781902,
+          "off": 0.14466891686121622,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.1449676255385081,
+      "on_ms": 0.09635599950949351,
+      "speedup": 1.5045002519456518,
+      "saved_ms": 0.048611626029014574
+    },
+    {
+      "family": "extra",
+      "b": 8,
+      "ci": 768,
+      "co": 192,
+      "h": 148,
+      "q": 1,
+      "k": 3,
+      "d": 1,
+      "s": 1,
+      "direction": "dx",
+      "padding": 1,
+      "output_height": 148,
+      "input_shape": [
+        8,
+        768,
+        148
+      ],
+      "weight_shape": [
+        192,
+        768,
+        3
+      ],
+      "output_shape": [
+        8,
+        192,
+        148
+      ],
+      "baseline_nrmse": [
+        0.0002969006765546028
+      ],
+      "tuned_nrmse": [
+        0.00029691102916254745
+      ],
+      "on_vs_off_nrmse": [
+        9.679524309621706e-06
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.075269748767217,
+          "on": 0.07304483155409495,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.07314150035381317,
+          "off": 0.0737731655438741,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.07272399961948395,
+          "on": 0.07345991830031078,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.07312566538651784,
+          "off": 0.07539900143941243,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.07452145715554555,
+      "on_ms": 0.0731335828701655,
+      "speedup": 1.0189772499980474,
+      "saved_ms": 0.0013878742853800502
+    },
+    {
+      "family": "extra",
+      "b": 8,
+      "ci": 768,
+      "co": 192,
+      "h": 148,
+      "q": 1,
+      "k": 3,
+      "d": 1,
+      "s": 1,
+      "direction": "dw",
+      "padding": 1,
+      "output_height": 148,
+      "input_shape": [
+        8,
+        768,
+        148
+      ],
+      "weight_shape": [
+        192,
+        768,
+        3
+      ],
+      "output_shape": [
+        8,
+        192,
+        148
+      ],
+      "baseline_nrmse": [
+        0.00020800314194426505
+      ],
+      "tuned_nrmse": [
+        0.00020800314194426505
+      ],
+      "on_vs_off_nrmse": [
+        0.0
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.10687316457430522,
+          "on": 0.10151141881942749,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.1016765038172404,
+          "off": 0.10746066768964131,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.10750724871953328,
+          "on": 0.10188141465187073,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.10117650032043457,
+          "off": 0.10733724633852641,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.10739895701408386,
+      "on_ms": 0.10159396131833395,
+      "speedup": 1.0571391805223598,
+      "saved_ms": 0.005804995695749909
+    },
+    {
+      "family": "extra",
+      "b": 8,
+      "ci": 1024,
+      "co": 1024,
+      "h": 50,
+      "q": 1,
+      "k": 5,
+      "d": 1,
+      "s": 1,
+      "direction": "fwd",
+      "padding": 2,
+      "output_height": 50,
+      "input_shape": [
+        8,
+        1024,
+        50
+      ],
+      "weight_shape": [
+        1024,
+        1024,
+        5
+      ],
+      "output_shape": [
+        8,
+        1024,
+        50
+      ],
+      "baseline_nrmse": [
+        0.00029319768250351766
+      ],
+      "tuned_nrmse": [
+        0.0002932279897696244
+      ],
+      "on_vs_off_nrmse": [
+        1.732980130979703e-05
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.3530084292093913,
+          "on": 0.2518720030784607,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.2536311745643616,
+          "off": 0.3645467360814412,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.3686408996582031,
+          "on": 0.25971774260203045,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.2589702407519023,
+          "off": 0.37001673380533856,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.36659381786982215,
+      "on_ms": 0.25630070765813195,
+      "speedup": 1.4303269827830722,
+      "saved_ms": 0.11029311021169019
+    },
+    {
+      "family": "extra",
+      "b": 8,
+      "ci": 1024,
+      "co": 1024,
+      "h": 50,
+      "q": 1,
+      "k": 5,
+      "d": 1,
+      "s": 1,
+      "direction": "dx",
+      "padding": 2,
+      "output_height": 50,
+      "input_shape": [
+        8,
+        1024,
+        50
+      ],
+      "weight_shape": [
+        1024,
+        1024,
+        5
+      ],
+      "output_shape": [
+        8,
+        1024,
+        50
+      ],
+      "baseline_nrmse": [
+        0.000295526537394356
+      ],
+      "tuned_nrmse": [
+        0.000295526537394356
+      ],
+      "on_vs_off_nrmse": [
+        0.0
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.2242228388786316,
+          "on": 0.20831541220347086,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.21022866169611612,
+          "off": 0.22731782992680868,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.22779874006907144,
+          "on": 0.2102187474568685,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.21197458108266196,
+          "off": 0.2289328376452128,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.22755828499794006,
+      "on_ms": 0.2102237045764923,
+      "speedup": 1.0824577820867978,
+      "saved_ms": 0.017334580421447754
+    },
+    {
+      "family": "extra",
+      "b": 8,
+      "ci": 1024,
+      "co": 1024,
+      "h": 50,
+      "q": 1,
+      "k": 5,
+      "d": 1,
+      "s": 1,
+      "direction": "dw",
+      "padding": 2,
+      "output_height": 50,
+      "input_shape": [
+        8,
+        1024,
+        50
+      ],
+      "weight_shape": [
+        1024,
+        1024,
+        5
+      ],
+      "output_shape": [
+        8,
+        1024,
+        50
+      ],
+      "baseline_nrmse": [
+        0.00020758788364802757
+      ],
+      "tuned_nrmse": [
+        0.00020758789958258943
+      ],
+      "on_vs_off_nrmse": [
+        1.1075535142400706e-05
+      ],
+      "repeat_checks_per_mode": 16,
+      "bitwise_repeatable_off_on": true,
+      "pairs": [
+        {
+          "off": 0.18923715750376383,
+          "on": 0.18736624717712402,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.18889208634694418,
+          "off": 0.1932829221089681,
+          "order": [
+            true,
+            false
+          ]
+        },
+        {
+          "off": 0.19437958796819052,
+          "on": 0.1915329098701477,
+          "order": [
+            false,
+            true
+          ]
+        },
+        {
+          "on": 0.192695418993632,
+          "off": 0.19519291321436563,
+          "order": [
+            true,
+            false
+          ]
+        }
+      ],
+      "off_ms": 0.19383125503857931,
+      "on_ms": 0.19021249810854596,
+      "speedup": 1.0190248115450768,
+      "saved_ms": 0.0036187569300333566
+    }
+  ],
+  "comparison": "same existing full allocating CPP call; TunableOp off versus on",
+  "numerical_check": {
+    "enabled": true,
+    "atol": 0.001,
+    "rtol": 0.001
+  },
+  "candidate_screen": {
+    "comparison": "elementwise allclose against the default Half GEMM output",
+    "enabled": true,
+    "atol": 0.001,
+    "rtol": 0.001,
+    "default_atol": 1e-05,
+    "default_rtol": 1e-05,
+    "explicitly_broadened": true,
+    "purpose": "candidate search only; broader explicit screening admits Half last-bit rounding differences",
+    "compute_dtype_unchanged": "FP32 accumulation with Half inputs/outputs",
+    "final_fp32_convolution_nrmse_limit": 0.002,
+    "official_mpd_dstep_nrmse_limit": 0.0007,
+    "mpd_gate_executed_by_this_bench": false
+  },
+  "candidate_screen_executed": false,
+  "rotating_buffer": 0,
+  "hipblaslt_enabled": false,
+  "compute_contract": "Half input/output; installed GemmRocblas.h Half compute_type=f32",
+  "validators": [
+    [
+      "PT_VERSION",
+      "2.11.0"
+    ],
+    [
+      "HIP_VERSION",
+      "715"
+    ],
+    [
+      "HIPBLASLT_VERSION",
+      "100401-8d1ae90e"
+    ],
+    [
+      "GCN_ARCH_NAME",
+      "gfx1030"
+    ],
+    [
+      "ROCBLAS_VERSION",
+      "5.6.0.8d1ae90e"
+    ]
+  ],
+  "source_sha256": {
+    "src/applio_autograd_cpp.h": "d5efef086eab55b60a4351e7ba0da0776a65b6b4e91749de48274e9c55de17df",
+    "src/applio_cast_fusion.py": "deb61ec0757137589e9cb38fd75eecb93aab2872cc70c1fd5d591b0aa6ead36c",
+    "src/applio_cast_fusion_cpp.h": "56343834934e498ddd5467fb5adde37c11ef9de3128072ad9da8e57173e197fe",
+    "src/applio_gemm_tuning.py": "7ab7a47f7e7a69896086d727200ed3154224f5154cf217d9ce7f242e888a884c",
+    "src/applio_hip_cpp.cpp": "8c65499bce40f1109394be01cc0a1d5b42537df34a8c9bd827cd8e0cadbe6d99",
+    "src/applio_hip_cpp.cpython-312-x86_64-linux-gnu.so": "8125f6c5bc5afdfa7b88533d2be6410e78cfdc3a1947864e758b70398ad3db30",
+    "src/applio_hip_hook.py": "a534bb35e9f3eb29255767eb9fd60a6b19ae51553f089bc20831a4f25ea5e2c6",
+    "src/hip_inject/sitecustomize.py": "96a7aed06240b6a060c4e264caf4d3f542630e76cd392d7bd3c9b9721b4b3975",
+    "src/librdna2_applio_full.so": "e9383eaf79b5a8e13af1f39e4e97f74c389bf0a429bd19152896c675c56f5101",
+    "src/rdna2_applio_full.hip": "a6da0965faea6cd5f6cfdd49c8999a044dfd49b56bd4a8a9001f898b2cda4cc5",
+    "src/rdna2_cast_fusion.hip": "7166b345789eb5540030a265f3e7b58bd8135d16934bf0b3d4d9af9dbda54ae9",
+    "src/v7_dw_multir.hip": "488c0375d4b1495149a3f7ab505ad928e60a234ac5b52f582755defb04e8cf79",
+    "src/v7_gemm_layout.hip": "4216e6898dce5a4e6f14816422e1f8ed3f16ddb2ca5335a306d84da6ed302f2d",
+    "src/v7_gemm_layout_cpp.h": "8497de5ad289a5a3d1eff26320c4e28ff207772fedb3304c8b7bcd78feabeb03",
+    "src/v7_gemm_padded.hip": "6c627b5607fc5f9a562d3d7a3066ebbe5b959ef17f64313ac52da10da5e7ed72",
+    "src/v7_gemm_padded_cpp.h": "be6df6b974f6b00eb5ca294faccbf260dd734f08e9b8d459dc3fb98cbe3fc30a",
+    "src/v7_gemm_split_cpp.h": "142b22954648702680a875ed6ef797f060e7b4d216c5d4ca6807af02e1ccf9b8",
+    "src/v7_implicit.hip": "bb3f8f271d6f518b9551465d6fe0ec865bf0dd460076e8d4096ebbc49f46e034",
+    "src/v7_implicit_packedx.hip": "c5244290e4fd8e60c7fdd2ec20a3dbc2746ea66c10a55161a28340c4dbb7f82d"
+  },
+  "csv_selection_screen": {
+    "comparison": "elementwise allclose against the default Half GEMM output",
+    "enabled": true,
+    "atol": 0.001,
+    "rtol": 0.001,
+    "default_atol": 1e-05,
+    "default_rtol": 1e-05,
+    "explicitly_broadened": true,
+    "purpose": "candidate search only; broader explicit screening admits Half last-bit rounding differences",
+    "compute_dtype_unchanged": "FP32 accumulation with Half inputs/outputs",
+    "final_fp32_convolution_nrmse_limit": 0.002,
+    "official_mpd_dstep_nrmse_limit": 0.0007,
+    "mpd_gate_executed_by_this_bench": false
+  },
+  "selected_results": [
+    [
+      "GemmStridedBatchedTunableOp_Half_NN",
+      "nn_148_384_192_B_8_ld_148_192_148",
+      "Gemm_Rocblas_-1086328918",
+      0.01884555984288454
+    ],
+    [
+      "GemmStridedBatchedTunableOp_Half_NN",
+      "nn_148_192_192_B_8_ld_148_192_148",
+      "Gemm_Rocblas_-1086328957",
+      0.015069959927350284
+    ],
+    [
+      "GemmStridedBatchedTunableOp_Half_NT",
+      "nt_148_192_384_B_8_ld_148_192_148",
+      "Gemm_Rocblas_-1086328519",
+      0.018451169896870855
+    ],
+    [
+      "GemmStridedBatchedTunableOp_Half_NT",
+      "nt_148_192_192_B_8_ld_148_192_148",
+      "Gemm_Rocblas_-1086328562",
+      0.014202360026538375
+    ],
+    [
+      "GemmTunableOp_Half_TN",
+      "tn_960_384_2624_ld_2624_2624_960",
+      "Gemm_Rocblas_-1086327772",
+      0.09951143994927407
+    ],
+    [
+      "GemmTunableOp_Half_TN",
+      "tn_768_256_2560_ld_2560_2560_768",
+      "Gemm_Rocblas_-1086327776",
+      0.06976348973810673
+    ],
+    [
+      "GemmTunableOp_Half_TN",
+      "tn_5120_1024_400_ld_400_400_5120",
+      "Gemm_Rocblas_-1086327713",
+      0.1303001590073108
+    ],
+    [
+      "GemmTunableOp_Half_TN",
+      "tn_2816_256_2560_ld_2560_2560_2816",
+      "Gemm_Rocblas_-1086327725",
+      0.17779448896646508
+    ],
+    [
+      "GemmTunableOp_Half_TN",
+      "tn_2304_192_1184_ld_1184_1184_2304",
+      "Gemm_Rocblas_-1086327902",
+      0.060087899900972845
+    ],
+    [
+      "GemmTunableOp_Half_TN",
+      "tn_192_384_1184_ld_1184_1184_192",
+      "Gemm_Rocblas_-1086327776",
+      0.024350749980658296
+    ],
+    [
+      "GemmTunableOp_Half_TN",
+      "tn_192_192_1184_ld_1184_1184_192",
+      "Gemm_Rocblas_-1086327843",
+      0.02179759992286564
+    ],
+    [
+      "GemmTunableOp_Half_TN",
+      "tn_1792_256_2560_ld_2560_2560_1792",
+      "Gemm_Rocblas_-1086327722",
+      0.11714583955705166
+    ],
+    [
+      "GemmTunableOp_Half_TN",
+      "tn_896_128_25600_ld_25600_25600_896",
+      "Default",
+      0.3803453283219398
+    ],
+    [
+      "GemmTunableOp_Half_TN",
+      "tn_576_768_1184_ld_1184_1184_576",
+      "Gemm_Rocblas_-1086327902",
+      0.06060188978910445
+    ],
+    [
+      "GemmTunableOp_Half_TN",
+      "tn_1408_128_25600_ld_25600_25600_1408",
+      "Gemm_Rocblas_-1086327768",
+      0.5302139447446453
+    ],
+    [
+      "GemmTunableOp_Half_NN",
+      "nn_400_1024_5120_ld_400_5120_400",
+      "Gemm_Rocblas_-1086328792",
+      0.19207605957984925
+    ],
+    [
+      "GemmTunableOp_Half_NN",
+      "nn_2560_256_1792_ld_2560_1792_2560",
+      "Gemm_Rocblas_-1086328770",
+      0.08643907971680165
+    ],
+    [
+      "GemmTunableOp_Half_NN",
+      "nn_25600_128_896_ld_25600_896_25600",
+      "Default",
+      0.15384389981627467
+    ],
+    [
+      "GemmTunableOp_Half_NN",
+      "nn_25600_128_1408_ld_25600_1408_25600",
+      "Default",
+      0.23882769972085954
+    ],
+    [
+      "GemmTunableOp_Half_NN",
+      "nn_2624_384_960_ld_2624_960_2624",
+      "Gemm_Rocblas_-1086328804",
+      0.08170306973159314
+    ],
+    [
+      "GemmTunableOp_Half_NN",
+      "nn_2560_256_768_ld_2560_768_2560",
+      "Gemm_Rocblas_-1086328772",
+      0.04378831978887322
+    ],
+    [
+      "GemmTunableOp_Half_NN",
+      "nn_1184_768_576_ld_1184_576_1184",
+      "Gemm_Rocblas_-1086328770",
+      0.04756355956196784
+    ],
+    [
+      "GemmTunableOp_Half_NN",
+      "nn_2560_256_2816_ld_2560_2816_2560",
+      "Default",
+      0.12843418896198278
+    ],
+    [
+      "GemmTunableOp_Half_NN",
+      "nn_1184_192_2304_ld_1184_2304_1184",
+      "Gemm_Rocblas_-1086328795",
+      0.054507099986076356
+    ],
+    [
+      "GemmTunableOp_Half_NT",
+      "nt_400_5120_1024_ld_400_5120_400",
+      "Gemm_Rocblas_-1086328448",
+      0.15598212003707881
+    ],
+    [
+      "GemmTunableOp_Half_NT",
+      "nt_2560_768_256_ld_2560_768_2560",
+      "Default",
+      0.03887674018740654
+    ],
+    [
+      "GemmTunableOp_Half_NT",
+      "nt_2560_2816_256_ld_2560_2816_2560",
+      "Gemm_Rocblas_-1086328448",
+      0.10835261963307857
+    ],
+    [
+      "GemmTunableOp_Half_NT",
+      "nt_2560_1792_256_ld_2560_1792_2560",
+      "Gemm_Rocblas_-1086328448",
+      0.07342827968299394
+    ],
+    [
+      "GemmTunableOp_Half_NT",
+      "nt_25600_896_128_ld_25600_896_25600",
+      "Default",
+      0.15557897925376893
+    ],
+    [
+      "GemmTunableOp_Half_NT",
+      "nt_1184_576_768_ld_1184_576_1184",
+      "Gemm_Rocblas_-1086328437",
+      0.05592350982129575
+    ],
+    [
+      "GemmTunableOp_Half_NT",
+      "nt_2624_960_384_ld_2624_960_2624",
+      "Gemm_Rocblas_-1086328437",
+      0.07192666977643966
+    ],
+    [
+      "GemmTunableOp_Half_NT",
+      "nt_25600_1408_128_ld_25600_1408_25600",
+      "Gemm_Rocblas_-1086328467",
+      0.2567772284150124
+    ],
+    [
+      "GemmTunableOp_Half_NT",
+      "nt_1184_2304_192_ld_1184_2304_1184",
+      "Gemm_Rocblas_-1086328439",
+      0.04722037985920907
+    ]
+  ]
+}

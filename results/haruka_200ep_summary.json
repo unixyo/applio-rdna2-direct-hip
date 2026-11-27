@@ -1,0 +1,65 @@
+{
+  "schema": "applio_v62_real_200ep_validation",
+  "dataset": "harukaJPKLM (00:08:16, 219 sliced wavs + 2 mutes = 221 filelist lines)",
+  "config": {
+    "sr": 40000,
+    "vocoder": "HiFi-GAN",
+    "embedder": "KLMVOCAL",
+    "pretrain": "G/D_KLM_HFG_40k",
+    "batch_size": 8,
+    "steps_per_epoch": 29,
+    "epochs": 200,
+    "total_steps": 5800
+  },
+  "timing": {
+    "total_cli_wall_s": 1402.38,
+    "total_cli_wall_min": 23.37,
+    "sum_epoch_s": 1368.81,
+    "sum_epoch_min": 22.81,
+    "steady_median_s": 6.806,
+    "steady_mean_s": 6.826,
+    "steady_min_s": 6.662,
+    "steady_max_s": 7.271
+  },
+  "stability": {
+    "cpp_shim_loaded": true,
+    "peak_vram_gb": 5.144,
+    "nonfinite_losses_total": 0,
+    "d_nonfinite_grads_total": 5,
+    "g_nonfinite_grads_total": 13,
+    "final_scale": 32.0,
+    "final_pth_nonfinite_tensors": 0
+  },
+  "tensorboard_vs_old_zluda": {
+    "old_zluda_bs4_200ep_continuous_min": 210.21,
+    "old_zluda_median_s_per_ep": 63.32,
+    "old_zluda_mel_avg50_end": 18.711,
+    "old_zluda_mel_avg50_min": 18.462,
+    "new_v62_bs8_200ep_tb_min": 22.91,
+    "new_v62_mel_avg50_end": 18.518,
+    "new_v62_mel_avg50_min": 18.305,
+    "wall_speedup_vs_old_zluda": 9.18
+  },
+  "ab_listening_inference": {
+    "settings": {
+      "embedder": "KLMVOCAL",
+      "f0_method": "rmvpe",
+      "pitch": 0,
+      "index_rate": 0.35,
+      "protect": 0.33
+    },
+    "bakenohana_116s": {
+      "logMel_cos": 0.9916,
+      "logMel_L1": 0.643,
+      "old_rms_db": -16.0,
+      "new_rms_db": -15.6
+    },
+    "tsuki_146s": {
+      "logMel_cos": 0.9778,
+      "logMel_L1": 0.834,
+      "old_rms_db": -14.7,
+      "new_rms_db": -14.3
+    },
+    "human_listening_verdict": "pass (no audible issue)"
+  }
+}

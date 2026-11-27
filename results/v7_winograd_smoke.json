@@ -1,0 +1,125 @@
+{
+  "cases": [
+    {
+      "tile": 2,
+      "offset": 0,
+      "bias": false,
+      "errors": [
+        0.00112390434973871,
+        0.0009193495439040253,
+        0.0010185636645303248,
+        0.0001789297947107716
+      ],
+      "all_finite": true,
+      "db_bitexact": true,
+      "no_grad_outputs": true,
+      "pass": true
+    },
+    {
+      "tile": 2,
+      "offset": 0,
+      "bias": true,
+      "errors": [
+        0.000894005427928053,
+        0.0008648876848404579,
+        0.0011379898245513962,
+        0.0001628905864409524
+      ],
+      "all_finite": true,
+      "db_bitexact": true,
+      "no_grad_outputs": true,
+      "pass": true
+    },
+    {
+      "tile": 2,
+      "offset": 1,
+      "bias": false,
+      "errors": [
+        0.000893993026690836,
+        0.0009024972693456495,
+        0.000788361381504864,
+        0.0002019434743534165
+      ],
+      "all_finite": true,
+      "db_bitexact": true,
+      "no_grad_outputs": true,
+      "pass": true
+    },
+    {
+      "tile": 2,
+      "offset": 1,
+      "bias": true,
+      "errors": [
+        0.000966709613209488,
+        0.0010108307325565602,
+        0.0008385680836579944,
+        0.00027848704135301536
+      ],
+      "all_finite": true,
+      "db_bitexact": true,
+      "no_grad_outputs": true,
+      "pass": true
+    },
+    {
+      "tile": 4,
+      "offset": 0,
+      "bias": false,
+      "errors": [
+        0.0012106596170958757,
+        0.0018522990758763492,
+        0.0016180700282046568,
+        0.00025340480711306674
+      ],
+      "all_finite": true,
+      "db_bitexact": true,
+      "no_grad_outputs": true,
+      "pass": true
+    },
+    {
+      "tile": 4,
+      "offset": 0,
+      "bias": true,
+      "errors": [
+        0.0014357658432925437,
+        0.0014211659512821154,
+        0.001308881445506388,
+        0.0002874518450322268
+      ],
+      "all_finite": true,
+      "db_bitexact": true,
+      "no_grad_outputs": true,
+      "pass": true
+    },
+    {
+      "tile": 4,
+      "offset": 1,
+      "bias": false,
+      "errors": [
+        0.0014583245352114006,
+        0.0014930648600654255,
+        0.0018408625072515738,
+        0.00034238960064093073
+      ],
+      "all_finite": true,
+      "db_bitexact": true,
+      "no_grad_outputs": true,
+      "pass": true
+    },
+    {
+      "tile": 4,
+      "offset": 1,
+      "bias": true,
+      "errors": [
+        0.0018066950269845703,
+        0.0013321202951191763,
+        0.001833628788400365,
+        0.0002583716345858807
+      ],
+      "all_finite": true,
+      "db_bitexact": true,
+      "no_grad_outputs": true,
+      "pass": true
+    }
+  ],
+  "all_pass": true
+}

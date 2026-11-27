@@ -1,0 +1,746 @@
+{
+  "schema": "applio_v7_winograd_weight_tiled",
+  "status": "FAIL",
+  "torch": "2.11.0+rocm10.0.0",
+  "hip": "7.15.26333",
+  "device": "AMD Radeon RX 6900 XT",
+  "source_sha256": {
+    "src/v7_winograd.hip": "732d9c3264453f5de00e972f9f52a02070c76450d567895c5e7e0b1e2f0d70bb",
+    "src/librdna2_applio_full.so": "2c0180353084f92ecd4f13a0221bb89545de33bf8ab41c06c2a7beaccaf4e263",
+    "bench/verify_v7_winograd_weight.py": "31033aa9ab05f217b6fa3d315f9afd8ec8334c5900df80deef50f4564548bcdf"
+  },
+  "comparison": "Same coefficients and FP32 transform, exact Half-bit equality",
+  "input_layout": "[original_CO, original_CI, 5, 1]",
+  "output_layout_dx": "[alpha, original_CI, original_CO]",
+  "scalar_alignment": "Input/output use storage_offset=17 Half elements",
+  "repeat_checks": 4,
+  "timing": {
+    "iterations": 100,
+    "rounds": 4,
+    "scope": "1024x1024 dX kernel launch, no allocation"
+  },
+  "cases": [
+    {
+      "CI": 1,
+      "CO": 1,
+      "tile": 2,
+      "dx": 0,
+      "half_bit_differences": 0,
+      "all_finite": true,
+      "repeatable": true,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": true
+    },
+    {
+      "CI": 1,
+      "CO": 1,
+      "tile": 2,
+      "dx": 1,
+      "half_bit_differences": 0,
+      "all_finite": true,
+      "repeatable": true,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": true
+    },
+    {
+      "CI": 1,
+      "CO": 1,
+      "tile": 4,
+      "dx": 0,
+      "half_bit_differences": 0,
+      "all_finite": true,
+      "repeatable": true,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": true
+    },
+    {
+      "CI": 1,
+      "CO": 1,
+      "tile": 4,
+      "dx": 1,
+      "half_bit_differences": 0,
+      "all_finite": true,
+      "repeatable": true,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": true
+    },
+    {
+      "CI": 3,
+      "CO": 5,
+      "tile": 2,
+      "dx": 0,
+      "half_bit_differences": 0,
+      "all_finite": true,
+      "repeatable": true,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": true
+    },
+    {
+      "CI": 3,
+      "CO": 5,
+      "tile": 2,
+      "dx": 1,
+      "half_bit_differences": 0,
+      "all_finite": true,
+      "repeatable": true,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": true
+    },
+    {
+      "CI": 3,
+      "CO": 5,
+      "tile": 4,
+      "dx": 0,
+      "half_bit_differences": 0,
+      "all_finite": true,
+      "repeatable": true,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": true
+    },
+    {
+      "CI": 3,
+      "CO": 5,
+      "tile": 4,
+      "dx": 1,
+      "half_bit_differences": 1,
+      "all_finite": true,
+      "repeatable": false,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": false
+    },
+    {
+      "CI": 15,
+      "CO": 17,
+      "tile": 2,
+      "dx": 0,
+      "half_bit_differences": 0,
+      "all_finite": true,
+      "repeatable": true,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": true
+    },
+    {
+      "CI": 15,
+      "CO": 17,
+      "tile": 2,
+      "dx": 1,
+      "half_bit_differences": 0,
+      "all_finite": true,
+      "repeatable": true,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": true
+    },
+    {
+      "CI": 15,
+      "CO": 17,
+      "tile": 4,
+      "dx": 0,
+      "half_bit_differences": 0,
+      "all_finite": true,
+      "repeatable": true,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": true
+    },
+    {
+      "CI": 15,
+      "CO": 17,
+      "tile": 4,
+      "dx": 1,
+      "half_bit_differences": 2,
+      "all_finite": true,
+      "repeatable": false,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": false
+    },
+    {
+      "CI": 16,
+      "CO": 16,
+      "tile": 2,
+      "dx": 0,
+      "half_bit_differences": 0,
+      "all_finite": true,
+      "repeatable": true,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": true
+    },
+    {
+      "CI": 16,
+      "CO": 16,
+      "tile": 2,
+      "dx": 1,
+      "half_bit_differences": 0,
+      "all_finite": true,
+      "repeatable": true,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": true
+    },
+    {
+      "CI": 16,
+      "CO": 16,
+      "tile": 4,
+      "dx": 0,
+      "half_bit_differences": 0,
+      "all_finite": true,
+      "repeatable": true,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": true
+    },
+    {
+      "CI": 16,
+      "CO": 16,
+      "tile": 4,
+      "dx": 1,
+      "half_bit_differences": 5,
+      "all_finite": true,
+      "repeatable": false,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": false
+    },
+    {
+      "CI": 17,
+      "CO": 31,
+      "tile": 2,
+      "dx": 0,
+      "half_bit_differences": 0,
+      "all_finite": true,
+      "repeatable": true,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": true
+    },
+    {
+      "CI": 17,
+      "CO": 31,
+      "tile": 2,
+      "dx": 1,
+      "half_bit_differences": 0,
+      "all_finite": true,
+      "repeatable": true,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": true
+    },
+    {
+      "CI": 17,
+      "CO": 31,
+      "tile": 4,
+      "dx": 0,
+      "half_bit_differences": 0,
+      "all_finite": true,
+      "repeatable": true,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": true
+    },
+    {
+      "CI": 17,
+      "CO": 31,
+      "tile": 4,
+      "dx": 1,
+      "half_bit_differences": 9,
+      "all_finite": true,
+      "repeatable": false,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": false
+    },
+    {
+      "CI": 31,
+      "CO": 33,
+      "tile": 2,
+      "dx": 0,
+      "half_bit_differences": 0,
+      "all_finite": true,
+      "repeatable": true,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": true
+    },
+    {
+      "CI": 31,
+      "CO": 33,
+      "tile": 2,
+      "dx": 1,
+      "half_bit_differences": 0,
+      "all_finite": true,
+      "repeatable": true,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": true
+    },
+    {
+      "CI": 31,
+      "CO": 33,
+      "tile": 4,
+      "dx": 0,
+      "half_bit_differences": 0,
+      "all_finite": true,
+      "repeatable": true,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": true
+    },
+    {
+      "CI": 31,
+      "CO": 33,
+      "tile": 4,
+      "dx": 1,
+      "half_bit_differences": 8,
+      "all_finite": true,
+      "repeatable": false,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": false
+    },
+    {
+      "CI": 33,
+      "CO": 17,
+      "tile": 2,
+      "dx": 0,
+      "half_bit_differences": 0,
+      "all_finite": true,
+      "repeatable": true,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": true
+    },
+    {
+      "CI": 33,
+      "CO": 17,
+      "tile": 2,
+      "dx": 1,
+      "half_bit_differences": 0,
+      "all_finite": true,
+      "repeatable": true,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": true
+    },
+    {
+      "CI": 33,
+      "CO": 17,
+      "tile": 4,
+      "dx": 0,
+      "half_bit_differences": 0,
+      "all_finite": true,
+      "repeatable": true,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": true
+    },
+    {
+      "CI": 33,
+      "CO": 17,
+      "tile": 4,
+      "dx": 1,
+      "half_bit_differences": 7,
+      "all_finite": true,
+      "repeatable": false,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": false
+    },
+    {
+      "CI": 127,
+      "CO": 129,
+      "tile": 2,
+      "dx": 0,
+      "half_bit_differences": 0,
+      "all_finite": true,
+      "repeatable": true,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": true
+    },
+    {
+      "CI": 127,
+      "CO": 129,
+      "tile": 2,
+      "dx": 1,
+      "half_bit_differences": 2,
+      "all_finite": true,
+      "repeatable": false,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": false
+    },
+    {
+      "CI": 127,
+      "CO": 129,
+      "tile": 4,
+      "dx": 0,
+      "half_bit_differences": 0,
+      "all_finite": true,
+      "repeatable": true,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": true
+    },
+    {
+      "CI": 127,
+      "CO": 129,
+      "tile": 4,
+      "dx": 1,
+      "half_bit_differences": 200,
+      "all_finite": true,
+      "repeatable": false,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": false
+    },
+    {
+      "CI": 1024,
+      "CO": 1024,
+      "tile": 2,
+      "dx": 0,
+      "half_bit_differences": 0,
+      "all_finite": true,
+      "repeatable": true,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": true
+    },
+    {
+      "CI": 1024,
+      "CO": 1024,
+      "tile": 2,
+      "dx": 1,
+      "half_bit_differences": 275,
+      "all_finite": true,
+      "repeatable": false,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": false,
+      "timing": {
+        "blocks": [
+          {
+            "round": 0,
+            "position": 0,
+            "arm": "scalar",
+            "event_ms": 0.11545842170715331
+          },
+          {
+            "round": 0,
+            "position": 1,
+            "arm": "tiled",
+            "event_ms": 0.20791364669799806
+          },
+          {
+            "round": 0,
+            "position": 2,
+            "arm": "tiled",
+            "event_ms": 0.207738037109375
+          },
+          {
+            "round": 0,
+            "position": 3,
+            "arm": "scalar",
+            "event_ms": 0.11546319961547852
+          },
+          {
+            "round": 1,
+            "position": 0,
+            "arm": "scalar",
+            "event_ms": 0.11598039627075195
+          },
+          {
+            "round": 1,
+            "position": 1,
+            "arm": "tiled",
+            "event_ms": 0.20753200531005858
+          },
+          {
+            "round": 1,
+            "position": 2,
+            "arm": "tiled",
+            "event_ms": 0.20778120040893555
+          },
+          {
+            "round": 1,
+            "position": 3,
+            "arm": "scalar",
+            "event_ms": 0.11593180656433105
+          },
+          {
+            "round": 2,
+            "position": 0,
+            "arm": "scalar",
+            "event_ms": 0.11598220825195313
+          },
+          {
+            "round": 2,
+            "position": 1,
+            "arm": "tiled",
+            "event_ms": 0.2077467918395996
+          },
+          {
+            "round": 2,
+            "position": 2,
+            "arm": "tiled",
+            "event_ms": 0.2077840042114258
+          },
+          {
+            "round": 2,
+            "position": 3,
+            "arm": "scalar",
+            "event_ms": 0.11583327293395997
+          },
+          {
+            "round": 3,
+            "position": 0,
+            "arm": "scalar",
+            "event_ms": 0.11574967384338379
+          },
+          {
+            "round": 3,
+            "position": 1,
+            "arm": "tiled",
+            "event_ms": 0.20778652191162109
+          },
+          {
+            "round": 3,
+            "position": 2,
+            "arm": "tiled",
+            "event_ms": 0.20761892318725586
+          },
+          {
+            "round": 3,
+            "position": 3,
+            "arm": "scalar",
+            "event_ms": 0.11569082260131835
+          }
+        ],
+        "scalar": 0.11579147338867188,
+        "tiled": 0.20776399612426757,
+        "speedup": 0.5573221325576295,
+        "saved_ms": -0.0919725227355957
+      },
+      "post_timing_bitwise_equal": false,
+      "post_timing_guards_unchanged": true
+    },
+    {
+      "CI": 1024,
+      "CO": 1024,
+      "tile": 4,
+      "dx": 0,
+      "half_bit_differences": 0,
+      "all_finite": true,
+      "repeatable": true,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": true
+    },
+    {
+      "CI": 1024,
+      "CO": 1024,
+      "tile": 4,
+      "dx": 1,
+      "half_bit_differences": 13697,
+      "all_finite": true,
+      "repeatable": false,
+      "guards_unchanged": true,
+      "input_unchanged": true,
+      "input_address_mod16": 2,
+      "output_address_mod16": 2,
+      "pass": false,
+      "timing": {
+        "blocks": [
+          {
+            "round": 0,
+            "position": 0,
+            "arm": "scalar",
+            "event_ms": 0.1239724349975586
+          },
+          {
+            "round": 0,
+            "position": 1,
+            "arm": "tiled",
+            "event_ms": 0.28411087036132815
+          },
+          {
+            "round": 0,
+            "position": 2,
+            "arm": "tiled",
+            "event_ms": 0.28422103881835936
+          },
+          {
+            "round": 0,
+            "position": 3,
+            "arm": "scalar",
+            "event_ms": 0.12421550750732421
+          },
+          {
+            "round": 1,
+            "position": 0,
+            "arm": "scalar",
+            "event_ms": 0.12395682334899902
+          },
+          {
+            "round": 1,
+            "position": 1,
+            "arm": "tiled",
+            "event_ms": 0.2840504455566406
+          },
+          {
+            "round": 1,
+            "position": 2,
+            "arm": "tiled",
+            "event_ms": 0.28409202575683595
+          },
+          {
+            "round": 1,
+            "position": 3,
+            "arm": "scalar",
+            "event_ms": 0.12379920959472657
+          },
+          {
+            "round": 2,
+            "position": 0,
+            "arm": "scalar",
+            "event_ms": 0.12411880493164062
+          },
+          {
+            "round": 2,
+            "position": 1,
+            "arm": "tiled",
+            "event_ms": 0.2842312431335449
+          },
+          {
+            "round": 2,
+            "position": 2,
+            "arm": "tiled",
+            "event_ms": 0.2840271949768066
+          },
+          {
+            "round": 2,
+            "position": 3,
+            "arm": "scalar",
+            "event_ms": 0.12417900085449218
+          },
+          {
+            "round": 3,
+            "position": 0,
+            "arm": "scalar",
+            "event_ms": 0.12414320945739746
+          },
+          {
+            "round": 3,
+            "position": 1,
+            "arm": "tiled",
+            "event_ms": 0.28400962829589843
+          },
+          {
+            "round": 3,
+            "position": 2,
+            "arm": "tiled",
+            "event_ms": 0.28391401290893553
+          },
+          {
+            "round": 3,
+            "position": 3,
+            "arm": "scalar",
+            "event_ms": 0.12369920730590821
+          }
+        ],
+        "scalar": 0.12404561996459962,
+        "tiled": 0.2840712356567383,
+        "speedup": 0.43667082194302836,
+        "saved_ms": -0.1600256156921387
+      },
+      "post_timing_bitwise_equal": false,
+      "post_timing_guards_unchanged": true
+    }
+  ],
+  "source_sha256_after": {
+    "src/v7_winograd.hip": "732d9c3264453f5de00e972f9f52a02070c76450d567895c5e7e0b1e2f0d70bb",
+    "src/librdna2_applio_full.so": "2c0180353084f92ecd4f13a0221bb89545de33bf8ab41c06c2a7beaccaf4e263",
+    "bench/verify_v7_winograd_weight.py": "31033aa9ab05f217b6fa3d315f9afd8ec8334c5900df80deef50f4564548bcdf"
+  },
+  "source_unchanged": true
+}

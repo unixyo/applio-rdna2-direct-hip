@@ -1,0 +1,3223 @@
+{
+  "schema": "applio_v7_winograd_f2_5_numerical_screen",
+  "torch": "2.11.0+rocm10.0.0",
+  "hip": "7.15.26333",
+  "device": "AMD Radeon RX 6900 XT",
+  "seed": 270711,
+  "batch_size": 8,
+  "ci": 1024,
+  "co": 1024,
+  "kernel": [
+    5,
+    1
+  ],
+  "stride": [
+    1,
+    1
+  ],
+  "padding": [
+    2,
+    0
+  ],
+  "height_definition": "ceil(12800 / (81 * period))",
+  "performance_measurement": false,
+  "implementation": "PyTorch tensor prototype; no HIP performance claim",
+  "reference": "unpatched native F.conv2d in FP32; dX uses transposed/flipped weights, dW uses native full-batch autograd",
+  "float32_control": "FP32 input/filter transforms, GEMM, output transform and bias; FP32 final output",
+  "half_path": "FP32 transforms -> Half U/V -> FP32-accumulating bmm with Half output -> FP32 AT -> Half output -> separate Half bias add",
+  "half_dw_path": "FP32 Z=AT.T*dy_tiles and V=BT*x_tiles -> Half Z/V -> full-batch/tile/q bmm with Half dU output -> FP32 G.T*dU -> Half dW",
+  "half_dw_extra_rounding": "Z, V and transformed dU are rounded to Half before the final filter-gradient transform",
+  "allow_tf32": false,
+  "allow_fp16_reduced_precision_reduction": false,
+  "thresholds": {
+    "float32": 1e-05,
+    "half": 0.002
+  },
+  "coefficients": {
+    "standard": {
+      "BT": [
+        [
+          4,
+          0,
+          -5,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          -4,
+          -4,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          4,
+          -4,
+          -1,
+          1,
+          0
+        ],
+        [
+          0,
+          -2,
+          -1,
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          -1,
+          -2,
+          1,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          -5,
+          0,
+          1
+        ]
+      ],
+      "G": [
+        [
+          0.25,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          -0.16666666666666666,
+          -0.16666666666666666,
+          -0.16666666666666666,
+          -0.16666666666666666,
+          -0.16666666666666666
+        ],
+        [
+          -0.16666666666666666,
+          0.16666666666666666,
+          -0.16666666666666666,
+          0.16666666666666666,
+          -0.16666666666666666
+        ],
+        [
+          0.041666666666666664,
+          0.08333333333333333,
+          0.16666666666666666,
+          0.3333333333333333,
+          0.6666666666666666
+        ],
+        [
+          0.041666666666666664,
+          -0.08333333333333333,
+          0.16666666666666666,
+          -0.3333333333333333,
+          0.6666666666666666
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "AT": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          -1,
+          2,
+          -2,
+          1
+        ]
+      ]
+    },
+    "balanced": {
+      "BT": [
+        [
+          1.0,
+          0.0,
+          -2.5000000000000004,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.4142135623730951,
+          -2.0,
+          0.7071067811865475,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.4142135623730951,
+          -2.0000000000000004,
+          -0.7071067811865477,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.7071067811865475,
+          -0.4999999999999999,
+          1.4142135623730951,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.7071067811865475,
+          -0.4999999999999999,
+          -1.4142135623730951,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -2.5000000000000004,
+          0.0,
+          1.0
+        ]
+      ],
+      "G": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.6666666666666665,
+          -0.47140452079103157,
+          -0.3333333333333332,
+          -0.23570226039551576,
+          -0.16666666666666657
+        ],
+        [
+          -0.6666666666666665,
+          0.47140452079103157,
+          -0.3333333333333332,
+          0.23570226039551576,
+          -0.16666666666666657
+        ],
+        [
+          0.1666666666666666,
+          0.23570226039551576,
+          0.33333333333333326,
+          0.47140452079103157,
+          0.6666666666666665
+        ],
+        [
+          0.1666666666666666,
+          -0.23570226039551576,
+          0.33333333333333326,
+          -0.47140452079103157,
+          0.6666666666666665
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "AT": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0.7071067811865475,
+          -0.7071067811865475,
+          1.4142135623730951,
+          -1.4142135623730951,
+          1
+        ]
+      ]
+    }
+  },
+  "cases": [
+    {
+      "period": 2,
+      "height": 80,
+      "tiles": 40,
+      "input_shape": [
+        8,
+        1024,
+        80,
+        2
+      ],
+      "weight_shape": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "odd_height_zero_tail": false,
+      "pattern": "zero",
+      "seed": 270713,
+      "transform": "standard",
+      "mode": "float32",
+      "inputs_finite": true,
+      "fwd": {
+        "nrmse": 0.0,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "product": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "dx": {
+        "nrmse": 0.0,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "product": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "dw": {
+        "nrmse": 0.0,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "z": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "du": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "period": 2,
+      "height": 80,
+      "tiles": 40,
+      "input_shape": [
+        8,
+        1024,
+        80,
+        2
+      ],
+      "weight_shape": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "odd_height_zero_tail": false,
+      "pattern": "zero",
+      "seed": 270713,
+      "transform": "standard",
+      "mode": "half",
+      "inputs_finite": true,
+      "fwd": {
+        "nrmse": 0.0,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "product": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "dx": {
+        "nrmse": 0.0,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "product": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "dw": {
+        "nrmse": 0.0,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "z": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "du": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "period": 2,
+      "height": 80,
+      "tiles": 40,
+      "input_shape": [
+        8,
+        1024,
+        80,
+        2
+      ],
+      "weight_shape": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "odd_height_zero_tail": false,
+      "pattern": "zero",
+      "seed": 270713,
+      "transform": "balanced",
+      "mode": "float32",
+      "inputs_finite": true,
+      "fwd": {
+        "nrmse": 0.0,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "product": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "dx": {
+        "nrmse": 0.0,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "product": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "dw": {
+        "nrmse": 0.0,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "z": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "du": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "period": 2,
+      "height": 80,
+      "tiles": 40,
+      "input_shape": [
+        8,
+        1024,
+        80,
+        2
+      ],
+      "weight_shape": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "odd_height_zero_tail": false,
+      "pattern": "zero",
+      "seed": 270713,
+      "transform": "balanced",
+      "mode": "half",
+      "inputs_finite": true,
+      "fwd": {
+        "nrmse": 0.0,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "product": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "dx": {
+        "nrmse": 0.0,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "product": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "dw": {
+        "nrmse": 0.0,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "z": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "du": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "period": 2,
+      "height": 80,
+      "tiles": 40,
+      "input_shape": [
+        8,
+        1024,
+        80,
+        2
+      ],
+      "weight_shape": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "odd_height_zero_tail": false,
+      "pattern": "random",
+      "seed": 270713,
+      "transform": "standard",
+      "mode": "float32",
+      "inputs_finite": true,
+      "fwd": {
+        "nrmse": 2.2573483982444215e-06,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.00174713134765625,
+        "reference_rms": 71.11276233220175,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 5.12890625
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 33.7001953125
+          },
+          "product": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 1041.4346923828125
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 398.262451171875
+          }
+        }
+      },
+      "dx": {
+        "nrmse": 2.2651991117571405e-06,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.00173187255859375,
+        "reference_rms": 70.86952845805968,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 4.92578125
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 33.3505859375
+          },
+          "product": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 1038.8779296875
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 342.99456787109375
+          }
+        }
+      },
+      "dw": {
+        "nrmse": 1.6117741912256219e-06,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.00162506103515625,
+        "reference_rms": 35.47785160750559,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "z": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 11.765625
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 33.7001953125
+          },
+          "du": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 1029.7100830078125
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 181.97938537597656
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "period": 2,
+      "height": 80,
+      "tiles": 40,
+      "input_shape": [
+        8,
+        1024,
+        80,
+        2
+      ],
+      "weight_shape": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "odd_height_zero_tail": false,
+      "pattern": "random",
+      "seed": 270713,
+      "transform": "standard",
+      "mode": "half",
+      "inputs_finite": true,
+      "fwd": {
+        "nrmse": 0.0012170848298550749,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.7498016357421875,
+        "reference_rms": 71.11276233220175,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 5.12890625
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 33.6875
+          },
+          "product": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 1041.0
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 398.0
+          }
+        }
+      },
+      "dx": {
+        "nrmse": 0.0012009443812174047,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.7658538818359375,
+        "reference_rms": 70.86952845805968,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 4.92578125
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 33.34375
+          },
+          "product": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 1039.0
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 343.0
+          }
+        }
+      },
+      "dw": {
+        "nrmse": 0.0012081126525217477,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.5432319641113281,
+        "reference_rms": 35.47785160750559,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "z": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 11.765625
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 33.6875
+          },
+          "du": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 1030.0
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 182.0
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "period": 2,
+      "height": 80,
+      "tiles": 40,
+      "input_shape": [
+        8,
+        1024,
+        80,
+        2
+      ],
+      "weight_shape": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "odd_height_zero_tail": false,
+      "pattern": "random",
+      "seed": 270713,
+      "transform": "balanced",
+      "mode": "float32",
+      "inputs_finite": true,
+      "fwd": {
+        "nrmse": 1.6984722783550755e-06,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.00119781494140625,
+        "reference_rms": 71.11276233220175,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 5.225181579589844
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 14.366199493408203
+          },
+          "product": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 463.70947265625
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 398.2623291015625
+          }
+        }
+      },
+      "dx": {
+        "nrmse": 1.699990388260591e-06,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.000946044921875,
+        "reference_rms": 70.86952845805968,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 5.225181579589844
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 15.970703125
+          },
+          "product": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 476.77716064453125
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 342.9946594238281
+          }
+        }
+      },
+      "dw": {
+        "nrmse": 1.0970207967640331e-06,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.000507354736328125,
+        "reference_rms": 35.47785160750559,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "z": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 9.546455383300781
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 14.366199493408203
+          },
+          "du": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 431.7021789550781
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 181.97933959960938
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "period": 2,
+      "height": 80,
+      "tiles": 40,
+      "input_shape": [
+        8,
+        1024,
+        80,
+        2
+      ],
+      "weight_shape": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "odd_height_zero_tail": false,
+      "pattern": "random",
+      "seed": 270713,
+      "transform": "balanced",
+      "mode": "half",
+      "inputs_finite": true,
+      "fwd": {
+        "nrmse": 0.0008563855986546417,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.3763160705566406,
+        "reference_rms": 71.11276233220175,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 5.2265625
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 14.3671875
+          },
+          "product": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 463.75
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 398.25
+          }
+        }
+      },
+      "dx": {
+        "nrmse": 0.0008315562648300806,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.376129150390625,
+        "reference_rms": 70.86952845805968,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 5.2265625
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 15.96875
+          },
+          "product": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 476.75
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 343.0
+          }
+        }
+      },
+      "dw": {
+        "nrmse": 0.0008286316512124957,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.29065895080566406,
+        "reference_rms": 35.47785160750559,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "z": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 9.546875
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 14.3671875
+          },
+          "du": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 431.75
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 181.875
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "period": 7,
+      "height": 23,
+      "tiles": 12,
+      "input_shape": [
+        8,
+        1024,
+        23,
+        7
+      ],
+      "weight_shape": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "odd_height_zero_tail": true,
+      "pattern": "zero",
+      "seed": 270718,
+      "transform": "standard",
+      "mode": "float32",
+      "inputs_finite": true,
+      "fwd": {
+        "nrmse": 0.0,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "product": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "dx": {
+        "nrmse": 0.0,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "product": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "dw": {
+        "nrmse": 0.0,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "z": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "du": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "period": 7,
+      "height": 23,
+      "tiles": 12,
+      "input_shape": [
+        8,
+        1024,
+        23,
+        7
+      ],
+      "weight_shape": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "odd_height_zero_tail": true,
+      "pattern": "zero",
+      "seed": 270718,
+      "transform": "standard",
+      "mode": "half",
+      "inputs_finite": true,
+      "fwd": {
+        "nrmse": 0.0,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "product": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "dx": {
+        "nrmse": 0.0,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "product": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "dw": {
+        "nrmse": 0.0,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "z": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "du": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "period": 7,
+      "height": 23,
+      "tiles": 12,
+      "input_shape": [
+        8,
+        1024,
+        23,
+        7
+      ],
+      "weight_shape": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "odd_height_zero_tail": true,
+      "pattern": "zero",
+      "seed": 270718,
+      "transform": "balanced",
+      "mode": "float32",
+      "inputs_finite": true,
+      "fwd": {
+        "nrmse": 0.0,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "product": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "dx": {
+        "nrmse": 0.0,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "product": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "dw": {
+        "nrmse": 0.0,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "z": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "du": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "period": 7,
+      "height": 23,
+      "tiles": 12,
+      "input_shape": [
+        8,
+        1024,
+        23,
+        7
+      ],
+      "weight_shape": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "odd_height_zero_tail": true,
+      "pattern": "zero",
+      "seed": 270718,
+      "transform": "balanced",
+      "mode": "half",
+      "inputs_finite": true,
+      "fwd": {
+        "nrmse": 0.0,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "product": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "dx": {
+        "nrmse": 0.0,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "product": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "dw": {
+        "nrmse": 0.0,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "z": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "du": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "period": 7,
+      "height": 23,
+      "tiles": 12,
+      "input_shape": [
+        8,
+        1024,
+        23,
+        7
+      ],
+      "weight_shape": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "odd_height_zero_tail": true,
+      "pattern": "random",
+      "seed": 270718,
+      "transform": "standard",
+      "mode": "float32",
+      "inputs_finite": true,
+      "fwd": {
+        "nrmse": 2.553181790309729e-06,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.00173187255859375,
+        "reference_rms": 69.61015702027336,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 4.8671875
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 30.3330078125
+          },
+          "product": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 1010.3348999023438
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 385.40423583984375
+          }
+        }
+      },
+      "dx": {
+        "nrmse": 2.560269183804001e-06,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.001895904541015625,
+        "reference_rms": 69.6475333320517,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 5.28515625
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 33.3486328125
+          },
+          "product": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 976.1641845703125
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 354.5880126953125
+          }
+        }
+      },
+      "dw": {
+        "nrmse": 1.608762207545547e-06,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.0010585784912109375,
+        "reference_rms": 34.94206512815723,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "z": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 11.828125
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 30.3330078125
+          },
+          "du": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 1030.823974609375
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 183.25730895996094
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "period": 7,
+      "height": 23,
+      "tiles": 12,
+      "input_shape": [
+        8,
+        1024,
+        23,
+        7
+      ],
+      "weight_shape": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "odd_height_zero_tail": true,
+      "pattern": "random",
+      "seed": 270718,
+      "transform": "standard",
+      "mode": "half",
+      "inputs_finite": true,
+      "fwd": {
+        "nrmse": 0.0012082125338083157,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.7207298278808594,
+        "reference_rms": 69.61015702027336,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 4.8671875
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 30.328125
+          },
+          "product": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 1010.5
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 385.5
+          }
+        }
+      },
+      "dx": {
+        "nrmse": 0.001192412587628898,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.654052734375,
+        "reference_rms": 69.6475333320517,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 5.28515625
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 33.34375
+          },
+          "product": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 976.0
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 354.5
+          }
+        }
+      },
+      "dw": {
+        "nrmse": 0.0011957633602082032,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.4805030822753906,
+        "reference_rms": 34.94206512815723,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "z": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 11.828125
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 30.328125
+          },
+          "du": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 1031.0
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 183.25
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "period": 7,
+      "height": 23,
+      "tiles": 12,
+      "input_shape": [
+        8,
+        1024,
+        23,
+        7
+      ],
+      "weight_shape": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "odd_height_zero_tail": true,
+      "pattern": "random",
+      "seed": 270718,
+      "transform": "balanced",
+      "mode": "float32",
+      "inputs_finite": true,
+      "fwd": {
+        "nrmse": 2.100065469818143e-06,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.001556396484375,
+        "reference_rms": 69.61015702027336,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 5.28515625
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 13.534367561340332
+          },
+          "product": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 510.1700134277344
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 385.40423583984375
+          }
+        }
+      },
+      "dx": {
+        "nrmse": 2.0990018098081607e-06,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.0013275146484375,
+        "reference_rms": 69.6475333320517,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 5.28515625
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 14.6728515625
+          },
+          "product": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 485.7671813964844
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 354.5878601074219
+          }
+        }
+      },
+      "dw": {
+        "nrmse": 1.1240176704294795e-06,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.000553131103515625,
+        "reference_rms": 34.94206512815723,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "z": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 9.070809364318848
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 13.534367561340332
+          },
+          "du": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 427.9316101074219
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 183.2574462890625
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "period": 7,
+      "height": 23,
+      "tiles": 12,
+      "input_shape": [
+        8,
+        1024,
+        23,
+        7
+      ],
+      "weight_shape": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "odd_height_zero_tail": true,
+      "pattern": "random",
+      "seed": 270718,
+      "transform": "balanced",
+      "mode": "half",
+      "inputs_finite": true,
+      "fwd": {
+        "nrmse": 0.0008615999678281378,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.341094970703125,
+        "reference_rms": 69.61015702027336,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 5.28515625
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 13.53125
+          },
+          "product": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 510.25
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 385.5
+          }
+        }
+      },
+      "dx": {
+        "nrmse": 0.0008364705017705799,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.3562278747558594,
+        "reference_rms": 69.6475333320517,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 5.28515625
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 14.671875
+          },
+          "product": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 485.75
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 354.5
+          }
+        }
+      },
+      "dw": {
+        "nrmse": 0.0008311871734691423,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.2374410629272461,
+        "reference_rms": 34.94206512815723,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "z": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 9.0703125
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 13.53125
+          },
+          "du": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 428.0
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 183.25
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "period": 37,
+      "height": 5,
+      "tiles": 3,
+      "input_shape": [
+        8,
+        1024,
+        5,
+        37
+      ],
+      "weight_shape": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "odd_height_zero_tail": true,
+      "pattern": "zero",
+      "seed": 270748,
+      "transform": "standard",
+      "mode": "float32",
+      "inputs_finite": true,
+      "fwd": {
+        "nrmse": 0.0,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "product": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "dx": {
+        "nrmse": 0.0,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "product": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "dw": {
+        "nrmse": 0.0,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "z": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "du": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "period": 37,
+      "height": 5,
+      "tiles": 3,
+      "input_shape": [
+        8,
+        1024,
+        5,
+        37
+      ],
+      "weight_shape": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "odd_height_zero_tail": true,
+      "pattern": "zero",
+      "seed": 270748,
+      "transform": "standard",
+      "mode": "half",
+      "inputs_finite": true,
+      "fwd": {
+        "nrmse": 0.0,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "product": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "dx": {
+        "nrmse": 0.0,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "product": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "dw": {
+        "nrmse": 0.0,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "z": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "du": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "period": 37,
+      "height": 5,
+      "tiles": 3,
+      "input_shape": [
+        8,
+        1024,
+        5,
+        37
+      ],
+      "weight_shape": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "odd_height_zero_tail": true,
+      "pattern": "zero",
+      "seed": 270748,
+      "transform": "balanced",
+      "mode": "float32",
+      "inputs_finite": true,
+      "fwd": {
+        "nrmse": 0.0,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "product": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "dx": {
+        "nrmse": 0.0,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "product": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "dw": {
+        "nrmse": 0.0,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "z": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "du": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "period": 37,
+      "height": 5,
+      "tiles": 3,
+      "input_shape": [
+        8,
+        1024,
+        5,
+        37
+      ],
+      "weight_shape": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "odd_height_zero_tail": true,
+      "pattern": "zero",
+      "seed": 270748,
+      "transform": "balanced",
+      "mode": "half",
+      "inputs_finite": true,
+      "fwd": {
+        "nrmse": 0.0,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "product": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "dx": {
+        "nrmse": 0.0,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "product": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "dw": {
+        "nrmse": 0.0,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.0,
+        "reference_rms": 0.0,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "z": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "du": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "period": 37,
+      "height": 5,
+      "tiles": 3,
+      "input_shape": [
+        8,
+        1024,
+        5,
+        37
+      ],
+      "weight_shape": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "odd_height_zero_tail": true,
+      "pattern": "random",
+      "seed": 270748,
+      "transform": "standard",
+      "mode": "float32",
+      "inputs_finite": true,
+      "fwd": {
+        "nrmse": 2.4152281885392372e-06,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.00154876708984375,
+        "reference_rms": 62.316988823971386,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 4.78125
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 32.71875
+          },
+          "product": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 945.7682495117188
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 329.1123352050781
+          }
+        }
+      },
+      "dx": {
+        "nrmse": 2.4160977974608943e-06,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.001445770263671875,
+        "reference_rms": 62.25926922502426,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 4.73828125
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 34.01953125
+          },
+          "product": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 1007.8750610351562
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 340.8675537109375
+          }
+        }
+      },
+      "dw": {
+        "nrmse": 1.7089116623902946e-06,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.001064300537109375,
+        "reference_rms": 33.50185116420172,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "z": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 11.849609375
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 32.71875
+          },
+          "du": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 1077.826171875
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 195.41522216796875
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "period": 37,
+      "height": 5,
+      "tiles": 3,
+      "input_shape": [
+        8,
+        1024,
+        5,
+        37
+      ],
+      "weight_shape": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "odd_height_zero_tail": true,
+      "pattern": "random",
+      "seed": 270748,
+      "transform": "standard",
+      "mode": "half",
+      "inputs_finite": true,
+      "fwd": {
+        "nrmse": 0.001174286654476899,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.6397552490234375,
+        "reference_rms": 62.316988823971386,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 4.78125
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 32.71875
+          },
+          "product": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 945.5
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 329.0
+          }
+        }
+      },
+      "dx": {
+        "nrmse": 0.0011548502664560348,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.6651458740234375,
+        "reference_rms": 62.25926922502426,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 4.73828125
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 34.03125
+          },
+          "product": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 1008.0
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 341.0
+          }
+        }
+      },
+      "dw": {
+        "nrmse": 0.001150811980923952,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.4486579895019531,
+        "reference_rms": 33.50185116420172,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "z": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 11.8515625
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 32.71875
+          },
+          "du": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 1078.0
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 195.5
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "period": 37,
+      "height": 5,
+      "tiles": 3,
+      "input_shape": [
+        8,
+        1024,
+        5,
+        37
+      ],
+      "weight_shape": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "odd_height_zero_tail": true,
+      "pattern": "random",
+      "seed": 270748,
+      "transform": "balanced",
+      "mode": "float32",
+      "inputs_finite": true,
+      "fwd": {
+        "nrmse": 2.0517509404736514e-06,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.0012111663818359375,
+        "reference_rms": 62.316988823971386,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 4.856752872467041
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 14.6533203125
+          },
+          "product": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 446.94317626953125
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 329.11248779296875
+          }
+        }
+      },
+      "dx": {
+        "nrmse": 2.0526913982669646e-06,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.001132965087890625,
+        "reference_rms": 62.25926922502426,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 4.856752872467041
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 14.126872062683105
+          },
+          "product": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 427.5503845214844
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 340.8677673339844
+          }
+        }
+      },
+      "dw": {
+        "nrmse": 1.3282130859095183e-06,
+        "nrmse_limit": 1e-05,
+        "pass": true,
+        "max_abs_error": 0.000629425048828125,
+        "reference_rms": 33.50185116420172,
+        "output_dtype": "torch.float32",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "z": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 9.222723007202148
+          },
+          "v": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 14.6533203125
+          },
+          "du": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 464.11309814453125
+          },
+          "output": {
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "max_abs": 195.41519165039062
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "period": 37,
+      "height": 5,
+      "tiles": 3,
+      "input_shape": [
+        8,
+        1024,
+        5,
+        37
+      ],
+      "weight_shape": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "odd_height_zero_tail": true,
+      "pattern": "random",
+      "seed": 270748,
+      "transform": "balanced",
+      "mode": "half",
+      "inputs_finite": true,
+      "fwd": {
+        "nrmse": 0.0008996898971789037,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.32025146484375,
+        "reference_rms": 62.316988823971386,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 4.85546875
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 14.65625
+          },
+          "product": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 447.0
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 329.0
+          }
+        }
+      },
+      "dx": {
+        "nrmse": 0.0008751971114709914,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.390228271484375,
+        "reference_rms": 62.25926922502426,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "u": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 4.85546875
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 14.125
+          },
+          "product": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 427.5
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 341.0
+          }
+        }
+      },
+      "dw": {
+        "nrmse": 0.0008579013761566747,
+        "nrmse_limit": 0.002,
+        "pass": true,
+        "max_abs_error": 0.2630481719970703,
+        "reference_rms": 33.50185116420172,
+        "output_dtype": "torch.float16",
+        "output_finite": true,
+        "reference_finite": true,
+        "all_intermediates_finite": true,
+        "intermediates": {
+          "z": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 9.2265625
+          },
+          "v": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 14.65625
+          },
+          "du": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 464.25
+          },
+          "output": {
+            "dtype": "torch.float16",
+            "all_finite": true,
+            "max_abs": 195.375
+          }
+        }
+      },
+      "pass": true
+    }
+  ],
+  "completed": true,
+  "all_numerical_checks_pass": true,
+  "failed_checks": []
+}

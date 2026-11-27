@@ -1,0 +1,2711 @@
+{
+  "schema": "v7_cpp_dispatch_child",
+  "arm": "off",
+  "flags": {
+    "APPLIO_HIP_IMPLICIT": "0",
+    "APPLIO_HIP_DW_MULTIR": "0"
+  },
+  "hip_sha256": "81933e39c2db39f5fb10fbd9d467370fcda42e2a0777bdfe124ca36b6256935d",
+  "cpp_sha256": "a3f622bfb16d9cb1defadd1a7c1482e09ca6d6717474ca200438dae26ecdb2a8",
+  "hook_sha256": "fa3f96492261566e7851160622b25725ca60a35baae59c177b04b167eeea8a64",
+  "rows": [
+    {
+      "name": "B8_C32_K3_D1",
+      "shape": [
+        8,
+        32,
+        32,
+        12800,
+        3,
+        1,
+        1
+      ],
+      "guard_fallback": false,
+      "plan": {
+        "fwd": "v08",
+        "dx": "v08",
+        "dw": "hip",
+        "split_t": 8
+      },
+      "fwd": [
+        {
+          "finite": true,
+          "nrmse_fp32": 0.0002076424846133423,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 9.898670625950794e-06,
+          "pass": true,
+          "bias": false
+        },
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020755940625156972,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0003513548467957981,
+          "pass": true,
+          "bias": true
+        }
+      ],
+      "bwd": [
+        {
+          "needs": [
+            true,
+            true,
+            true
+          ],
+          "dx": {
+            "finite": true,
+            "nrmse_fp32": 0.0002075835255845693,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "nrmse_production": 8.724835641744433e-06,
+            "pass": true
+          },
+          "dw": {
+            "finite": true,
+            "nrmse_fp32": 0.00020395457505693415,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "db": {
+            "finite": true,
+            "nrmse_fp32": 0.00021612281406363339,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "B8_C32_K3_D3",
+      "shape": [
+        8,
+        32,
+        32,
+        12800,
+        3,
+        3,
+        3
+      ],
+      "guard_fallback": false,
+      "plan": {
+        "fwd": "v08",
+        "dx": "v08",
+        "dw": "hip",
+        "split_t": 8
+      },
+      "fwd": [
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020744284675756775,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 9.38125031748398e-06,
+          "pass": true,
+          "bias": false
+        },
+        {
+          "finite": true,
+          "nrmse_fp32": 0.000207543355248513,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0003485429417653776,
+          "pass": true,
+          "bias": true
+        }
+      ],
+      "bwd": [
+        {
+          "needs": [
+            true,
+            true,
+            true
+          ],
+          "dx": {
+            "finite": true,
+            "nrmse_fp32": 0.00020736722957844205,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "nrmse_production": 9.363654777837808e-06,
+            "pass": true
+          },
+          "dw": {
+            "finite": true,
+            "nrmse_fp32": 0.00020552868452385038,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "db": {
+            "finite": true,
+            "nrmse_fp32": 0.00016152553116900077,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "B8_C32_K3_D5",
+      "shape": [
+        8,
+        32,
+        32,
+        12800,
+        3,
+        5,
+        5
+      ],
+      "guard_fallback": false,
+      "plan": {
+        "fwd": "v08",
+        "dx": "v08",
+        "dw": "hip",
+        "split_t": 8
+      },
+      "fwd": [
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020751172194921714,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 9.671282649764828e-06,
+          "pass": true,
+          "bias": false
+        },
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020742275417090137,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0003719091637069099,
+          "pass": true,
+          "bias": true
+        }
+      ],
+      "bwd": [
+        {
+          "needs": [
+            true,
+            true,
+            true
+          ],
+          "dx": {
+            "finite": true,
+            "nrmse_fp32": 0.0002074675406651404,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "nrmse_production": 9.694176772725556e-06,
+            "pass": true
+          },
+          "dw": {
+            "finite": true,
+            "nrmse_fp32": 0.0002123169902858034,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "db": {
+            "finite": true,
+            "nrmse_fp32": 0.0002030264764552344,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "B8_C32_K7_D1",
+      "shape": [
+        8,
+        32,
+        32,
+        12800,
+        7,
+        1,
+        3
+      ],
+      "guard_fallback": false,
+      "plan": {
+        "fwd": "v08",
+        "dx": "v08",
+        "dw": "hip",
+        "split_t": 4
+      },
+      "fwd": [
+        {
+          "finite": true,
+          "nrmse_fp32": 0.0002075523099000264,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 1.1583499579276404e-05,
+          "pass": true,
+          "bias": false
+        },
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020745846924007536,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0003644857805599966,
+          "pass": true,
+          "bias": true
+        }
+      ],
+      "bwd": [
+        {
+          "needs": [
+            true,
+            true,
+            true
+          ],
+          "dx": {
+            "finite": true,
+            "nrmse_fp32": 0.00020756857493590072,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "nrmse_production": 1.1644002682976873e-05,
+            "pass": true
+          },
+          "dw": {
+            "finite": true,
+            "nrmse_fp32": 0.00021266860908531176,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "db": {
+            "finite": true,
+            "nrmse_fp32": 0.0002729357173896167,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        },
+        {
+          "needs": [
+            true,
+            false,
+            false
+          ],
+          "dx": {
+            "finite": true,
+            "nrmse_fp32": 0.00020756857493590072,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "nrmse_production": 1.1644002682976873e-05,
+            "pass": true
+          },
+          "pass": true
+        },
+        {
+          "needs": [
+            false,
+            true,
+            false
+          ],
+          "dw": {
+            "finite": true,
+            "nrmse_fp32": 0.00021266860908531176,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        },
+        {
+          "needs": [
+            false,
+            false,
+            true
+          ],
+          "db": {
+            "finite": true,
+            "nrmse_fp32": 0.0002729357173896167,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        },
+        {
+          "needs": [
+            false,
+            false,
+            false
+          ],
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "B8_C32_K7_D3",
+      "shape": [
+        8,
+        32,
+        32,
+        12800,
+        7,
+        3,
+        9
+      ],
+      "guard_fallback": false,
+      "plan": {
+        "fwd": "hip",
+        "dx": "hip",
+        "dw": "hip",
+        "split_t": 4
+      },
+      "fwd": [
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020752105396535105,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0,
+          "pass": true,
+          "bias": false
+        },
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020731673597415695,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0,
+          "pass": true,
+          "bias": true
+        }
+      ],
+      "bwd": [
+        {
+          "needs": [
+            true,
+            true,
+            true
+          ],
+          "dx": {
+            "finite": true,
+            "nrmse_fp32": 0.00020744349031601226,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "nrmse_production": 0.0,
+            "pass": true
+          },
+          "dw": {
+            "finite": true,
+            "nrmse_fp32": 0.00021212844162847873,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "db": {
+            "finite": true,
+            "nrmse_fp32": 0.00015818345737272249,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "B8_C32_K7_D5",
+      "shape": [
+        8,
+        32,
+        32,
+        12800,
+        7,
+        5,
+        15
+      ],
+      "guard_fallback": false,
+      "plan": {
+        "fwd": "hip",
+        "dx": "hip",
+        "dw": "hip",
+        "split_t": 4
+      },
+      "fwd": [
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020751439065203959,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0,
+          "pass": true,
+          "bias": false
+        },
+        {
+          "finite": true,
+          "nrmse_fp32": 0.0002077102368071582,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0,
+          "pass": true,
+          "bias": true
+        }
+      ],
+      "bwd": [
+        {
+          "needs": [
+            true,
+            true,
+            true
+          ],
+          "dx": {
+            "finite": true,
+            "nrmse_fp32": 0.00020761314555349725,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "nrmse_production": 0.0,
+            "pass": true
+          },
+          "dw": {
+            "finite": true,
+            "nrmse_fp32": 0.0002060110285449281,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "db": {
+            "finite": true,
+            "nrmse_fp32": 0.00023394504061512405,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "B8_C32_K11_D1",
+      "shape": [
+        8,
+        32,
+        32,
+        12800,
+        11,
+        1,
+        5
+      ],
+      "guard_fallback": false,
+      "plan": {
+        "fwd": "v08",
+        "dx": "v08",
+        "dw": "hip",
+        "split_t": 4
+      },
+      "fwd": [
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020764557496505726,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 1.4245600018036907e-05,
+          "pass": true,
+          "bias": false
+        },
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020759975591230827,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0003322034054822396,
+          "pass": true,
+          "bias": true
+        }
+      ],
+      "bwd": [
+        {
+          "needs": [
+            true,
+            true,
+            true
+          ],
+          "dx": {
+            "finite": true,
+            "nrmse_fp32": 0.00020787004846337234,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "nrmse_production": 1.3561746768264723e-05,
+            "pass": true
+          },
+          "dw": {
+            "finite": true,
+            "nrmse_fp32": 0.00020957361927539066,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "db": {
+            "finite": true,
+            "nrmse_fp32": 0.00022491943371358858,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "B8_C32_K11_D3",
+      "shape": [
+        8,
+        32,
+        32,
+        12800,
+        11,
+        3,
+        15
+      ],
+      "guard_fallback": false,
+      "plan": {
+        "fwd": "hip",
+        "dx": "hip",
+        "dw": "hip",
+        "split_t": 4
+      },
+      "fwd": [
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020779681452766892,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0,
+          "pass": true,
+          "bias": false
+        },
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020764776899027913,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0,
+          "pass": true,
+          "bias": true
+        }
+      ],
+      "bwd": [
+        {
+          "needs": [
+            true,
+            true,
+            true
+          ],
+          "dx": {
+            "finite": true,
+            "nrmse_fp32": 0.00020772703548666463,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "nrmse_production": 0.0,
+            "pass": true
+          },
+          "dw": {
+            "finite": true,
+            "nrmse_fp32": 0.00020481232777652575,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "db": {
+            "finite": true,
+            "nrmse_fp32": 0.00023835315636527109,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "B8_C32_K11_D5",
+      "shape": [
+        8,
+        32,
+        32,
+        12800,
+        11,
+        5,
+        25
+      ],
+      "guard_fallback": false,
+      "plan": {
+        "fwd": "v08",
+        "dx": "v08",
+        "dw": "hip",
+        "split_t": 4
+      },
+      "fwd": [
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020755921924652223,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 1.330251447387064e-05,
+          "pass": true,
+          "bias": false
+        },
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020760887662211924,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.000332273922735033,
+          "pass": true,
+          "bias": true
+        }
+      ],
+      "bwd": [
+        {
+          "needs": [
+            true,
+            true,
+            true
+          ],
+          "dx": {
+            "finite": true,
+            "nrmse_fp32": 0.00020769295436540115,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "nrmse_production": 1.3173230243060107e-05,
+            "pass": true
+          },
+          "dw": {
+            "finite": true,
+            "nrmse_fp32": 0.00020822354301776866,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "db": {
+            "finite": true,
+            "nrmse_fp32": 0.00014798932199370138,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "B8_C64_K3_D1",
+      "shape": [
+        8,
+        64,
+        64,
+        6400,
+        3,
+        1,
+        1
+      ],
+      "guard_fallback": false,
+      "plan": {
+        "fwd": "hip",
+        "dx": "hip",
+        "dw": "hip",
+        "split_t": 4
+      },
+      "fwd": [
+        {
+          "finite": true,
+          "nrmse_fp32": 0.0002071771190353881,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0,
+          "pass": true,
+          "bias": false
+        },
+        {
+          "finite": true,
+          "nrmse_fp32": 0.0002072467443159928,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0,
+          "pass": true,
+          "bias": true
+        }
+      ],
+      "bwd": [
+        {
+          "needs": [
+            true,
+            true,
+            true
+          ],
+          "dx": {
+            "finite": true,
+            "nrmse_fp32": 0.00020711342171320026,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "nrmse_production": 0.0,
+            "pass": true
+          },
+          "dw": {
+            "finite": true,
+            "nrmse_fp32": 0.00020711583195878226,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "db": {
+            "finite": true,
+            "nrmse_fp32": 0.0001919602978344259,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        },
+        {
+          "needs": [
+            true,
+            false,
+            false
+          ],
+          "dx": {
+            "finite": true,
+            "nrmse_fp32": 0.00020711342171320026,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "nrmse_production": 0.0,
+            "pass": true
+          },
+          "pass": true
+        },
+        {
+          "needs": [
+            false,
+            true,
+            false
+          ],
+          "dw": {
+            "finite": true,
+            "nrmse_fp32": 0.00020711583195878226,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        },
+        {
+          "needs": [
+            false,
+            false,
+            true
+          ],
+          "db": {
+            "finite": true,
+            "nrmse_fp32": 0.0001919602978344259,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        },
+        {
+          "needs": [
+            false,
+            false,
+            false
+          ],
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "B8_C64_K3_D3",
+      "shape": [
+        8,
+        64,
+        64,
+        6400,
+        3,
+        3,
+        3
+      ],
+      "guard_fallback": false,
+      "plan": {
+        "fwd": "hip",
+        "dx": "hip",
+        "dw": "hip",
+        "split_t": 4
+      },
+      "fwd": [
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020725051656271423,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0,
+          "pass": true,
+          "bias": false
+        },
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020734214853226584,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0,
+          "pass": true,
+          "bias": true
+        }
+      ],
+      "bwd": [
+        {
+          "needs": [
+            true,
+            true,
+            true
+          ],
+          "dx": {
+            "finite": true,
+            "nrmse_fp32": 0.00020717794509639355,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "nrmse_production": 0.0,
+            "pass": true
+          },
+          "dw": {
+            "finite": true,
+            "nrmse_fp32": 0.0002071849944456823,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "db": {
+            "finite": true,
+            "nrmse_fp32": 0.0001971802910008158,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "B8_C64_K3_D5",
+      "shape": [
+        8,
+        64,
+        64,
+        6400,
+        3,
+        5,
+        5
+      ],
+      "guard_fallback": false,
+      "plan": {
+        "fwd": "hip",
+        "dx": "hip",
+        "dw": "hip",
+        "split_t": 4
+      },
+      "fwd": [
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020713472190348598,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0,
+          "pass": true,
+          "bias": false
+        },
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020717923577301097,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0,
+          "pass": true,
+          "bias": true
+        }
+      ],
+      "bwd": [
+        {
+          "needs": [
+            true,
+            true,
+            true
+          ],
+          "dx": {
+            "finite": true,
+            "nrmse_fp32": 0.00020724370417427826,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "nrmse_production": 0.0,
+            "pass": true
+          },
+          "dw": {
+            "finite": true,
+            "nrmse_fp32": 0.00020871020159753925,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "db": {
+            "finite": true,
+            "nrmse_fp32": 0.00019079289547194116,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "B8_C64_K7_D1",
+      "shape": [
+        8,
+        64,
+        64,
+        6400,
+        7,
+        1,
+        3
+      ],
+      "guard_fallback": false,
+      "plan": {
+        "fwd": "hip",
+        "dx": "hip",
+        "dw": "hip",
+        "split_t": 4
+      },
+      "fwd": [
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020722089633947672,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0,
+          "pass": true,
+          "bias": false
+        },
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020720866603867507,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0,
+          "pass": true,
+          "bias": true
+        }
+      ],
+      "bwd": [
+        {
+          "needs": [
+            true,
+            true,
+            true
+          ],
+          "dx": {
+            "finite": true,
+            "nrmse_fp32": 0.00020728025025957568,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "nrmse_production": 0.0,
+            "pass": true
+          },
+          "dw": {
+            "finite": true,
+            "nrmse_fp32": 0.0002056353622337343,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "db": {
+            "finite": true,
+            "nrmse_fp32": 0.0002293045144573215,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "B8_C64_K7_D3",
+      "shape": [
+        8,
+        64,
+        64,
+        6400,
+        7,
+        3,
+        9
+      ],
+      "guard_fallback": false,
+      "plan": {
+        "fwd": "hip",
+        "dx": "hip",
+        "dw": "hip",
+        "split_t": 4
+      },
+      "fwd": [
+        {
+          "finite": true,
+          "nrmse_fp32": 0.0002071541780327253,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0,
+          "pass": true,
+          "bias": false
+        },
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020702913831076604,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0,
+          "pass": true,
+          "bias": true
+        }
+      ],
+      "bwd": [
+        {
+          "needs": [
+            true,
+            true,
+            true
+          ],
+          "dx": {
+            "finite": true,
+            "nrmse_fp32": 0.0002071945794797094,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "nrmse_production": 0.0,
+            "pass": true
+          },
+          "dw": {
+            "finite": true,
+            "nrmse_fp32": 0.0002063033521352262,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "db": {
+            "finite": true,
+            "nrmse_fp32": 0.00019136216261846447,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "B8_C64_K7_D5",
+      "shape": [
+        8,
+        64,
+        64,
+        6400,
+        7,
+        5,
+        15
+      ],
+      "guard_fallback": false,
+      "plan": {
+        "fwd": "hip",
+        "dx": "hip",
+        "dw": "hip",
+        "split_t": 4
+      },
+      "fwd": [
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020718541546763006,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0,
+          "pass": true,
+          "bias": false
+        },
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020730696787881462,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0,
+          "pass": true,
+          "bias": true
+        }
+      ],
+      "bwd": [
+        {
+          "needs": [
+            true,
+            true,
+            true
+          ],
+          "dx": {
+            "finite": true,
+            "nrmse_fp32": 0.00020725448070193776,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "nrmse_production": 0.0,
+            "pass": true
+          },
+          "dw": {
+            "finite": true,
+            "nrmse_fp32": 0.0002076103158443843,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "db": {
+            "finite": true,
+            "nrmse_fp32": 0.00019547176569801176,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "B8_C64_K11_D1",
+      "shape": [
+        8,
+        64,
+        64,
+        6400,
+        11,
+        1,
+        5
+      ],
+      "guard_fallback": false,
+      "plan": {
+        "fwd": "v08",
+        "dx": "hip",
+        "dw": "hip",
+        "split_t": 4
+      },
+      "fwd": [
+        {
+          "finite": true,
+          "nrmse_fp32": 0.0002069040067526953,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 1.6392882165529517e-05,
+          "pass": true,
+          "bias": false
+        },
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020701625196885162,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.00034741811720190313,
+          "pass": true,
+          "bias": true
+        }
+      ],
+      "bwd": [
+        {
+          "needs": [
+            true,
+            true,
+            true
+          ],
+          "dx": {
+            "finite": true,
+            "nrmse_fp32": 0.00020693700448759348,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "nrmse_production": 0.0,
+            "pass": true
+          },
+          "dw": {
+            "finite": true,
+            "nrmse_fp32": 0.00020476023301697687,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "db": {
+            "finite": true,
+            "nrmse_fp32": 0.0001546643003458423,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "B8_C64_K11_D3",
+      "shape": [
+        8,
+        64,
+        64,
+        6400,
+        11,
+        3,
+        15
+      ],
+      "guard_fallback": false,
+      "plan": {
+        "fwd": "v08",
+        "dx": "hip",
+        "dw": "hip",
+        "split_t": 4
+      },
+      "fwd": [
+        {
+          "finite": true,
+          "nrmse_fp32": 0.0002070563356049419,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 1.5790876562320504e-05,
+          "pass": true,
+          "bias": false
+        },
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020704686976963295,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0003591937360108444,
+          "pass": true,
+          "bias": true
+        }
+      ],
+      "bwd": [
+        {
+          "needs": [
+            true,
+            true,
+            true
+          ],
+          "dx": {
+            "finite": true,
+            "nrmse_fp32": 0.0002067894708601777,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "nrmse_production": 0.0,
+            "pass": true
+          },
+          "dw": {
+            "finite": true,
+            "nrmse_fp32": 0.00020656202011017018,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "db": {
+            "finite": true,
+            "nrmse_fp32": 0.00018707779948383505,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "B8_C64_K11_D5",
+      "shape": [
+        8,
+        64,
+        64,
+        6400,
+        11,
+        5,
+        25
+      ],
+      "guard_fallback": false,
+      "plan": {
+        "fwd": "v08",
+        "dx": "hip",
+        "dw": "hip",
+        "split_t": 4
+      },
+      "fwd": [
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020680292370192112,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 1.5812149480378695e-05,
+          "pass": true,
+          "bias": false
+        },
+        {
+          "finite": true,
+          "nrmse_fp32": 0.0002066618392554554,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.00035943973171100794,
+          "pass": true,
+          "bias": true
+        }
+      ],
+      "bwd": [
+        {
+          "needs": [
+            true,
+            true,
+            true
+          ],
+          "dx": {
+            "finite": true,
+            "nrmse_fp32": 0.00020714277134472526,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "nrmse_production": 0.0,
+            "pass": true
+          },
+          "dw": {
+            "finite": true,
+            "nrmse_fp32": 0.00020701585446263287,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "db": {
+            "finite": true,
+            "nrmse_fp32": 0.0001505569291777658,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "B8_C128_K3_D1",
+      "shape": [
+        8,
+        128,
+        128,
+        3200,
+        3,
+        1,
+        1
+      ],
+      "guard_fallback": false,
+      "plan": {
+        "fwd": "hip",
+        "dx": "hip",
+        "dw": "hip",
+        "split_t": 4
+      },
+      "fwd": [
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020772044356832202,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0,
+          "pass": true,
+          "bias": false
+        },
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020766012149282698,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0,
+          "pass": true,
+          "bias": true
+        }
+      ],
+      "bwd": [
+        {
+          "needs": [
+            true,
+            true,
+            true
+          ],
+          "dx": {
+            "finite": true,
+            "nrmse_fp32": 0.0002074548065190306,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "nrmse_production": 0.0,
+            "pass": true
+          },
+          "dw": {
+            "finite": true,
+            "nrmse_fp32": 0.0002080940476446176,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "db": {
+            "finite": true,
+            "nrmse_fp32": 0.0001960588863331233,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        },
+        {
+          "needs": [
+            true,
+            false,
+            false
+          ],
+          "dx": {
+            "finite": true,
+            "nrmse_fp32": 0.0002074548065190306,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "nrmse_production": 0.0,
+            "pass": true
+          },
+          "pass": true
+        },
+        {
+          "needs": [
+            false,
+            true,
+            false
+          ],
+          "dw": {
+            "finite": true,
+            "nrmse_fp32": 0.0002080940476446176,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        },
+        {
+          "needs": [
+            false,
+            false,
+            true
+          ],
+          "db": {
+            "finite": true,
+            "nrmse_fp32": 0.0001960588863331233,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        },
+        {
+          "needs": [
+            false,
+            false,
+            false
+          ],
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "B8_C128_K3_D3",
+      "shape": [
+        8,
+        128,
+        128,
+        3200,
+        3,
+        3,
+        3
+      ],
+      "guard_fallback": false,
+      "plan": {
+        "fwd": "hip",
+        "dx": "hip",
+        "dw": "hip",
+        "split_t": 4
+      },
+      "fwd": [
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020749711676642,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0,
+          "pass": true,
+          "bias": false
+        },
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020747001932488944,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0,
+          "pass": true,
+          "bias": true
+        }
+      ],
+      "bwd": [
+        {
+          "needs": [
+            true,
+            true,
+            true
+          ],
+          "dx": {
+            "finite": true,
+            "nrmse_fp32": 0.00020737019239580666,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "nrmse_production": 0.0,
+            "pass": true
+          },
+          "dw": {
+            "finite": true,
+            "nrmse_fp32": 0.00020626384575767403,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "db": {
+            "finite": true,
+            "nrmse_fp32": 0.00020422502511407823,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "B8_C128_K3_D5",
+      "shape": [
+        8,
+        128,
+        128,
+        3200,
+        3,
+        5,
+        5
+      ],
+      "guard_fallback": false,
+      "plan": {
+        "fwd": "hip",
+        "dx": "hip",
+        "dw": "hip",
+        "split_t": 4
+      },
+      "fwd": [
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020761446037789705,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0,
+          "pass": true,
+          "bias": false
+        },
+        {
+          "finite": true,
+          "nrmse_fp32": 0.0002075074330843921,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0,
+          "pass": true,
+          "bias": true
+        }
+      ],
+      "bwd": [
+        {
+          "needs": [
+            true,
+            true,
+            true
+          ],
+          "dx": {
+            "finite": true,
+            "nrmse_fp32": 0.00020739736894236717,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "nrmse_production": 0.0,
+            "pass": true
+          },
+          "dw": {
+            "finite": true,
+            "nrmse_fp32": 0.0002077959549490794,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "db": {
+            "finite": true,
+            "nrmse_fp32": 0.00020108571587187774,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "batch4_c32_dw",
+      "shape": [
+        4,
+        32,
+        32,
+        12800,
+        7,
+        1,
+        3
+      ],
+      "guard_fallback": true,
+      "plan": {
+        "fwd": "nat",
+        "dx": "nat",
+        "dw": "hip",
+        "split_t": 4
+      },
+      "fwd": [
+        {
+          "finite": true,
+          "nrmse_fp32": 0.0002075260784330893,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 1.245868685371185e-05,
+          "pass": true,
+          "bias": false
+        },
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020746525203493488,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0003579228673264269,
+          "pass": true,
+          "bias": true
+        }
+      ],
+      "bwd": [
+        {
+          "needs": [
+            true,
+            true,
+            true
+          ],
+          "dx": {
+            "finite": true,
+            "nrmse_fp32": 0.0002077227597908159,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "nrmse_production": 0.00032619739311635774,
+            "pass": true
+          },
+          "dw": {
+            "finite": true,
+            "nrmse_fp32": 0.00020885678157062527,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "db": {
+            "finite": true,
+            "nrmse_fp32": 0.00022869971859333237,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        },
+        {
+          "needs": [
+            true,
+            false,
+            false
+          ],
+          "dx": {
+            "finite": true,
+            "nrmse_fp32": 0.0002077227597908159,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "nrmse_production": 0.00032619739311635774,
+            "pass": true
+          },
+          "pass": true
+        },
+        {
+          "needs": [
+            false,
+            true,
+            false
+          ],
+          "dw": {
+            "finite": true,
+            "nrmse_fp32": 0.00020885678157062527,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        },
+        {
+          "needs": [
+            false,
+            false,
+            true
+          ],
+          "db": {
+            "finite": true,
+            "nrmse_fp32": 0.00022869971859333237,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        },
+        {
+          "needs": [
+            false,
+            false,
+            false
+          ],
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "batch6_c32_dw",
+      "shape": [
+        6,
+        32,
+        32,
+        12800,
+        11,
+        5,
+        25
+      ],
+      "guard_fallback": true,
+      "plan": {
+        "fwd": "hip",
+        "dx": "hip",
+        "dw": "hip",
+        "split_t": 4
+      },
+      "fwd": [
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020757184363062758,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0,
+          "pass": true,
+          "bias": false
+        },
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020761363598302752,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0,
+          "pass": true,
+          "bias": true
+        }
+      ],
+      "bwd": [
+        {
+          "needs": [
+            true,
+            true,
+            true
+          ],
+          "dx": {
+            "finite": true,
+            "nrmse_fp32": 0.00020769306631810246,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "nrmse_production": 0.0,
+            "pass": true
+          },
+          "dw": {
+            "finite": true,
+            "nrmse_fp32": 0.00020780031310410025,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "db": {
+            "finite": true,
+            "nrmse_fp32": 0.00023467882411819558,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "batch6_c64_implicit",
+      "shape": [
+        6,
+        64,
+        64,
+        6400,
+        3,
+        3,
+        3
+      ],
+      "guard_fallback": true,
+      "plan": {
+        "fwd": "hip",
+        "dx": "hip",
+        "dw": "hip",
+        "split_t": 4
+      },
+      "fwd": [
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020721025528573617,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0,
+          "pass": true,
+          "bias": false
+        },
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020727664047466538,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0,
+          "pass": true,
+          "bias": true
+        }
+      ],
+      "bwd": [
+        {
+          "needs": [
+            true,
+            true,
+            true
+          ],
+          "dx": {
+            "finite": true,
+            "nrmse_fp32": 0.00020734672423429042,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "nrmse_production": 0.0,
+            "pass": true
+          },
+          "dw": {
+            "finite": true,
+            "nrmse_fp32": 0.00020912735512114658,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "db": {
+            "finite": true,
+            "nrmse_fp32": 0.00018850420416685918,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "batch4_c128_implicit",
+      "shape": [
+        4,
+        128,
+        128,
+        3200,
+        3,
+        5,
+        5
+      ],
+      "guard_fallback": true,
+      "plan": {
+        "fwd": "hip",
+        "dx": "hip",
+        "dw": "hip",
+        "split_t": 4
+      },
+      "fwd": [
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020751414217091033,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0,
+          "pass": true,
+          "bias": false
+        },
+        {
+          "finite": true,
+          "nrmse_fp32": 0.0002078537371534018,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0,
+          "pass": true,
+          "bias": true
+        }
+      ],
+      "bwd": [
+        {
+          "needs": [
+            true,
+            true,
+            true
+          ],
+          "dx": {
+            "finite": true,
+            "nrmse_fp32": 0.00020760074734454492,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "nrmse_production": 0.0,
+            "pass": true
+          },
+          "dw": {
+            "finite": true,
+            "nrmse_fp32": 0.00020565048323386545,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "db": {
+            "finite": true,
+            "nrmse_fp32": 0.00020626148510721165,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "odd_length_guard",
+      "shape": [
+        8,
+        32,
+        32,
+        12801,
+        7,
+        1,
+        3
+      ],
+      "guard_fallback": true,
+      "plan": {
+        "fwd": "nat",
+        "dx": "nat",
+        "dw": "hip",
+        "split_t": 4
+      },
+      "fwd": [
+        {
+          "finite": true,
+          "nrmse_fp32": 0.0002073653844513044,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 1.2028649578756784e-05,
+          "pass": true,
+          "bias": false
+        },
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020772832386949135,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0003773091298263844,
+          "pass": true,
+          "bias": true
+        }
+      ],
+      "bwd": [
+        {
+          "needs": [
+            true,
+            true,
+            true
+          ],
+          "dx": {
+            "finite": true,
+            "nrmse_fp32": 0.0002074100441079141,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "nrmse_production": 0.0003254865696413964,
+            "pass": true
+          },
+          "dw": {
+            "finite": true,
+            "nrmse_fp32": 0.00021022420944009638,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "db": {
+            "finite": true,
+            "nrmse_fp32": 0.0002226295341827487,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "dilation_guard",
+      "shape": [
+        8,
+        32,
+        32,
+        12800,
+        7,
+        2,
+        6
+      ],
+      "guard_fallback": true,
+      "plan": {
+        "fwd": "hip",
+        "dx": "hip",
+        "dw": "hip",
+        "split_t": 4
+      },
+      "fwd": [
+        {
+          "finite": true,
+          "nrmse_fp32": 0.0002075350826157491,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0,
+          "pass": true,
+          "bias": false
+        },
+        {
+          "finite": true,
+          "nrmse_fp32": 0.0002075228251187787,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "nrmse_production": 0.0,
+          "pass": true,
+          "bias": true
+        }
+      ],
+      "bwd": [
+        {
+          "needs": [
+            true,
+            true,
+            true
+          ],
+          "dx": {
+            "finite": true,
+            "nrmse_fp32": 0.0002073883476429662,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "nrmse_production": 0.0,
+            "pass": true
+          },
+          "dw": {
+            "finite": true,
+            "nrmse_fp32": 0.0002071610971162872,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "db": {
+            "finite": true,
+            "nrmse_fp32": 0.00016658126708975804,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "kernel_guard",
+      "shape": [
+        8,
+        64,
+        64,
+        6400,
+        5,
+        1,
+        2
+      ],
+      "guard_fallback": true,
+      "plan": null,
+      "fwd": [
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020775581995571016,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "pass": true,
+          "bias": false
+        },
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020791424893509318,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "pass": true,
+          "bias": true
+        }
+      ],
+      "bwd": [
+        {
+          "needs": [
+            true,
+            true,
+            true
+          ],
+          "dx": {
+            "finite": true,
+            "nrmse_fp32": 0.0002078472615392121,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "dw": {
+            "finite": true,
+            "nrmse_fp32": 0.00020768435504182946,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "db": {
+            "finite": true,
+            "nrmse_fp32": 0.00020346876143563213,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "channel_guard",
+      "shape": [
+        8,
+        32,
+        64,
+        12800,
+        7,
+        1,
+        3
+      ],
+      "guard_fallback": true,
+      "plan": null,
+      "fwd": [
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020745798896474758,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "pass": true,
+          "bias": false
+        },
+        {
+          "finite": true,
+          "nrmse_fp32": 0.00020749280296552655,
+          "nrmse_original_hip": 0.0,
+          "equal_original_hip": true,
+          "exact_required": true,
+          "pass": true,
+          "bias": true
+        }
+      ],
+      "bwd": [
+        {
+          "needs": [
+            true,
+            true,
+            true
+          ],
+          "dx": {
+            "finite": true,
+            "nrmse_fp32": 0.00020719149147117386,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "dw": {
+            "finite": true,
+            "nrmse_fp32": 0.0002075531462504678,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "db": {
+            "finite": true,
+            "nrmse_fp32": 0.00020475196178325943,
+            "nrmse_original_hip": 0.0,
+            "equal_original_hip": true,
+            "exact_required": true,
+            "pass": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "complete": true,
+  "production_plan_retention": {
+    "measured_table_sha256": "c5295fd326d1c1835bf26c71bd8a9bafc9b28fa2bea74edf92012e760ae4ef0f",
+    "measured_rows_checked": 42,
+    "retained_v08_native": [
+      {
+        "shape": [
+          8,
+          32,
+          32,
+          12800,
+          3,
+          1,
+          1
+        ],
+        "direction": "fwd",
+        "backend": "v08"
+      },
+      {
+        "shape": [
+          8,
+          32,
+          32,
+          12800,
+          3,
+          1,
+          1
+        ],
+        "direction": "dx",
+        "backend": "v08"
+      },
+      {
+        "shape": [
+          8,
+          32,
+          32,
+          12800,
+          3,
+          3,
+          3
+        ],
+        "direction": "fwd",
+        "backend": "v08"
+      },
+      {
+        "shape": [
+          8,
+          32,
+          32,
+          12800,
+          3,
+          3,
+          3
+        ],
+        "direction": "dx",
+        "backend": "v08"
+      },
+      {
+        "shape": [
+          8,
+          32,
+          32,
+          12800,
+          3,
+          5,
+          5
+        ],
+        "direction": "fwd",
+        "backend": "v08"
+      },
+      {
+        "shape": [
+          8,
+          32,
+          32,
+          12800,
+          3,
+          5,
+          5
+        ],
+        "direction": "dx",
+        "backend": "v08"
+      },
+      {
+        "shape": [
+          8,
+          32,
+          32,
+          12800,
+          7,
+          1,
+          3
+        ],
+        "direction": "fwd",
+        "backend": "v08"
+      },
+      {
+        "shape": [
+          8,
+          32,
+          32,
+          12800,
+          7,
+          1,
+          3
+        ],
+        "direction": "dx",
+        "backend": "v08"
+      },
+      {
+        "shape": [
+          8,
+          32,
+          32,
+          12800,
+          11,
+          1,
+          5
+        ],
+        "direction": "fwd",
+        "backend": "v08"
+      },
+      {
+        "shape": [
+          8,
+          32,
+          32,
+          12800,
+          11,
+          1,
+          5
+        ],
+        "direction": "dx",
+        "backend": "v08"
+      },
+      {
+        "shape": [
+          8,
+          32,
+          32,
+          12800,
+          11,
+          5,
+          25
+        ],
+        "direction": "fwd",
+        "backend": "v08"
+      },
+      {
+        "shape": [
+          8,
+          32,
+          32,
+          12800,
+          11,
+          5,
+          25
+        ],
+        "direction": "dx",
+        "backend": "v08"
+      },
+      {
+        "shape": [
+          8,
+          64,
+          64,
+          6400,
+          11,
+          1,
+          5
+        ],
+        "direction": "fwd",
+        "backend": "v08"
+      },
+      {
+        "shape": [
+          8,
+          64,
+          64,
+          6400,
+          11,
+          3,
+          15
+        ],
+        "direction": "fwd",
+        "backend": "v08"
+      },
+      {
+        "shape": [
+          8,
+          64,
+          64,
+          6400,
+          11,
+          5,
+          25
+        ],
+        "direction": "fwd",
+        "backend": "v08"
+      },
+      {
+        "shape": [
+          8,
+          32,
+          32,
+          1024,
+          7,
+          1,
+          1,
+          3
+        ],
+        "backend": "nat"
+      },
+      {
+        "shape": [
+          8,
+          1,
+          64,
+          12800,
+          4,
+          2,
+          1,
+          1
+        ],
+        "backend": "nat"
+      }
+    ],
+    "pass": true
+  },
+  "mode1": {
+    "fwd": {
+      "nrmse_fp32": 0.00029385780711452925,
+      "sha256": "1133c7e4759fd47a2ab49318c78d25cf96bc60324b329d13dfa716e7ca84f66c"
+    },
+    "dx": {
+      "nrmse_fp32": 0.0002939532753798951,
+      "sha256": "bd7e8fb73924cdba4d339a2e3d854a5196597347d41fe3b0e00a1027f0be2fff"
+    },
+    "dw": {
+      "nrmse_fp32": 0.000207492514934785,
+      "sha256": "416216c6688557823550e78f36fc2903a7bd6fabeab7616bd452341c55b8eb8a"
+    },
+    "db": {
+      "nrmse_fp32": 0.00018964343025165473,
+      "sha256": "859af29347a9a5d14acb69d5fd4ed4846b1222f437c115e41b49c2c8c98b7805"
+    }
+  },
+  "eligible_outputs_changed_from_original": {
+    "fwd": 0,
+    "dx": 0,
+    "dw": 0
+  },
+  "pass": true
+}

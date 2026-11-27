@@ -1,0 +1,23 @@
+{
+  "cases_requested": [
+    {
+      "family": "mpd",
+      "b": 8,
+      "ci": 1024,
+      "co": 1024,
+      "h": 80,
+      "q": 2,
+      "k": 5,
+      "d": 1
+    }
+  ],
+  "phases": {
+    "replay": {
+      "rc": 0,
+      "log": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/results/v7_tunable_mpd2/replay.log"
+    }
+  },
+  "csv": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/results/v7_tunable_mpd2/selected.csv",
+  "csv_unchanged_after_replay": true,
+  "replay_untuned_rows": []
+}

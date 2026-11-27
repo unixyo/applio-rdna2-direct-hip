@@ -1,0 +1,4520 @@
+{
+  "schema": "v7_padded_N_vs_production_mode1",
+  "torch": "2.11.0+rocm10.0.0",
+  "device": "AMD Radeon RX 6900 XT",
+  "args": {
+    "family": "c2d",
+    "periods": "2,3,5,7,11,17,23,37",
+    "aligns": "128,256",
+    "ci": 1024,
+    "co": 1024,
+    "batch": 8,
+    "kernel": 5,
+    "stride": 1,
+    "dilation": 1,
+    "length": 3200,
+    "height": null,
+    "padding": null,
+    "directions": "fwd,dx,dw,bwd",
+    "no_bias": false,
+    "warmup": 8,
+    "samples": 4,
+    "iters": 12,
+    "check_only": false,
+    "output": "results/v7_padded_mpd.json"
+  },
+  "sources": {
+    "src/v7_gemm_padded.hip": "6c627b5607fc5f9a562d3d7a3066ebbe5b959ef17f64313ac52da10da5e7ed72",
+    "src/v7_gemm_padded_cpp.h": "be6df6b974f6b00eb5ca294faccbf260dd734f08e9b8d459dc3fb98cbe3fc30a",
+    "src/rdna2_applio_full.hip": "a6da0965faea6cd5f6cfdd49c8999a044dfd49b56bd4a8a9001f898b2cda4cc5",
+    "src/applio_hip_cpp.cpp": "5464748e96b98c7c5620e29bbbf847716749524cbb966410a1872747bf706573",
+    "src/librdna2_applio_full.so": "e9383eaf79b5a8e13af1f39e4e97f74c389bf0a429bd19152896c675c56f5101",
+    "src/applio_hip_cpp.cpython-312-x86_64-linux-gnu.so": "0e0f826a36d9bf95ceab45cf1cd76f53f5d9c78be6d730cf7bfa4d4820408b70",
+    "bench/bench_v7_padded.py": "1bebc67c26c05849a6ed2014225696ee4fab31cd801da1e4fdc7a40aee4b7f99",
+    "bench/bench_v7_gemm_layout.py": "edaf068a77a630a66472f4d81a579141bdea9693d10bbd39f0047a3bfc6193ff"
+  },
+  "timing": "Full allocating C++ call, transforms, GEMM, bias; paired AB/BA GPU events",
+  "precision": "FP16 GEMM output before bias; FP32 col2im and db reduction",
+  "cases": [
+    {
+      "family": "c2d",
+      "period": 2,
+      "input": [
+        8,
+        1024,
+        80,
+        2
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        80,
+        2
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "fwd",
+      "align": 128,
+      "align_aliases": [
+        128,
+        256
+      ],
+      "N": 1280,
+      "Npad": 1280,
+      "padding_fraction": 0.0,
+      "no_padding_control": true,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.0002934176976417992,
+          "candidate_fp32_nrmse": 0.0002934176976417992,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.39539317289988196,
+      "candidate_ms": 0.3951539993286133,
+      "speedup": 1.0006052667356906,
+      "saved_ms": 0.00023917357126868044,
+      "paired_speedup_median": 1.0002580197628956,
+      "baseline_range_ms": [
+        0.3946840763092041,
+        0.39553900559743244
+      ],
+      "candidate_range_ms": [
+        0.3944348494211833,
+        0.3959114948908488
+      ],
+      "pairs": [
+        {
+          "baseline": 0.3946840763092041,
+          "candidate": 0.3944348494211833,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.39472317695617676,
+          "baseline": 0.3952689965565999,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.39553900559743244,
+          "candidate": 0.3955848217010498,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.3959114948908488,
+          "baseline": 0.39551734924316406,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 2,
+      "input": [
+        8,
+        1024,
+        80,
+        2
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        80,
+        2
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "dx",
+      "align": 128,
+      "align_aliases": [
+        128,
+        256
+      ],
+      "N": 1280,
+      "Npad": 1280,
+      "padding_fraction": 0.0,
+      "no_padding_control": true,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.00029547170543840084,
+          "candidate_fp32_nrmse": 0.00029547170543840084,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.3440531690915426,
+      "candidate_ms": 0.34668107827504474,
+      "speedup": 0.9924198078632452,
+      "saved_ms": -0.0026279091835021418,
+      "paired_speedup_median": 1.0035039785366022,
+      "baseline_range_ms": [
+        0.33890724182128906,
+        0.3627965847651164
+      ],
+      "candidate_range_ms": [
+        0.3378331661224365,
+        0.3588898181915283
+      ],
+      "pairs": [
+        {
+          "baseline": 0.33890724182128906,
+          "candidate": 0.33857234319051105,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.3378331661224365,
+          "baseline": 0.3398665189743042,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.34823981920878094,
+          "candidate": 0.35478981335957843,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.3588898181915283,
+          "baseline": 0.3627965847651164,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 2,
+      "input": [
+        8,
+        1024,
+        80,
+        2
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        80,
+        2
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "dw",
+      "align": 128,
+      "align_aliases": [
+        128,
+        256
+      ],
+      "N": 1280,
+      "Npad": 1280,
+      "padding_fraction": 0.0,
+      "no_padding_control": true,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.0002078611626588398,
+          "candidate_fp32_nrmse": 0.0002078611626588398,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.3895666003227234,
+      "candidate_ms": 0.3845332066218058,
+      "speedup": 1.01308962038711,
+      "saved_ms": 0.005033393700917599,
+      "paired_speedup_median": 1.0117686129863301,
+      "baseline_range_ms": [
+        0.38675224781036377,
+        0.3900564908981323
+      ],
+      "candidate_range_ms": [
+        0.3828865687052409,
+        0.38896318276723224
+      ],
+      "pairs": [
+        {
+          "baseline": 0.38675224781036377,
+          "candidate": 0.3828865687052409,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.38896318276723224,
+          "baseline": 0.389669934908549,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.38946326573689777,
+          "candidate": 0.3841831684112549,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.38488324483235675,
+          "baseline": 0.3900564908981323,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 2,
+      "input": [
+        8,
+        1024,
+        80,
+        2
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        80,
+        2
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "bwd",
+      "align": 128,
+      "align_aliases": [
+        128,
+        256
+      ],
+      "N": 1280,
+      "Npad": 1280,
+      "padding_fraction": 0.0,
+      "no_padding_control": true,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.00029547170543840084,
+          "candidate_fp32_nrmse": 0.00029547170543840084,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        },
+        {
+          "baseline_fp32_nrmse": 0.0002078611626588398,
+          "candidate_fp32_nrmse": 0.0002078611626588398,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        },
+        {
+          "baseline_fp32_nrmse": 0.00021212145744504727,
+          "candidate_fp32_nrmse": 0.00021212145744504727,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.8342780272165934,
+      "candidate_ms": 0.8267200787862141,
+      "speedup": 1.009142088869398,
+      "saved_ms": 0.007557948430379269,
+      "paired_speedup_median": 1.0016274092069568,
+      "baseline_range_ms": [
+        0.7823863824208578,
+        0.846872886021932
+      ],
+      "candidate_range_ms": [
+        0.8047963778177897,
+        0.8416996796925863
+      ],
+      "pairs": [
+        {
+          "baseline": 0.7823863824208578,
+          "candidate": 0.8047963778177897,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.8161963621775309,
+          "baseline": 0.8337330023447672,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.8348230520884196,
+          "candidate": 0.8372437953948975,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.8416996796925863,
+          "baseline": 0.846872886021932,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 3,
+      "input": [
+        8,
+        1024,
+        53,
+        3
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        53,
+        3
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "fwd",
+      "align": 128,
+      "align_aliases": [
+        128,
+        256
+      ],
+      "N": 1272,
+      "Npad": 1280,
+      "padding_fraction": 0.006289308176100629,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.0002943972862764144,
+          "candidate_fp32_nrmse": 0.0002943972862764144,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.4697072505950928,
+      "candidate_ms": 0.4627447923024496,
+      "speedup": 1.015046000319097,
+      "saved_ms": 0.006962458292643192,
+      "paired_speedup_median": 1.0108152393944396,
+      "baseline_range_ms": [
+        0.45450981458028156,
+        0.47073642412821454
+      ],
+      "candidate_range_ms": [
+        0.4566930929819743,
+        0.46574974060058594
+      ],
+      "pairs": [
+        {
+          "baseline": 0.45450981458028156,
+          "candidate": 0.4566930929819743,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.4601263999938965,
+          "baseline": 0.46896807352701825,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.4704464276631673,
+          "candidate": 0.46574974060058594,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.4653631846110026,
+          "baseline": 0.47073642412821454,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 3,
+      "input": [
+        8,
+        1024,
+        53,
+        3
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        53,
+        3
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "dx",
+      "align": 128,
+      "align_aliases": [
+        128,
+        256
+      ],
+      "N": 1272,
+      "Npad": 1280,
+      "padding_fraction": 0.006289308176100629,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.00029541546357002963,
+          "candidate_fp32_nrmse": 0.00029541546357002963,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.40697145462036133,
+      "candidate_ms": 0.4024381637573242,
+      "speedup": 1.0112645650221452,
+      "saved_ms": 0.004533290863037109,
+      "paired_speedup_median": 1.0106500905311258,
+      "baseline_range_ms": [
+        0.4019996722539266,
+        0.4096098343531291
+      ],
+      "candidate_range_ms": [
+        0.3988798459370931,
+        0.40422650178273517
+      ],
+      "pairs": [
+        {
+          "baseline": 0.4019996722539266,
+          "candidate": 0.3988798459370931,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.40114649136861164,
+          "baseline": 0.4063798189163208,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.40756309032440186,
+          "candidate": 0.40422650178273517,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.4037298361460368,
+          "baseline": 0.4096098343531291,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 3,
+      "input": [
+        8,
+        1024,
+        53,
+        3
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        53,
+        3
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "dw",
+      "align": 128,
+      "align_aliases": [
+        128,
+        256
+      ],
+      "N": 1272,
+      "Npad": 1280,
+      "padding_fraction": 0.006289308176100629,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.00020789744180987768,
+          "candidate_fp32_nrmse": 0.00020789744353046435,
+          "candidate_baseline_nrmse": 9.124305016722914e-06,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.44387815395991004,
+      "candidate_ms": 0.45395650466283166,
+      "speedup": 0.9777988626676754,
+      "saved_ms": -0.010078350702921623,
+      "paired_speedup_median": 0.9710458032270207,
+      "baseline_range_ms": [
+        0.43459900220235187,
+        0.4453631639480591
+      ],
+      "candidate_range_ms": [
+        0.44617315133412677,
+        0.46004315217336017
+      ],
+      "pairs": [
+        {
+          "baseline": 0.43459900220235187,
+          "candidate": 0.45121649901072186,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.44617315133412677,
+          "baseline": 0.4429331620534261,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.4453631639480591,
+          "candidate": 0.46004315217336017,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.4566965103149414,
+          "baseline": 0.44482314586639404,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 3,
+      "input": [
+        8,
+        1024,
+        53,
+        3
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        53,
+        3
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "bwd",
+      "align": 128,
+      "align_aliases": [
+        128,
+        256
+      ],
+      "N": 1272,
+      "Npad": 1280,
+      "padding_fraction": 0.006289308176100629,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.00029541546357002963,
+          "candidate_fp32_nrmse": 0.00029541546357002963,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        },
+        {
+          "baseline_fp32_nrmse": 0.00020789744180987768,
+          "candidate_fp32_nrmse": 0.00020789744353046435,
+          "candidate_baseline_nrmse": 9.124305016722914e-06,
+          "finite": true
+        },
+        {
+          "baseline_fp32_nrmse": 0.00021569271456240276,
+          "candidate_fp32_nrmse": 0.00021569271456240276,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.8399479786554972,
+      "candidate_ms": 0.8534559806187947,
+      "speedup": 0.9841725850306848,
+      "saved_ms": -0.013508001963297489,
+      "paired_speedup_median": 0.9829026807855108,
+      "baseline_range_ms": [
+        0.8328855037689209,
+        0.8429463704427084
+      ],
+      "candidate_range_ms": [
+        0.8406963348388672,
+        0.856351375579834
+      ],
+      "pairs": [
+        {
+          "baseline": 0.8328855037689209,
+          "candidate": 0.8536756038665771,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.856351375579834,
+          "baseline": 0.8373963038126627,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.8429463704427084,
+          "candidate": 0.8532363573710123,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.8406963348388672,
+          "baseline": 0.8424996534983317,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 5,
+      "input": [
+        8,
+        1024,
+        32,
+        5
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        32,
+        5
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "fwd",
+      "align": 128,
+      "align_aliases": [
+        128,
+        256
+      ],
+      "N": 1280,
+      "Npad": 1280,
+      "padding_fraction": 0.0,
+      "no_padding_control": true,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.0002923053413403057,
+          "candidate_fp32_nrmse": 0.0002923053413403057,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.456028958161672,
+      "candidate_ms": 0.45527515808741253,
+      "speedup": 1.0016557021855226,
+      "saved_ms": 0.0007538000742594586,
+      "paired_speedup_median": 1.0003688321268607,
+      "baseline_range_ms": [
+        0.448563814163208,
+        0.4570564826329549
+      ],
+      "candidate_range_ms": [
+        0.4519006808598836,
+        0.45705898602803546
+      ],
+      "pairs": [
+        {
+          "baseline": 0.448563814163208,
+          "candidate": 0.4519006808598836,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.4546639124552409,
+          "baseline": 0.4550698200861613,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.4569880962371826,
+          "candidate": 0.45705898602803546,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.45588640371958417,
+          "baseline": 0.4570564826329549,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 5,
+      "input": [
+        8,
+        1024,
+        32,
+        5
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        32,
+        5
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "dx",
+      "align": 128,
+      "align_aliases": [
+        128,
+        256
+      ],
+      "N": 1280,
+      "Npad": 1280,
+      "padding_fraction": 0.0,
+      "no_padding_control": true,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.0002955905717201612,
+          "candidate_fp32_nrmse": 0.0002955905717201612,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.3953344225883484,
+      "candidate_ms": 0.39325404167175293,
+      "speedup": 1.0052901704652586,
+      "saved_ms": 0.002080380916595459,
+      "paired_speedup_median": 1.0011522165033375,
+      "baseline_range_ms": [
+        0.3868906497955322,
+        0.39613815148671466
+      ],
+      "candidate_range_ms": [
+        0.38914740085601807,
+        0.3963906764984131
+      ],
+      "pairs": [
+        {
+          "baseline": 0.3868906497955322,
+          "candidate": 0.38914740085601807,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.3918582598368327,
+          "baseline": 0.3948581616083781,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.39581068356831867,
+          "candidate": 0.39464982350667316,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.3963906764984131,
+          "baseline": 0.39613815148671466,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 5,
+      "input": [
+        8,
+        1024,
+        32,
+        5
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        32,
+        5
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "dw",
+      "align": 128,
+      "align_aliases": [
+        128,
+        256
+      ],
+      "N": 1280,
+      "Npad": 1280,
+      "padding_fraction": 0.0,
+      "no_padding_control": true,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.00020773005277334238,
+          "candidate_fp32_nrmse": 0.00020773005277334238,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.4461760918299357,
+      "candidate_ms": 0.4491864840189616,
+      "speedup": 0.9932981238391428,
+      "saved_ms": -0.0030103921890259344,
+      "paired_speedup_median": 0.9943863845263337,
+      "baseline_range_ms": [
+        0.4376773436864217,
+        0.45214982827504474
+      ],
+      "candidate_range_ms": [
+        0.4408181508382161,
+        0.4540931781133016
+      ],
+      "pairs": [
+        {
+          "baseline": 0.4376773436864217,
+          "candidate": 0.4408181508382161,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.4443606535593669,
+          "baseline": 0.44641900062561035,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.45214982827504474,
+          "candidate": 0.45401231447855633,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.4540931781133016,
+          "baseline": 0.44593318303426105,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 5,
+      "input": [
+        8,
+        1024,
+        32,
+        5
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        32,
+        5
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "bwd",
+      "align": 128,
+      "align_aliases": [
+        128,
+        256
+      ],
+      "N": 1280,
+      "Npad": 1280,
+      "padding_fraction": 0.0,
+      "no_padding_control": true,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.0002955905717201612,
+          "candidate_fp32_nrmse": 0.0002955905717201612,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        },
+        {
+          "baseline_fp32_nrmse": 0.00020773005277334238,
+          "candidate_fp32_nrmse": 0.00020773005277334238,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        },
+        {
+          "baseline_fp32_nrmse": 0.00021079850723197156,
+          "candidate_fp32_nrmse": 0.00021079850723197156,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.843942920366923,
+      "candidate_ms": 0.8453995784123738,
+      "speedup": 0.9982769591059102,
+      "saved_ms": -0.0014566580454508093,
+      "paired_speedup_median": 0.999320607501005,
+      "baseline_range_ms": [
+        0.8407014211018881,
+        0.8509987195332845
+      ],
+      "candidate_range_ms": [
+        0.8414513270060221,
+        0.8476162751515707
+      ],
+      "pairs": [
+        {
+          "baseline": 0.8407014211018881,
+          "candidate": 0.8414513270060221,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.8441962401072184,
+          "baseline": 0.841678778330485,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.846207062403361,
+          "candidate": 0.8466029167175293,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.8476162751515707,
+          "baseline": 0.8509987195332845,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 7,
+      "input": [
+        8,
+        1024,
+        23,
+        7
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        23,
+        7
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "fwd",
+      "align": 128,
+      "align_aliases": [
+        128
+      ],
+      "N": 1288,
+      "Npad": 1408,
+      "padding_fraction": 0.09316770186335403,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.0002931654994054589,
+          "candidate_fp32_nrmse": 0.0002931654994054589,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.6165872017542521,
+      "candidate_ms": 0.6116630434989929,
+      "speedup": 1.0080504426539991,
+      "saved_ms": 0.004924158255259159,
+      "paired_speedup_median": 1.007317912533475,
+      "baseline_range_ms": [
+        0.6143529017766317,
+        0.6174272298812866
+      ],
+      "candidate_range_ms": [
+        0.610312263170878,
+        0.6141564051310221
+      ],
+      "pairs": [
+        {
+          "baseline": 0.6143529017766317,
+          "candidate": 0.610312263170878,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.6108364264170328,
+          "baseline": 0.6157755057017008,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.6174272298812866,
+          "candidate": 0.6141564051310221,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.612489660580953,
+          "baseline": 0.6173988978068033,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 7,
+      "input": [
+        8,
+        1024,
+        23,
+        7
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        23,
+        7
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "fwd",
+      "align": 256,
+      "align_aliases": [
+        256
+      ],
+      "N": 1288,
+      "Npad": 1536,
+      "padding_fraction": 0.19254658385093168,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.0002931654994054589,
+          "candidate_fp32_nrmse": 0.00029318790489581305,
+          "candidate_baseline_nrmse": 2.0240326345467146e-05,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.6095380584398906,
+      "candidate_ms": 0.7019201119740803,
+      "speedup": 0.8683866554637188,
+      "saved_ms": -0.09238205353418971,
+      "paired_speedup_median": 0.8692477233676129,
+      "baseline_range_ms": [
+        0.6074280738830566,
+        0.6171264251073202
+      ],
+      "candidate_range_ms": [
+        0.6971964041392008,
+        0.7098938624064127
+      ],
+      "pairs": [
+        {
+          "baseline": 0.6110146840413412,
+          "candidate": 0.7049829959869385,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.6971964041392008,
+          "baseline": 0.6080614328384399,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.6171264251073202,
+          "candidate": 0.7098938624064127,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.6988572279612223,
+          "baseline": 0.6074280738830566,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 7,
+      "input": [
+        8,
+        1024,
+        23,
+        7
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        23,
+        7
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "dx",
+      "align": 128,
+      "align_aliases": [
+        128
+      ],
+      "N": 1288,
+      "Npad": 1408,
+      "padding_fraction": 0.09316770186335403,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.0002953462178684491,
+          "candidate_fp32_nrmse": 0.0002953462178684491,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.44481144348780316,
+      "candidate_ms": 0.4407798449198405,
+      "speedup": 1.0091465129688402,
+      "saved_ms": 0.0040315985679626465,
+      "paired_speedup_median": 1.0073705044265666,
+      "baseline_range_ms": [
+        0.43039393424987793,
+        0.4470231533050537
+      ],
+      "candidate_range_ms": [
+        0.43391231695810956,
+        0.4432830810546875
+      ],
+      "pairs": [
+        {
+          "baseline": 0.43039393424987793,
+          "candidate": 0.43391231695810956,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.43937067190806073,
+          "baseline": 0.4446463982264201,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.4470231533050537,
+          "candidate": 0.4432830810546875,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.4421890179316203,
+          "baseline": 0.4449764887491862,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 7,
+      "input": [
+        8,
+        1024,
+        23,
+        7
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        23,
+        7
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "dx",
+      "align": 256,
+      "align_aliases": [
+        256
+      ],
+      "N": 1288,
+      "Npad": 1536,
+      "padding_fraction": 0.19254658385093168,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.0002953462178684491,
+          "candidate_fp32_nrmse": 0.0002953462178684491,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.44100815057754517,
+      "candidate_ms": 0.47522477308909095,
+      "speedup": 0.9279990765440775,
+      "saved_ms": -0.03421662251154578,
+      "paired_speedup_median": 0.925542930085155,
+      "baseline_range_ms": [
+        0.43736465771993,
+        0.44235483805338544
+      ],
+      "candidate_range_ms": [
+        0.47427316506703693,
+        0.478516419728597
+      ],
+      "pairs": [
+        {
+          "baseline": 0.43736465771993,
+          "candidate": 0.47427316506703693,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.4744630654652913,
+          "baseline": 0.43996981779734295,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.4420464833577474,
+          "candidate": 0.478516419728597,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.4759864807128906,
+          "baseline": 0.44235483805338544,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 7,
+      "input": [
+        8,
+        1024,
+        23,
+        7
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        23,
+        7
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "dw",
+      "align": 128,
+      "align_aliases": [
+        128
+      ],
+      "N": 1288,
+      "Npad": 1408,
+      "padding_fraction": 0.09316770186335403,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.00020785442796225544,
+          "candidate_fp32_nrmse": 0.00020785443797265973,
+          "candidate_baseline_nrmse": 7.915302748117442e-06,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.4492664535840353,
+      "candidate_ms": 0.4826697905858358,
+      "speedup": 0.9307946392061174,
+      "saved_ms": -0.03340333700180054,
+      "paired_speedup_median": 0.9277770578356068,
+      "baseline_range_ms": [
+        0.43582900365193683,
+        0.45069317022959393
+      ],
+      "candidate_range_ms": [
+        0.47618651390075684,
+        0.4854830900828044
+      ],
+      "pairs": [
+        {
+          "baseline": 0.43582900365193683,
+          "candidate": 0.47618651390075684,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.48021650314331055,
+          "baseline": 0.44871973991394043,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.44981316725413006,
+          "candidate": 0.485123078028361,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.4854830900828044,
+          "baseline": 0.45069317022959393,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 7,
+      "input": [
+        8,
+        1024,
+        23,
+        7
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        23,
+        7
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "dw",
+      "align": 256,
+      "align_aliases": [
+        256
+      ],
+      "N": 1288,
+      "Npad": 1536,
+      "padding_fraction": 0.19254658385093168,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.00020785442796225544,
+          "candidate_fp32_nrmse": 0.00020785443797265973,
+          "candidate_baseline_nrmse": 7.915302748117442e-06,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.42774812380472815,
+      "candidate_ms": 0.6658563415209453,
+      "speedup": 0.6424030186866859,
+      "saved_ms": -0.23810821771621715,
+      "paired_speedup_median": 0.642406235515248,
+      "baseline_range_ms": [
+        0.4251898129781087,
+        0.4381864070892334
+      ],
+      "candidate_range_ms": [
+        0.6464397509892782,
+        0.6854963302612305
+      ],
+      "pairs": [
+        {
+          "baseline": 0.42935975392659503,
+          "candidate": 0.665163000424703,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.6464397509892782,
+          "baseline": 0.4251898129781087,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.4381864070892334,
+          "candidate": 0.6854963302612305,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.6665496826171875,
+          "baseline": 0.42613649368286133,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 7,
+      "input": [
+        8,
+        1024,
+        23,
+        7
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        23,
+        7
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "bwd",
+      "align": 128,
+      "align_aliases": [
+        128
+      ],
+      "N": 1288,
+      "Npad": 1408,
+      "padding_fraction": 0.09316770186335403,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.0002953462178684491,
+          "candidate_fp32_nrmse": 0.0002953462178684491,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        },
+        {
+          "baseline_fp32_nrmse": 0.00020785442796225544,
+          "candidate_fp32_nrmse": 0.00020785443797265973,
+          "candidate_baseline_nrmse": 7.915302748117442e-06,
+          "finite": true
+        },
+        {
+          "baseline_fp32_nrmse": 0.00020036761778436513,
+          "candidate_fp32_nrmse": 0.00020036761778436513,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.8910300334294637,
+      "candidate_ms": 0.9187700351079304,
+      "speedup": 0.9698074593005115,
+      "saved_ms": -0.027740001678466686,
+      "paired_speedup_median": 0.9711680924638129,
+      "baseline_range_ms": [
+        0.8852404753367106,
+        0.8939996560414633
+      ],
+      "candidate_range_ms": [
+        0.916119654973348,
+        0.9198329448699951
+      ],
+      "pairs": [
+        {
+          "baseline": 0.8852404753367106,
+          "candidate": 0.9198329448699951,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.9186971187591553,
+          "baseline": 0.8939996560414633,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.8933404286702474,
+          "candidate": 0.9188429514567057,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.916119654973348,
+          "baseline": 0.88871963818868,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 7,
+      "input": [
+        8,
+        1024,
+        23,
+        7
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        23,
+        7
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "bwd",
+      "align": 256,
+      "align_aliases": [
+        256
+      ],
+      "N": 1288,
+      "Npad": 1536,
+      "padding_fraction": 0.19254658385093168,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.0002953462178684491,
+          "candidate_fp32_nrmse": 0.0002953462178684491,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        },
+        {
+          "baseline_fp32_nrmse": 0.00020785442796225544,
+          "candidate_fp32_nrmse": 0.00020785443797265973,
+          "candidate_baseline_nrmse": 7.915302748117442e-06,
+          "finite": true
+        },
+        {
+          "baseline_fp32_nrmse": 0.00020036761778436513,
+          "candidate_fp32_nrmse": 0.00020036761778436513,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.867088794708252,
+      "candidate_ms": 1.1339145104090373,
+      "speedup": 0.7646862146560474,
+      "saved_ms": -0.2668257157007854,
+      "paired_speedup_median": 0.7661535240570094,
+      "baseline_range_ms": [
+        0.8637363115946451,
+        0.8855795860290527
+      ],
+      "candidate_range_ms": [
+        1.122536261876424,
+        1.1552127997080486
+      ],
+      "pairs": [
+        {
+          "baseline": 0.8694446086883545,
+          "candidate": 1.1398128668467205,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 1.122536261876424,
+          "baseline": 0.8647329807281494,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.8855795860290527,
+          "candidate": 1.1552127997080486,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 1.1280161539713542,
+          "baseline": 0.8637363115946451,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 11,
+      "input": [
+        8,
+        1024,
+        15,
+        11
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        15,
+        11
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "fwd",
+      "align": 128,
+      "align_aliases": [
+        128
+      ],
+      "N": 1320,
+      "Npad": 1408,
+      "padding_fraction": 0.06666666666666667,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.0002938222797348143,
+          "candidate_fp32_nrmse": 0.0002938222797348143,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.6178030769030253,
+      "candidate_ms": 0.6134817997614543,
+      "speedup": 1.007043855487239,
+      "saved_ms": 0.004321277141570934,
+      "paired_speedup_median": 1.0060962552497452,
+      "baseline_range_ms": [
+        0.6162496010462443,
+        0.6186829805374146
+      ],
+      "candidate_range_ms": [
+        0.6128363211949667,
+        0.615363081296285
+      ],
+      "pairs": [
+        {
+          "baseline": 0.6162496010462443,
+          "candidate": 0.6129139264424642,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.6128363211949667,
+          "baseline": 0.616973082224528,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.6186829805374146,
+          "candidate": 0.615363081296285,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.6140496730804443,
+          "baseline": 0.6186330715815226,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 11,
+      "input": [
+        8,
+        1024,
+        15,
+        11
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        15,
+        11
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "fwd",
+      "align": 256,
+      "align_aliases": [
+        256
+      ],
+      "N": 1320,
+      "Npad": 1536,
+      "padding_fraction": 0.16363636363636364,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.0002938222797348143,
+          "candidate_fp32_nrmse": 0.0002938377722120112,
+          "candidate_baseline_nrmse": 2.0402730620624312e-05,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.611648420492808,
+      "candidate_ms": 0.7037784258524578,
+      "speedup": 0.8690923137519362,
+      "saved_ms": -0.09213000535964977,
+      "paired_speedup_median": 0.8689628745770849,
+      "baseline_range_ms": [
+        0.6084639231363932,
+        0.617584745089213
+      ],
+      "candidate_range_ms": [
+        0.6998929977416992,
+        0.711045503616333
+      ],
+      "pairs": [
+        {
+          "baseline": 0.6132495800654093,
+          "candidate": 0.7073588371276855,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.7001980145772299,
+          "baseline": 0.6100472609202067,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.617584745089213,
+          "candidate": 0.711045503616333,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.6998929977416992,
+          "baseline": 0.6084639231363932,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 11,
+      "input": [
+        8,
+        1024,
+        15,
+        11
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        15,
+        11
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "dx",
+      "align": 128,
+      "align_aliases": [
+        128
+      ],
+      "N": 1320,
+      "Npad": 1408,
+      "padding_fraction": 0.06666666666666667,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.0002963217177464614,
+          "candidate_fp32_nrmse": 0.0002963217177464614,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.44628727436065674,
+      "candidate_ms": 0.44163062175114953,
+      "speedup": 1.0105442249249899,
+      "saved_ms": 0.004656652609507206,
+      "paired_speedup_median": 1.00766864171433,
+      "baseline_range_ms": [
+        0.43092183272043866,
+        0.44816609223683673
+      ],
+      "candidate_range_ms": [
+        0.4351727565129598,
+        0.4446860949198405
+      ],
+      "pairs": [
+        {
+          "baseline": 0.43092183272043866,
+          "candidate": 0.4351727565129598,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.4401668310165405,
+          "baseline": 0.4461518128712972,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.44816609223683673,
+          "candidate": 0.4446860949198405,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.4430944124857585,
+          "baseline": 0.4464227358500163,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 11,
+      "input": [
+        8,
+        1024,
+        15,
+        11
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        15,
+        11
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "dx",
+      "align": 256,
+      "align_aliases": [
+        256
+      ],
+      "N": 1320,
+      "Npad": 1536,
+      "padding_fraction": 0.16363636363636364,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.0002963217177464614,
+          "candidate_fp32_nrmse": 0.0002963217177464614,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.44303433100382483,
+      "candidate_ms": 0.47863107919692993,
+      "speedup": 0.9256280050747414,
+      "saved_ms": -0.0355967481931051,
+      "paired_speedup_median": 0.9238083828915662,
+      "baseline_range_ms": [
+        0.4347413380940755,
+        0.44491899013519287
+      ],
+      "candidate_range_ms": [
+        0.4756480852762858,
+        0.48141976197560626
+      ],
+      "pairs": [
+        {
+          "baseline": 0.4347413380940755,
+          "candidate": 0.4756480852762858,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.47683648268381756,
+          "baseline": 0.4424264033635457,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.44491899013519287,
+          "candidate": 0.48141976197560626,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.4804256757100423,
+          "baseline": 0.443642258644104,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 11,
+      "input": [
+        8,
+        1024,
+        15,
+        11
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        15,
+        11
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "dw",
+      "align": 128,
+      "align_aliases": [
+        128
+      ],
+      "N": 1320,
+      "Npad": 1408,
+      "padding_fraction": 0.06666666666666667,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.00020776217184539515,
+          "candidate_fp32_nrmse": 0.00020776217174123067,
+          "candidate_baseline_nrmse": 7.655452173030923e-06,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.46091600259145105,
+      "candidate_ms": 0.483934740225474,
+      "speedup": 0.9524342112258812,
+      "saved_ms": -0.023018737634022957,
+      "paired_speedup_median": 0.9479789739270794,
+      "baseline_range_ms": [
+        0.4456856648127238,
+        0.4625839789708455
+      ],
+      "candidate_range_ms": [
+        0.47732651233673096,
+        0.4894014199574788
+      ],
+      "pairs": [
+        {
+          "baseline": 0.4456856648127238,
+          "candidate": 0.47732651233673096,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.48268306255340576,
+          "baseline": 0.46053890387217206,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.4625839789708455,
+          "candidate": 0.4894014199574788,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.4851864178975423,
+          "baseline": 0.46129310131073,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 11,
+      "input": [
+        8,
+        1024,
+        15,
+        11
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        15,
+        11
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "dw",
+      "align": 256,
+      "align_aliases": [
+        256
+      ],
+      "N": 1320,
+      "Npad": 1536,
+      "padding_fraction": 0.16363636363636364,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.00020776217184539515,
+          "candidate_fp32_nrmse": 0.00020776217174123067,
+          "candidate_baseline_nrmse": 7.655452173030923e-06,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.43796559174855554,
+      "candidate_ms": 0.6683680216471354,
+      "speedup": 0.6552761017339326,
+      "saved_ms": -0.23040242989857984,
+      "paired_speedup_median": 0.657545339832083,
+      "baseline_range_ms": [
+        0.43517641226450604,
+        0.4492131471633911
+      ],
+      "candidate_range_ms": [
+        0.6603730916976929,
+        0.6795196533203125
+      ],
+      "pairs": [
+        {
+          "baseline": 0.43845808506011963,
+          "candidate": 0.6699630419413248,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.6603730916976929,
+          "baseline": 0.43517641226450604,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.4492131471633911,
+          "candidate": 0.6795196533203125,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.6667730013529459,
+          "baseline": 0.4374730984369914,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 11,
+      "input": [
+        8,
+        1024,
+        15,
+        11
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        15,
+        11
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "bwd",
+      "align": 128,
+      "align_aliases": [
+        128
+      ],
+      "N": 1320,
+      "Npad": 1408,
+      "padding_fraction": 0.06666666666666667,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.0002963217177464614,
+          "candidate_fp32_nrmse": 0.0002963217177464614,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        },
+        {
+          "baseline_fp32_nrmse": 0.00020776217184539515,
+          "candidate_fp32_nrmse": 0.00020776217174123067,
+          "candidate_baseline_nrmse": 7.655452173030923e-06,
+          "finite": true
+        },
+        {
+          "baseline_fp32_nrmse": 0.00020449787256052862,
+          "candidate_fp32_nrmse": 0.00020449787256052862,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.9030996163686117,
+      "candidate_ms": 0.9200712839762369,
+      "speedup": 0.9815539644555806,
+      "saved_ms": -0.01697166760762525,
+      "paired_speedup_median": 0.9831339207413693,
+      "baseline_range_ms": [
+        0.8945945898691813,
+        0.9060312112172445
+      ],
+      "candidate_range_ms": [
+        0.9171145757039388,
+        0.9201462268829346
+      ],
+      "pairs": [
+        {
+          "baseline": 0.8945945898691813,
+          "candidate": 0.9201462268829346,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.9200729529062907,
+          "baseline": 0.9060312112172445,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.9049053986867269,
+          "candidate": 0.9200696150461832,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.9171145757039388,
+          "baseline": 0.9012938340504965,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 11,
+      "input": [
+        8,
+        1024,
+        15,
+        11
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        15,
+        11
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "bwd",
+      "align": 256,
+      "align_aliases": [
+        256
+      ],
+      "N": 1320,
+      "Npad": 1536,
+      "padding_fraction": 0.16363636363636364,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.0002963217177464614,
+          "candidate_fp32_nrmse": 0.0002963217177464614,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        },
+        {
+          "baseline_fp32_nrmse": 0.00020776217184539515,
+          "candidate_fp32_nrmse": 0.00020776217174123067,
+          "candidate_baseline_nrmse": 7.655452173030923e-06,
+          "finite": true
+        },
+        {
+          "baseline_fp32_nrmse": 0.00020449787256052862,
+          "candidate_fp32_nrmse": 0.00020449787256052862,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.8792516787846882,
+      "candidate_ms": 1.1407144864400227,
+      "speedup": 0.7707903154002053,
+      "saved_ms": -0.2614628076553345,
+      "paired_speedup_median": 0.7783826982001272,
+      "baseline_range_ms": [
+        0.8765338261922201,
+        0.8992087841033936
+      ],
+      "candidate_range_ms": [
+        1.122662862141927,
+        1.1602928638458252
+      ],
+      "pairs": [
+        {
+          "baseline": 0.8818778991699219,
+          "candidate": 1.1602928638458252,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 1.1266995271046956,
+          "baseline": 0.8766254583994547,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.8992087841033936,
+          "candidate": 1.1547294457753499,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 1.122662862141927,
+          "baseline": 0.8765338261922201,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 17,
+      "input": [
+        8,
+        1024,
+        10,
+        17
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        10,
+        17
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "fwd",
+      "align": 128,
+      "align_aliases": [
+        128
+      ],
+      "N": 1360,
+      "Npad": 1408,
+      "padding_fraction": 0.03529411764705882,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.00029349561624000787,
+          "candidate_fp32_nrmse": 0.00029349561624000787,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.619682212670644,
+      "candidate_ms": 0.6154446999231975,
+      "speedup": 1.0068852859533526,
+      "saved_ms": 0.004237512747446548,
+      "paired_speedup_median": 1.0060480204083488,
+      "baseline_range_ms": [
+        0.6179279088973999,
+        0.6206455628077189
+      ],
+      "candidate_range_ms": [
+        0.6139264106750488,
+        0.6167589028676351
+      ],
+      "pairs": [
+        {
+          "baseline": 0.6179279088973999,
+          "candidate": 0.6143680810928345,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.6139264106750488,
+          "baseline": 0.6193130016326904,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.6206455628077189,
+          "candidate": 0.6167589028676351,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.6165213187535604,
+          "baseline": 0.6200514237085978,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 17,
+      "input": [
+        8,
+        1024,
+        10,
+        17
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        10,
+        17
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "fwd",
+      "align": 256,
+      "align_aliases": [
+        256
+      ],
+      "N": 1360,
+      "Npad": 1536,
+      "padding_fraction": 0.12941176470588237,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.00029349561624000787,
+          "candidate_fp32_nrmse": 0.0002935268708169435,
+          "candidate_baseline_nrmse": 2.0685031960997043e-05,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.6117433706919353,
+      "candidate_ms": 0.7047622203826904,
+      "speedup": 0.8680138534664283,
+      "saved_ms": -0.09301884969075513,
+      "paired_speedup_median": 0.8696116224811471,
+      "baseline_range_ms": [
+        0.6100764274597168,
+        0.6178147395451864
+      ],
+      "candidate_range_ms": [
+        0.7007030646006266,
+        0.7108112970987955
+      ],
+      "pairs": [
+        {
+          "baseline": 0.6128795941670736,
+          "candidate": 0.7083313465118408,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.7007030646006266,
+          "baseline": 0.6106071472167969,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.6178147395451864,
+          "candidate": 0.7108112970987955,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.70119309425354,
+          "baseline": 0.6100764274597168,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 17,
+      "input": [
+        8,
+        1024,
+        10,
+        17
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        10,
+        17
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "dx",
+      "align": 128,
+      "align_aliases": [
+        128
+      ],
+      "N": 1360,
+      "Npad": 1408,
+      "padding_fraction": 0.03529411764705882,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.0002961330219920018,
+          "candidate_fp32_nrmse": 0.0002961330219920018,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.44736484686533606,
+      "candidate_ms": 0.442573090394338,
+      "speedup": 1.010827039815567,
+      "saved_ms": 0.004791756470998054,
+      "paired_speedup_median": 1.004594887783935,
+      "baseline_range_ms": [
+        0.4312090078989665,
+        0.44810640811920166
+      ],
+      "candidate_range_ms": [
+        0.4353606700897217,
+        0.4461548328399658
+      ],
+      "pairs": [
+        {
+          "baseline": 0.4312090078989665,
+          "candidate": 0.4353606700897217,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.4400430917739868,
+          "baseline": 0.4474831819534302,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.44810640811920166,
+          "candidate": 0.4461548328399658,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.44510308901468915,
+          "baseline": 0.447246511777242,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 17,
+      "input": [
+        8,
+        1024,
+        10,
+        17
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        10,
+        17
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "dx",
+      "align": 256,
+      "align_aliases": [
+        256
+      ],
+      "N": 1360,
+      "Npad": 1536,
+      "padding_fraction": 0.12941176470588237,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.0002961330219920018,
+          "candidate_fp32_nrmse": 0.0002961330219920018,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.44242483377456665,
+      "candidate_ms": 0.47762312491734826,
+      "speedup": 0.9263053036871433,
+      "saved_ms": -0.03519829114278161,
+      "paired_speedup_median": 0.9241543955732736,
+      "baseline_range_ms": [
+        0.4341338475545247,
+        0.4438897371292114
+      ],
+      "candidate_range_ms": [
+        0.47354066371917725,
+        0.48009808858235675
+      ],
+      "pairs": [
+        {
+          "baseline": 0.4341338475545247,
+          "candidate": 0.47354066371917725,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.47530309359232586,
+          "baseline": 0.44151318073272705,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.4438897371292114,
+          "candidate": 0.4799431562423706,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.48009808858235675,
+          "baseline": 0.44333648681640625,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 17,
+      "input": [
+        8,
+        1024,
+        10,
+        17
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        10,
+        17
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "dw",
+      "align": 128,
+      "align_aliases": [
+        128
+      ],
+      "N": 1360,
+      "Npad": 1408,
+      "padding_fraction": 0.03529411764705882,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.00020772908123392047,
+          "candidate_fp32_nrmse": 0.00020772908123392047,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.4688914616902669,
+      "candidate_ms": 0.485246459643046,
+      "speedup": 0.9662954821662995,
+      "saved_ms": -0.016354997952779116,
+      "paired_speedup_median": 0.9628569751389027,
+      "baseline_range_ms": [
+        0.4535931746164958,
+        0.47070900599161786
+      ],
+      "candidate_range_ms": [
+        0.47853314876556396,
+        0.4887130657831828
+      ],
+      "pairs": [
+        {
+          "baseline": 0.4535931746164958,
+          "candidate": 0.47853314876556396,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.4833930730819702,
+          "baseline": 0.4689231713612874,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.4688597520192464,
+          "candidate": 0.4870998462041219,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.4887130657831828,
+          "baseline": 0.47070900599161786,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 17,
+      "input": [
+        8,
+        1024,
+        10,
+        17
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        10,
+        17
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "dw",
+      "align": 256,
+      "align_aliases": [
+        256
+      ],
+      "N": 1360,
+      "Npad": 1536,
+      "padding_fraction": 0.12941176470588237,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.00020772908123392047,
+          "candidate_fp32_nrmse": 0.00020772908123392047,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.4458148280779521,
+      "candidate_ms": 0.6761897404988607,
+      "speedup": 0.6593043363081065,
+      "saved_ms": -0.23037491242090863,
+      "paired_speedup_median": 0.6649519110525448,
+      "baseline_range_ms": [
+        0.4430564244588216,
+        0.45639316240946454
+      ],
+      "candidate_range_ms": [
+        0.6654196580251058,
+        0.6839196681976318
+      ],
+      "pairs": [
+        {
+          "baseline": 0.44630316893259686,
+          "candidate": 0.6735797723134359,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.6787997086842855,
+          "baseline": 0.4430564244588216,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.45639316240946454,
+          "candidate": 0.6839196681976318,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.6654196580251058,
+          "baseline": 0.4453264872233073,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 17,
+      "input": [
+        8,
+        1024,
+        10,
+        17
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        10,
+        17
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "bwd",
+      "align": 128,
+      "align_aliases": [
+        128
+      ],
+      "N": 1360,
+      "Npad": 1408,
+      "padding_fraction": 0.03529411764705882,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.0002961330219920018,
+          "candidate_fp32_nrmse": 0.0002961330219920018,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        },
+        {
+          "baseline_fp32_nrmse": 0.00020772908123392047,
+          "candidate_fp32_nrmse": 0.00020772908123392047,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        },
+        {
+          "baseline_fp32_nrmse": 0.0002039260459230553,
+          "candidate_fp32_nrmse": 0.0002039260459230553,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.9103562434514363,
+      "candidate_ms": 0.9210625092188518,
+      "speedup": 0.9883761789669461,
+      "saved_ms": -0.010706265767415513,
+      "paired_speedup_median": 0.9873365816326276,
+      "baseline_range_ms": [
+        0.9070644378662109,
+        0.9127570788065592
+      ],
+      "candidate_range_ms": [
+        0.9201262791951498,
+        0.9244319597880045
+      ],
+      "pairs": [
+        {
+          "baseline": 0.9070644378662109,
+          "candidate": 0.920522928237915,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.9244319597880045,
+          "baseline": 0.9127570788065592,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.9122695922851562,
+          "candidate": 0.9216020901997884,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.9201262791951498,
+          "baseline": 0.9084428946177164,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 17,
+      "input": [
+        8,
+        1024,
+        10,
+        17
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        10,
+        17
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "bwd",
+      "align": 256,
+      "align_aliases": [
+        256
+      ],
+      "N": 1360,
+      "Npad": 1536,
+      "padding_fraction": 0.12941176470588237,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.0002961330219920018,
+          "candidate_fp32_nrmse": 0.0002961330219920018,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        },
+        {
+          "baseline_fp32_nrmse": 0.00020772908123392047,
+          "candidate_fp32_nrmse": 0.00020772908123392047,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        },
+        {
+          "baseline_fp32_nrmse": 0.0002039260459230553,
+          "candidate_fp32_nrmse": 0.0002039260459230553,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.8872004350026449,
+      "candidate_ms": 1.1383203268051147,
+      "speedup": 0.7793943533387657,
+      "saved_ms": -0.25111989180246985,
+      "paired_speedup_median": 0.781396528355677,
+      "baseline_range_ms": [
+        0.8838546276092529,
+        0.9040803909301758
+      ],
+      "candidate_range_ms": [
+        1.1218819618225098,
+        1.1522461573282878
+      ],
+      "pairs": [
+        {
+          "baseline": 0.8872021039326986,
+          "candidate": 1.1408270200093586,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 1.1218819618225098,
+          "baseline": 0.8871987660725912,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.9040803909301758,
+          "candidate": 1.1522461573282878,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 1.1358136336008708,
+          "baseline": 0.8838546276092529,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 23,
+      "input": [
+        8,
+        1024,
+        7,
+        23
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        7,
+        23
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "fwd",
+      "align": 128,
+      "align_aliases": [
+        128
+      ],
+      "N": 1288,
+      "Npad": 1408,
+      "padding_fraction": 0.09316770186335403,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.00029394593848075144,
+          "candidate_fp32_nrmse": 0.00029394593848075144,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.6170097192128499,
+      "candidate_ms": 0.6140201290448506,
+      "speedup": 1.0048688797428347,
+      "saved_ms": 0.0029895901679992676,
+      "paired_speedup_median": 1.00516750171862,
+      "baseline_range_ms": [
+        0.6133364041646322,
+        0.6187564134597778
+      ],
+      "candidate_range_ms": [
+        0.6130014260609945,
+        0.6150630712509155
+      ],
+      "pairs": [
+        {
+          "baseline": 0.6133364041646322,
+          "candidate": 0.6139596700668335,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.6130014260609945,
+          "baseline": 0.6172797679901123,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.6187564134597778,
+          "candidate": 0.6150630712509155,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.6140805880228678,
+          "baseline": 0.6167396704355875,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 23,
+      "input": [
+        8,
+        1024,
+        7,
+        23
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        7,
+        23
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "fwd",
+      "align": 256,
+      "align_aliases": [
+        256
+      ],
+      "N": 1288,
+      "Npad": 1536,
+      "padding_fraction": 0.19254658385093168,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.00029394593848075144,
+          "candidate_fp32_nrmse": 0.00029391929261911125,
+          "candidate_baseline_nrmse": 2.056569712845483e-05,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.6091284950574238,
+      "candidate_ms": 0.7025580008824666,
+      "speedup": 0.8670152418623258,
+      "saved_ms": -0.09342950582504272,
+      "paired_speedup_median": 0.8701302145927201,
+      "baseline_range_ms": [
+        0.6084305842717489,
+        0.6170405944188436
+      ],
+      "candidate_range_ms": [
+        0.6980529626210531,
+        0.7100463708241781
+      ],
+      "pairs": [
+        {
+          "baseline": 0.6096280813217163,
+          "candidate": 0.70654296875,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.6980529626210531,
+          "baseline": 0.6084305842717489,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.6170405944188436,
+          "candidate": 0.7100463708241781,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.6985730330149332,
+          "baseline": 0.6086289087931315,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 23,
+      "input": [
+        8,
+        1024,
+        7,
+        23
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        7,
+        23
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "dx",
+      "align": 128,
+      "align_aliases": [
+        128
+      ],
+      "N": 1288,
+      "Npad": 1408,
+      "padding_fraction": 0.09316770186335403,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.00029672648828811885,
+          "candidate_fp32_nrmse": 0.00029672648828811885,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.445078174273173,
+      "candidate_ms": 0.439858078956604,
+      "speedup": 1.0118676808868707,
+      "saved_ms": 0.005220095316568973,
+      "paired_speedup_median": 1.008696171679067,
+      "baseline_range_ms": [
+        0.4279806613922119,
+        0.44644983609517414
+      ],
+      "candidate_range_ms": [
+        0.43236982822418213,
+        0.44242648283640545
+      ],
+      "pairs": [
+        {
+          "baseline": 0.4279806613922119,
+          "candidate": 0.43236982822418213,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.4374564091364543,
+          "baseline": 0.4442265033721924,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.44644983609517414,
+          "candidate": 0.44242648283640545,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.4422597487767537,
+          "baseline": 0.4459298451741536,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 23,
+      "input": [
+        8,
+        1024,
+        7,
+        23
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        7,
+        23
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "dx",
+      "align": 256,
+      "align_aliases": [
+        256
+      ],
+      "N": 1288,
+      "Npad": 1536,
+      "padding_fraction": 0.19254658385093168,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.00029672648828811885,
+          "candidate_fp32_nrmse": 0.00029672648828811885,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.4398352106412252,
+      "candidate_ms": 0.47316646575927734,
+      "speedup": 0.9295570216190905,
+      "saved_ms": -0.03333125511805213,
+      "paired_speedup_median": 0.9247225428336407,
+      "baseline_range_ms": [
+        0.4305764039357503,
+        0.44042058785756427
+      ],
+      "candidate_range_ms": [
+        0.47030317783355713,
+        0.47753647963205975
+      ],
+      "pairs": [
+        {
+          "baseline": 0.4305764039357503,
+          "candidate": 0.47030317783355713,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.4717530806859334,
+          "baseline": 0.4396573305130005,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.4400130907694499,
+          "candidate": 0.47753647963205975,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.4745798508326213,
+          "baseline": 0.44042058785756427,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 23,
+      "input": [
+        8,
+        1024,
+        7,
+        23
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        7,
+        23
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "dw",
+      "align": 128,
+      "align_aliases": [
+        128
+      ],
+      "N": 1288,
+      "Npad": 1408,
+      "padding_fraction": 0.09316770186335403,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.00020769404789265422,
+          "candidate_fp32_nrmse": 0.00020769405768358525,
+          "candidate_baseline_nrmse": 7.165033717199224e-06,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.45092813173929847,
+      "candidate_ms": 0.4845014611879984,
+      "speedup": 0.93070541135959,
+      "saved_ms": -0.03357332944869995,
+      "paired_speedup_median": 0.927608974471972,
+      "baseline_range_ms": [
+        0.4333498477935791,
+        0.45245317618052167
+      ],
+      "candidate_range_ms": [
+        0.4767264127731323,
+        0.48775307337443036
+      ],
+      "pairs": [
+        {
+          "baseline": 0.4333498477935791,
+          "candidate": 0.4767264127731323,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.4816364049911499,
+          "baseline": 0.449779748916626,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.45245317618052167,
+          "candidate": 0.48775307337443036,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.487366517384847,
+          "baseline": 0.452076514561971,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 23,
+      "input": [
+        8,
+        1024,
+        7,
+        23
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        7,
+        23
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "dw",
+      "align": 256,
+      "align_aliases": [
+        256
+      ],
+      "N": 1288,
+      "Npad": 1536,
+      "padding_fraction": 0.19254658385093168,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.00020769404789265422,
+          "candidate_fp32_nrmse": 0.00020769405768358525,
+          "candidate_baseline_nrmse": 7.165033717199224e-06,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.4294981757799784,
+      "candidate_ms": 0.6678967475891113,
+      "speedup": 0.6430607385502718,
+      "saved_ms": -0.23839857180913293,
+      "paired_speedup_median": 0.6410930647916193,
+      "baseline_range_ms": [
+        0.4259048302968343,
+        0.43928643067677814
+      ],
+      "candidate_range_ms": [
+        0.658673087755839,
+        0.6870838006337484
+      ],
+      "pairs": [
+        {
+          "baseline": 0.42951401074727374,
+          "candidate": 0.6681538422902426,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.6676396528879801,
+          "baseline": 0.4259048302968343,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.43928643067677814,
+          "candidate": 0.6870838006337484,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.658673087755839,
+          "baseline": 0.4294823408126831,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 23,
+      "input": [
+        8,
+        1024,
+        7,
+        23
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        7,
+        23
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "bwd",
+      "align": 128,
+      "align_aliases": [
+        128
+      ],
+      "N": 1288,
+      "Npad": 1408,
+      "padding_fraction": 0.09316770186335403,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.00029672648828811885,
+          "candidate_fp32_nrmse": 0.00029672648828811885,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        },
+        {
+          "baseline_fp32_nrmse": 0.00020769404789265422,
+          "candidate_fp32_nrmse": 0.00020769405768358525,
+          "candidate_baseline_nrmse": 7.165033717199224e-06,
+          "finite": true
+        },
+        {
+          "baseline_fp32_nrmse": 0.00020665472350269286,
+          "candidate_fp32_nrmse": 0.00020665472350269286,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.8900845845540364,
+      "candidate_ms": 0.9189083178838094,
+      "speedup": 0.9686326342151822,
+      "saved_ms": -0.02882373332977306,
+      "paired_speedup_median": 0.9692391889336739,
+      "baseline_range_ms": [
+        0.8842020829518636,
+        0.8925520579020182
+      ],
+      "candidate_range_ms": [
+        0.9163878758748373,
+        0.9209103584289551
+      ],
+      "pairs": [
+        {
+          "baseline": 0.8842020829518636,
+          "candidate": 0.9209103584289551,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.9202795823415121,
+          "baseline": 0.8917562166849772,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.8925520579020182,
+          "candidate": 0.9175370534261068,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.9163878758748373,
+          "baseline": 0.8884129524230957,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 23,
+      "input": [
+        8,
+        1024,
+        7,
+        23
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        7,
+        23
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "bwd",
+      "align": 256,
+      "align_aliases": [
+        256
+      ],
+      "N": 1288,
+      "Npad": 1536,
+      "padding_fraction": 0.19254658385093168,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.00029672648828811885,
+          "candidate_fp32_nrmse": 0.00029672648828811885,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        },
+        {
+          "baseline_fp32_nrmse": 0.00020769404789265422,
+          "candidate_fp32_nrmse": 0.00020769405768358525,
+          "candidate_baseline_nrmse": 7.165033717199224e-06,
+          "finite": true
+        },
+        {
+          "baseline_fp32_nrmse": 0.00020665472350269286,
+          "candidate_fp32_nrmse": 0.00020665472350269286,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.8671424786249797,
+      "candidate_ms": 1.1395882368087769,
+      "speedup": 0.760926140351593,
+      "saved_ms": -0.2724457581837971,
+      "paired_speedup_median": 0.7670231171326936,
+      "baseline_range_ms": [
+        0.8634095986684164,
+        0.8848362763722738
+      ],
+      "candidate_range_ms": [
+        1.120146115620931,
+        1.1519960562388103
+      ],
+      "pairs": [
+        {
+          "baseline": 0.8701020081837972,
+          "candidate": 1.1519960562388103,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 1.120146115620931,
+          "baseline": 0.8641829490661621,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.8848362763722738,
+          "candidate": 1.1473536491394043,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 1.1318228244781494,
+          "baseline": 0.8634095986684164,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 37,
+      "input": [
+        8,
+        1024,
+        5,
+        37
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        5,
+        37
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "fwd",
+      "align": 128,
+      "align_aliases": [
+        128,
+        256
+      ],
+      "N": 1480,
+      "Npad": 1536,
+      "padding_fraction": 0.03783783783783784,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.00029163998074025106,
+          "candidate_fp32_nrmse": 0.0002916535669939405,
+          "candidate_baseline_nrmse": 2.16534943501814e-05,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.6195905407269795,
+      "candidate_ms": 0.7108629941940308,
+      "speedup": 0.8716033128570224,
+      "saved_ms": -0.09127245346705126,
+      "paired_speedup_median": 0.8727691429705864,
+      "baseline_range_ms": [
+        0.6167563994725546,
+        0.6304521560668945
+      ],
+      "candidate_range_ms": [
+        0.7035347620646158,
+        0.721923828125
+      ],
+      "pairs": [
+        {
+          "baseline": 0.6223713159561157,
+          "candidate": 0.7145729859670004,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.7035347620646158,
+          "baseline": 0.6167563994725546,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.6304521560668945,
+          "candidate": 0.721923828125,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.7071530024210612,
+          "baseline": 0.6168097654978434,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 37,
+      "input": [
+        8,
+        1024,
+        5,
+        37
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        5,
+        37
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "dx",
+      "align": 128,
+      "align_aliases": [
+        128,
+        256
+      ],
+      "N": 1480,
+      "Npad": 1536,
+      "padding_fraction": 0.03783783783783784,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.00029658099020138883,
+          "candidate_fp32_nrmse": 0.00029658099020138883,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.47480980555216473,
+      "candidate_ms": 0.48535315195719403,
+      "speedup": 0.9782769590297022,
+      "saved_ms": -0.010543346405029297,
+      "paired_speedup_median": 0.984484101652741,
+      "baseline_range_ms": [
+        0.4208005666732788,
+        0.48457308610280353
+      ],
+      "candidate_range_ms": [
+        0.47843650976816815,
+        2.5891079902648926
+      ],
+      "pairs": [
+        {
+          "baseline": 0.466679851214091,
+          "candidate": 0.47843650976816815,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.48298315207163495,
+          "baseline": 0.48293975989023846,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.48457308610280353,
+          "candidate": 0.4877231518427531,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 2.5891079902648926,
+          "baseline": 0.4208005666732788,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 37,
+      "input": [
+        8,
+        1024,
+        5,
+        37
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        5,
+        37
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "dw",
+      "align": 128,
+      "align_aliases": [
+        128,
+        256
+      ],
+      "N": 1480,
+      "Npad": 1536,
+      "padding_fraction": 0.03783783783783784,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.00020762905848618974,
+          "candidate_fp32_nrmse": 0.00020762906235202562,
+          "candidate_baseline_nrmse": 7.3487464322902345e-06,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.48288098971048987,
+      "candidate_ms": 0.6609296798706055,
+      "speedup": 0.7306087234651448,
+      "saved_ms": -0.1780486901601156,
+      "paired_speedup_median": 0.7247251702295552,
+      "baseline_range_ms": [
+        0.4691388209660848,
+        0.4941689968109131
+      ],
+      "candidate_range_ms": [
+        0.6558096806208292,
+        0.6860963503519694
+      ],
+      "pairs": [
+        {
+          "baseline": 0.4691388209660848,
+          "candidate": 0.6619530121485392,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.6558096806208292,
+          "baseline": 0.47820889949798584,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.4941689968109131,
+          "candidate": 0.6860963503519694,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 0.6599063475926717,
+          "baseline": 0.48755307992299396,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "c2d",
+      "period": 37,
+      "input": [
+        8,
+        1024,
+        5,
+        37
+      ],
+      "weight": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "output": [
+        8,
+        1024,
+        5,
+        37
+      ],
+      "stride": 1,
+      "dilation": 1,
+      "padding": 2,
+      "direction": "bwd",
+      "align": 128,
+      "align_aliases": [
+        128,
+        256
+      ],
+      "N": 1480,
+      "Npad": 1536,
+      "padding_fraction": 0.03783783783783784,
+      "no_padding_control": false,
+      "parity": [
+        {
+          "baseline_fp32_nrmse": 0.00029658099020138883,
+          "candidate_fp32_nrmse": 0.00029658099020138883,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        },
+        {
+          "baseline_fp32_nrmse": 0.00020762905848618974,
+          "candidate_fp32_nrmse": 0.00020762906235202562,
+          "candidate_baseline_nrmse": 7.3487464322902345e-06,
+          "finite": true
+        },
+        {
+          "baseline_fp32_nrmse": 0.00020507324403041142,
+          "candidate_fp32_nrmse": 0.00020507324403041142,
+          "candidate_baseline_nrmse": 0.0,
+          "finite": true
+        }
+      ],
+      "pass": true,
+      "baseline_ms": 0.9713677962621052,
+      "candidate_ms": 1.159173607826233,
+      "speedup": 0.8379830162659458,
+      "saved_ms": -0.18780581156412768,
+      "paired_speedup_median": 0.8436763684845277,
+      "baseline_range_ms": [
+        0.9642395178476969,
+        0.9887712796529134
+      ],
+      "candidate_range_ms": [
+        1.1363677978515625,
+        1.1724685827891033
+      ],
+      "pairs": [
+        {
+          "baseline": 0.9749836126963297,
+          "candidate": 1.1717602411905925,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 1.1465869744618733,
+          "baseline": 0.9677519798278809,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        },
+        {
+          "baseline": 0.9887712796529134,
+          "candidate": 1.1724685827891033,
+          "order": [
+            "baseline",
+            "candidate"
+          ]
+        },
+        {
+          "candidate": 1.1363677978515625,
+          "baseline": 0.9642395178476969,
+          "order": [
+            "candidate",
+            "baseline"
+          ]
+        }
+      ]
+    }
+  ]
+}

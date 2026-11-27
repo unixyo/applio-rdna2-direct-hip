@@ -1,0 +1,5729 @@
+{
+  "phase": "replay",
+  "status": "COMPLETED",
+  "torch": "2.11.0+rocm10.0.0",
+  "hip": "7.15.26333",
+  "device": "AMD Radeon RX 6900 XT",
+  "cases": [
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 2,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 80,
+      "Q": 2,
+      "transformed_N": 320,
+      "direction": "fwd",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_320_1024_1024_B_8_ld_320_1024_320"
+      ],
+      "selected_solution": [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_320_1024_1024_B_8_ld_320_1024_320",
+        "Default",
+        "0.1740720987319946"
+      ],
+      "bgemm_vs_fp32": {
+        "nrmse": [
+          0.0002944971865722827
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "bgemm_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "default_vs_fp32": {
+        "nrmse": [
+          0.0015223625757776933
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "default_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_fp32": {
+        "nrmse": [
+          0.0015223625757776933
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "tuned_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_default": {
+        "nrmse": [
+          0.0
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "validation_pass": true,
+      "timing": {
+        "blocks": [
+          {
+            "round": 0,
+            "position": 0,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.39662965138753253,
+            "host_wall_ms": 0.40084883221425116
+          },
+          {
+            "round": 0,
+            "position": 1,
+            "arm": "winograd_default",
+            "event_ms": 0.21915324529012045,
+            "host_wall_ms": 0.22098341651144437
+          },
+          {
+            "round": 0,
+            "position": 2,
+            "arm": "winograd_tuned",
+            "event_ms": 0.219139834245046,
+            "host_wall_ms": 0.22064258397828476
+          },
+          {
+            "round": 0,
+            "position": 3,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2188132405281067,
+            "host_wall_ms": 0.2202725833437095
+          },
+          {
+            "round": 0,
+            "position": 4,
+            "arm": "winograd_default",
+            "event_ms": 0.21993658939997354,
+            "host_wall_ms": 0.22135341593336003
+          },
+          {
+            "round": 0,
+            "position": 5,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.3969697554906209,
+            "host_wall_ms": 0.3987279997090809
+          },
+          {
+            "round": 1,
+            "position": 0,
+            "arm": "winograd_default",
+            "event_ms": 0.21976657708485922,
+            "host_wall_ms": 0.22122674999991432
+          },
+          {
+            "round": 1,
+            "position": 1,
+            "arm": "winograd_tuned",
+            "event_ms": 0.22030983368555704,
+            "host_wall_ms": 0.2218459158029873
+          },
+          {
+            "round": 1,
+            "position": 2,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.3979940017064412,
+            "host_wall_ms": 0.3996096662982988
+          },
+          {
+            "round": 1,
+            "position": 3,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.39627309640248615,
+            "host_wall_ms": 0.39778550005091046
+          },
+          {
+            "round": 1,
+            "position": 4,
+            "arm": "winograd_tuned",
+            "event_ms": 0.22022324800491333,
+            "host_wall_ms": 0.22176341614491926
+          },
+          {
+            "round": 1,
+            "position": 5,
+            "arm": "winograd_default",
+            "event_ms": 0.21987658739089966,
+            "host_wall_ms": 0.2216275837175393
+          },
+          {
+            "round": 2,
+            "position": 0,
+            "arm": "winograd_tuned",
+            "event_ms": 0.22023983796437582,
+            "host_wall_ms": 0.22176174995062561
+          },
+          {
+            "round": 2,
+            "position": 1,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.40578317642211914,
+            "host_wall_ms": 0.40750375046627596
+          },
+          {
+            "round": 2,
+            "position": 2,
+            "arm": "winograd_default",
+            "event_ms": 0.22801649570465088,
+            "host_wall_ms": 0.22960416633092487
+          },
+          {
+            "round": 2,
+            "position": 3,
+            "arm": "winograd_default",
+            "event_ms": 0.22918657461802164,
+            "host_wall_ms": 0.23084333345953686
+          },
+          {
+            "round": 2,
+            "position": 4,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.41982893149058026,
+            "host_wall_ms": 0.42122033361617167
+          },
+          {
+            "round": 2,
+            "position": 5,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2335699200630188,
+            "host_wall_ms": 0.23518666663827995
+          }
+        ],
+        "bgemm_fixed": {
+          "event_ms": 0.39748187859853107,
+          "host_wall_ms": 0.400229249256275
+        },
+        "winograd_default": {
+          "event_ms": 0.2199065883954366,
+          "host_wall_ms": 0.22149049982544966
+        },
+        "winograd_tuned": {
+          "event_ms": 0.2202315429846446,
+          "host_wall_ms": 0.22176258304777244
+        },
+        "saved_ms": -0.00032495458920800413,
+        "relative_time_saved": -0.0014776937406880688,
+        "tuning_speedup": 0.9985244866162035,
+        "tuned_vs_bgemm_speedup": 1.8048362791802492
+      }
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 2,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 80,
+      "Q": 2,
+      "transformed_N": 320,
+      "direction": "dx",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_320_1024_1024_B_8_ld_320_1024_320"
+      ],
+      "selected_solution": [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_320_1024_1024_B_8_ld_320_1024_320",
+        "Default",
+        "0.16649199724197386"
+      ],
+      "bgemm_vs_fp32": {
+        "nrmse": [
+          0.0002953065005362418
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "bgemm_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "default_vs_fp32": {
+        "nrmse": [
+          0.0015122021543771088
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "default_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_fp32": {
+        "nrmse": [
+          0.0015122021543771088
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "tuned_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_default": {
+        "nrmse": [
+          0.0
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "validation_pass": true,
+      "timing": {
+        "blocks": [
+          {
+            "round": 0,
+            "position": 0,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.34088051319122314,
+            "host_wall_ms": 0.34389091767176677
+          },
+          {
+            "round": 0,
+            "position": 1,
+            "arm": "winograd_default",
+            "event_ms": 0.21136991182963052,
+            "host_wall_ms": 0.21303350028271476
+          },
+          {
+            "round": 0,
+            "position": 2,
+            "arm": "winograd_tuned",
+            "event_ms": 0.21338983376820883,
+            "host_wall_ms": 0.21529016642792462
+          },
+          {
+            "round": 0,
+            "position": 3,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2154699166615804,
+            "host_wall_ms": 0.21711674950590046
+          },
+          {
+            "round": 0,
+            "position": 4,
+            "arm": "winograd_default",
+            "event_ms": 0.2167265017827352,
+            "host_wall_ms": 0.21848508307205824
+          },
+          {
+            "round": 0,
+            "position": 5,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.3576273520787557,
+            "host_wall_ms": 0.35912824993526254
+          },
+          {
+            "round": 1,
+            "position": 0,
+            "arm": "winograd_default",
+            "event_ms": 0.22223649422327676,
+            "host_wall_ms": 0.22396341713222986
+          },
+          {
+            "round": 1,
+            "position": 1,
+            "arm": "winograd_tuned",
+            "event_ms": 0.22274659077326456,
+            "host_wall_ms": 0.22419841722391234
+          },
+          {
+            "round": 1,
+            "position": 2,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.3635947306950887,
+            "host_wall_ms": 0.365111582747583
+          },
+          {
+            "round": 1,
+            "position": 3,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.36904064814249676,
+            "host_wall_ms": 0.37054408312542364
+          },
+          {
+            "round": 1,
+            "position": 4,
+            "arm": "winograd_tuned",
+            "event_ms": 0.22893317540486655,
+            "host_wall_ms": 0.23037666687741876
+          },
+          {
+            "round": 1,
+            "position": 5,
+            "arm": "winograd_default",
+            "event_ms": 0.22804325819015503,
+            "host_wall_ms": 0.22970008285483345
+          },
+          {
+            "round": 2,
+            "position": 0,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2280398408571879,
+            "host_wall_ms": 0.22959500104965022
+          },
+          {
+            "round": 2,
+            "position": 1,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.3733206590016683,
+            "host_wall_ms": 0.3748923336388543
+          },
+          {
+            "round": 2,
+            "position": 2,
+            "arm": "winograd_default",
+            "event_ms": 0.23212315638860068,
+            "host_wall_ms": 0.23358999897027388
+          },
+          {
+            "round": 2,
+            "position": 3,
+            "arm": "winograd_default",
+            "event_ms": 0.23194650808970133,
+            "host_wall_ms": 0.23350000022522485
+          },
+          {
+            "round": 2,
+            "position": 4,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.3782723347345988,
+            "host_wall_ms": 0.38000891557506594
+          },
+          {
+            "round": 2,
+            "position": 5,
+            "arm": "winograd_tuned",
+            "event_ms": 0.23477983474731445,
+            "host_wall_ms": 0.23649499901997237
+          }
+        ],
+        "bgemm_fixed": {
+          "event_ms": 0.3663176894187927,
+          "host_wall_ms": 0.36782783293650334
+        },
+        "winograd_default": {
+          "event_ms": 0.22513987620671588,
+          "host_wall_ms": 0.22683174999353167
+        },
+        "winograd_tuned": {
+          "event_ms": 0.22539321581522623,
+          "host_wall_ms": 0.22689670913678128
+        },
+        "saved_ms": -0.00025333960851034454,
+        "relative_time_saved": -0.0011252542764913693,
+        "tuning_speedup": 0.9988760104975031,
+        "tuned_vs_bgemm_speedup": 1.6252383111614777
+      }
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 2,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 80,
+      "Q": 2,
+      "transformed_N": 320,
+      "direction": "dw",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_320_B_8_ld_320_320_1024"
+      ],
+      "selected_solution": [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_320_B_8_ld_320_320_1024",
+        "Gemm_Rocblas_-1086327935",
+        "0.14730999916791918"
+      ],
+      "bgemm_vs_fp32": {
+        "nrmse": [
+          0.00020784638739615075
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "bgemm_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "default_vs_fp32": {
+        "nrmse": [
+          0.0015138141716803811
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "default_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_fp32": {
+        "nrmse": [
+          0.0015138141716803811
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "tuned_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_default": {
+        "nrmse": [
+          0.0
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "validation_pass": true,
+      "timing": {
+        "blocks": [
+          {
+            "round": 0,
+            "position": 0,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.3928072452545166,
+            "host_wall_ms": 0.3967063336555536
+          },
+          {
+            "round": 0,
+            "position": 1,
+            "arm": "winograd_default",
+            "event_ms": 0.21243315935134888,
+            "host_wall_ms": 0.2139250840021608
+          },
+          {
+            "round": 0,
+            "position": 2,
+            "arm": "winograd_tuned",
+            "event_ms": 0.19560325145721436,
+            "host_wall_ms": 0.19691691704792902
+          },
+          {
+            "round": 0,
+            "position": 3,
+            "arm": "winograd_tuned",
+            "event_ms": 0.1974965731302897,
+            "host_wall_ms": 0.19890858311555348
+          },
+          {
+            "round": 0,
+            "position": 4,
+            "arm": "winograd_default",
+            "event_ms": 0.2160932421684265,
+            "host_wall_ms": 0.2177450830155673
+          },
+          {
+            "round": 0,
+            "position": 5,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4121565024058024,
+            "host_wall_ms": 0.4134895001091839
+          },
+          {
+            "round": 1,
+            "position": 0,
+            "arm": "winograd_default",
+            "event_ms": 0.22051992019017538,
+            "host_wall_ms": 0.22221008354487518
+          },
+          {
+            "round": 1,
+            "position": 1,
+            "arm": "winograd_tuned",
+            "event_ms": 0.20284324884414673,
+            "host_wall_ms": 0.20446850006313375
+          },
+          {
+            "round": 1,
+            "position": 2,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.419299840927124,
+            "host_wall_ms": 0.42136949923587963
+          },
+          {
+            "round": 1,
+            "position": 3,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4183064301808675,
+            "host_wall_ms": 0.41976283318945207
+          },
+          {
+            "round": 1,
+            "position": 4,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2091365853945414,
+            "host_wall_ms": 0.2106401661876589
+          },
+          {
+            "round": 1,
+            "position": 5,
+            "arm": "winograd_default",
+            "event_ms": 0.22685325145721436,
+            "host_wall_ms": 0.22836341668153182
+          },
+          {
+            "round": 2,
+            "position": 0,
+            "arm": "winograd_tuned",
+            "event_ms": 0.20867657661437988,
+            "host_wall_ms": 0.21017516701249406
+          },
+          {
+            "round": 2,
+            "position": 1,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4224764903386434,
+            "host_wall_ms": 0.4239735838685495
+          },
+          {
+            "round": 2,
+            "position": 2,
+            "arm": "winograd_default",
+            "event_ms": 0.2305999199549357,
+            "host_wall_ms": 0.23208250058814883
+          },
+          {
+            "round": 2,
+            "position": 3,
+            "arm": "winograd_default",
+            "event_ms": 0.22972649335861206,
+            "host_wall_ms": 0.23115749960804047
+          },
+          {
+            "round": 2,
+            "position": 4,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.43213315804799396,
+            "host_wall_ms": 0.4336544176718841
+          },
+          {
+            "round": 2,
+            "position": 5,
+            "arm": "winograd_tuned",
+            "event_ms": 0.212846577167511,
+            "host_wall_ms": 0.2143151662797512
+          }
+        ],
+        "bgemm_fixed": {
+          "event_ms": 0.41880313555399573,
+          "host_wall_ms": 0.42056616621266585
+        },
+        "winograd_default": {
+          "event_ms": 0.22368658582369488,
+          "host_wall_ms": 0.22528675011320348
+        },
+        "winograd_tuned": {
+          "event_ms": 0.2057599127292633,
+          "host_wall_ms": 0.20732183353781392
+        },
+        "saved_ms": 0.017926673094431578,
+        "relative_time_saved": 0.08014192280873297,
+        "tuning_speedup": 1.087124225786484,
+        "tuned_vs_bgemm_speedup": 2.0353971286187917
+      }
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 3,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 53,
+      "Q": 3,
+      "transformed_N": 336,
+      "direction": "fwd",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_336_1024_1024_B_8_ld_336_1024_336"
+      ],
+      "selected_solution": [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_336_1024_1024_B_8_ld_336_1024_336",
+        "Gemm_Rocblas_-1086329028",
+        "0.1916179984807968"
+      ],
+      "bgemm_vs_fp32": {
+        "nrmse": [
+          0.0002934316021107167
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "bgemm_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "default_vs_fp32": {
+        "nrmse": [
+          0.001525489427575657
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "default_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_fp32": {
+        "nrmse": [
+          0.001525489427575657
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "tuned_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_default": {
+        "nrmse": [
+          0.0
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "validation_pass": true,
+      "timing": {
+        "blocks": [
+          {
+            "round": 0,
+            "position": 0,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.43840932846069336,
+            "host_wall_ms": 0.44055025015647215
+          },
+          {
+            "round": 0,
+            "position": 1,
+            "arm": "winograd_default",
+            "event_ms": 0.24810099601745605,
+            "host_wall_ms": 0.24959983420558274
+          },
+          {
+            "round": 0,
+            "position": 2,
+            "arm": "winograd_tuned",
+            "event_ms": 0.24853100379308066,
+            "host_wall_ms": 0.24988908262457699
+          },
+          {
+            "round": 0,
+            "position": 3,
+            "arm": "winograd_tuned",
+            "event_ms": 0.24998100598653158,
+            "host_wall_ms": 0.2513607493407714
+          },
+          {
+            "round": 0,
+            "position": 4,
+            "arm": "winograd_default",
+            "event_ms": 0.250887672106425,
+            "host_wall_ms": 0.2522365830373019
+          },
+          {
+            "round": 0,
+            "position": 5,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4531009991963704,
+            "host_wall_ms": 0.45452925041900016
+          },
+          {
+            "round": 1,
+            "position": 0,
+            "arm": "winograd_default",
+            "event_ms": 0.2533143361409505,
+            "host_wall_ms": 0.2547840837602659
+          },
+          {
+            "round": 1,
+            "position": 1,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2524709900220235,
+            "host_wall_ms": 0.2540290843171533
+          },
+          {
+            "round": 1,
+            "position": 2,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4510609308878581,
+            "host_wall_ms": 0.4525193338243601
+          },
+          {
+            "round": 1,
+            "position": 3,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4512198368708293,
+            "host_wall_ms": 0.4531100821623113
+          },
+          {
+            "round": 1,
+            "position": 4,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2515899141629537,
+            "host_wall_ms": 0.2541782499368613
+          },
+          {
+            "round": 1,
+            "position": 5,
+            "arm": "winograd_default",
+            "event_ms": 0.2523299256960551,
+            "host_wall_ms": 0.25388658347461995
+          },
+          {
+            "round": 2,
+            "position": 0,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2517365018526713,
+            "host_wall_ms": 0.253090750144717
+          },
+          {
+            "round": 2,
+            "position": 1,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.45171316464742023,
+            "host_wall_ms": 0.4531992502355327
+          },
+          {
+            "round": 2,
+            "position": 2,
+            "arm": "winograd_default",
+            "event_ms": 0.2526365915934245,
+            "host_wall_ms": 0.25414158396112424
+          },
+          {
+            "round": 2,
+            "position": 3,
+            "arm": "winograd_default",
+            "event_ms": 0.25218649705251056,
+            "host_wall_ms": 0.25381816643251415
+          },
+          {
+            "round": 2,
+            "position": 4,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.45149234930674237,
+            "host_wall_ms": 0.45336091716308147
+          },
+          {
+            "round": 2,
+            "position": 5,
+            "arm": "winograd_tuned",
+            "event_ms": 0.251273254553477,
+            "host_wall_ms": 0.252655750955455
+          }
+        ],
+        "bgemm_fixed": {
+          "event_ms": 0.4513560930887858,
+          "host_wall_ms": 0.453154666198922
+        },
+        "winograd_default": {
+          "event_ms": 0.25225821137428284,
+          "host_wall_ms": 0.25385237495356705
+        },
+        "winograd_tuned": {
+          "event_ms": 0.25143158435821533,
+          "host_wall_ms": 0.252873250550086
+        },
+        "saved_ms": 0.0008266270160675049,
+        "relative_time_saved": 0.0032769082582648395,
+        "tuning_speedup": 1.0032876816895437,
+        "tuned_vs_bgemm_speedup": 1.795144767674603
+      }
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 3,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 53,
+      "Q": 3,
+      "transformed_N": 336,
+      "direction": "dx",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_336_1024_1024_B_8_ld_336_1024_336"
+      ],
+      "selected_solution": [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_336_1024_1024_B_8_ld_336_1024_336",
+        "Default",
+        "0.18564199954271315"
+      ],
+      "bgemm_vs_fp32": {
+        "nrmse": [
+          0.0002956351187387375
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "bgemm_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "default_vs_fp32": {
+        "nrmse": [
+          0.0015102682548338473
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "default_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_fp32": {
+        "nrmse": [
+          0.0015102682548338473
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "tuned_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_default": {
+        "nrmse": [
+          0.0
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "validation_pass": true,
+      "timing": {
+        "blocks": [
+          {
+            "round": 0,
+            "position": 0,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.3905281623204549,
+            "host_wall_ms": 0.39270474978062947
+          },
+          {
+            "round": 0,
+            "position": 1,
+            "arm": "winograd_default",
+            "event_ms": 0.23862657944361368,
+            "host_wall_ms": 0.2400482505133065
+          },
+          {
+            "round": 0,
+            "position": 2,
+            "arm": "winograd_tuned",
+            "event_ms": 0.23871658245722452,
+            "host_wall_ms": 0.24053325008329315
+          },
+          {
+            "round": 0,
+            "position": 3,
+            "arm": "winograd_tuned",
+            "event_ms": 0.23959658543268839,
+            "host_wall_ms": 0.2410290835541673
+          },
+          {
+            "round": 0,
+            "position": 4,
+            "arm": "winograd_default",
+            "event_ms": 0.2404265801111857,
+            "host_wall_ms": 0.24191250001119138
+          },
+          {
+            "round": 0,
+            "position": 5,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.3989548285802205,
+            "host_wall_ms": 0.4003971662314143
+          },
+          {
+            "round": 1,
+            "position": 0,
+            "arm": "winograd_default",
+            "event_ms": 0.24261991182963052,
+            "host_wall_ms": 0.2442040834769917
+          },
+          {
+            "round": 1,
+            "position": 1,
+            "arm": "winograd_tuned",
+            "event_ms": 0.24194324016571045,
+            "host_wall_ms": 0.2432399160170462
+          },
+          {
+            "round": 1,
+            "position": 2,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.400473157564799,
+            "host_wall_ms": 0.4018954168714117
+          },
+          {
+            "round": 1,
+            "position": 3,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.40444648265838623,
+            "host_wall_ms": 0.40591291690361686
+          },
+          {
+            "round": 1,
+            "position": 4,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2441365917523702,
+            "host_wall_ms": 0.24582658321984732
+          },
+          {
+            "round": 1,
+            "position": 5,
+            "arm": "winograd_default",
+            "event_ms": 0.2435999115308126,
+            "host_wall_ms": 0.24510491736388454
+          },
+          {
+            "round": 2,
+            "position": 0,
+            "arm": "winograd_tuned",
+            "event_ms": 0.24223325649897257,
+            "host_wall_ms": 0.24383166722448854
+          },
+          {
+            "round": 2,
+            "position": 1,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.40129148960113525,
+            "host_wall_ms": 0.4027979994134512
+          },
+          {
+            "round": 2,
+            "position": 2,
+            "arm": "winograd_default",
+            "event_ms": 0.24369982878367105,
+            "host_wall_ms": 0.24521825010500228
+          },
+          {
+            "round": 2,
+            "position": 3,
+            "arm": "winograd_default",
+            "event_ms": 0.24256324768066406,
+            "host_wall_ms": 0.24398491708173728
+          },
+          {
+            "round": 2,
+            "position": 4,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4010956684748332,
+            "host_wall_ms": 0.40273299964610487
+          },
+          {
+            "round": 2,
+            "position": 5,
+            "arm": "winograd_tuned",
+            "event_ms": 0.24326658248901367,
+            "host_wall_ms": 0.24494983396531703
+          }
+        ],
+        "bgemm_fixed": {
+          "event_ms": 0.4007844130198161,
+          "host_wall_ms": 0.4023142082587583
+        },
+        "winograd_default": {
+          "event_ms": 0.24259157975514728,
+          "host_wall_ms": 0.2440945002793645
+        },
+        "winograd_tuned": {
+          "event_ms": 0.2420882483323415,
+          "host_wall_ms": 0.24353579162076738
+        },
+        "saved_ms": 0.0005033314228057861,
+        "relative_time_saved": 0.0020748099472941684,
+        "tuning_speedup": 1.0020791237338988,
+        "tuned_vs_bgemm_speedup": 1.6555302282563287
+      }
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 3,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 53,
+      "Q": 3,
+      "transformed_N": 336,
+      "direction": "dw",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_336_B_8_ld_336_336_1024"
+      ],
+      "selected_solution": [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_336_B_8_ld_336_336_1024",
+        "Gemm_Rocblas_-1086327907",
+        "0.15408399924635893"
+      ],
+      "bgemm_vs_fp32": {
+        "nrmse": [
+          0.00020784596576933014
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "bgemm_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "default_vs_fp32": {
+        "nrmse": [
+          0.0015127083447684544
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "default_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_fp32": {
+        "nrmse": [
+          0.0015127083447684544
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "tuned_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_default": {
+        "nrmse": [
+          0.0
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "validation_pass": true,
+      "timing": {
+        "blocks": [
+          {
+            "round": 0,
+            "position": 0,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4041130145390828,
+            "host_wall_ms": 0.4064562502511156
+          },
+          {
+            "round": 0,
+            "position": 1,
+            "arm": "winograd_default",
+            "event_ms": 0.24305657545725504,
+            "host_wall_ms": 0.24461158318445086
+          },
+          {
+            "round": 0,
+            "position": 2,
+            "arm": "winograd_tuned",
+            "event_ms": 0.22296659151713052,
+            "host_wall_ms": 0.22448424958080673
+          },
+          {
+            "round": 0,
+            "position": 3,
+            "arm": "winograd_tuned",
+            "event_ms": 0.22400325536727905,
+            "host_wall_ms": 0.225337583591075
+          },
+          {
+            "round": 0,
+            "position": 4,
+            "arm": "winograd_default",
+            "event_ms": 0.24606659015019736,
+            "host_wall_ms": 0.24740825028857216
+          },
+          {
+            "round": 0,
+            "position": 5,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4164164066314697,
+            "host_wall_ms": 0.4178778338731111
+          },
+          {
+            "round": 1,
+            "position": 0,
+            "arm": "winograd_default",
+            "event_ms": 0.2467999259630839,
+            "host_wall_ms": 0.24844491660284498
+          },
+          {
+            "round": 1,
+            "position": 1,
+            "arm": "winograd_tuned",
+            "event_ms": 0.22596659262975058,
+            "host_wall_ms": 0.2273134159622714
+          },
+          {
+            "round": 1,
+            "position": 2,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.420119841893514,
+            "host_wall_ms": 0.4214969158056192
+          },
+          {
+            "round": 1,
+            "position": 3,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.42113983631134033,
+            "host_wall_ms": 0.4227886662799089
+          },
+          {
+            "round": 1,
+            "position": 4,
+            "arm": "winograd_tuned",
+            "event_ms": 0.22782649596532187,
+            "host_wall_ms": 0.22927833318438692
+          },
+          {
+            "round": 1,
+            "position": 5,
+            "arm": "winograd_default",
+            "event_ms": 0.24856324990590414,
+            "host_wall_ms": 0.2498757506449086
+          },
+          {
+            "round": 2,
+            "position": 0,
+            "arm": "winograd_tuned",
+            "event_ms": 0.22645992040634155,
+            "host_wall_ms": 0.2280967504096528
+          },
+          {
+            "round": 2,
+            "position": 1,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.41878314812978107,
+            "host_wall_ms": 0.4203528333164286
+          },
+          {
+            "round": 2,
+            "position": 2,
+            "arm": "winograd_default",
+            "event_ms": 0.24776649475097656,
+            "host_wall_ms": 0.24936741586619368
+          },
+          {
+            "round": 2,
+            "position": 3,
+            "arm": "winograd_default",
+            "event_ms": 0.2468865911165873,
+            "host_wall_ms": 0.2484164991377232
+          },
+          {
+            "round": 2,
+            "position": 4,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4173564910888672,
+            "host_wall_ms": 0.41891450018738396
+          },
+          {
+            "round": 2,
+            "position": 5,
+            "arm": "winograd_tuned",
+            "event_ms": 0.22567325830459595,
+            "host_wall_ms": 0.22754008265716644
+          }
+        ],
+        "bgemm_fixed": {
+          "event_ms": 0.4180698196093241,
+          "host_wall_ms": 0.4196336667519063
+        },
+        "winograd_default": {
+          "event_ms": 0.2468432585398356,
+          "host_wall_ms": 0.2484307078702841
+        },
+        "winograd_tuned": {
+          "event_ms": 0.22581992546717328,
+          "host_wall_ms": 0.2274267493097189
+        },
+        "saved_ms": 0.021023333072662326,
+        "relative_time_saved": 0.08516875525393203,
+        "tuning_speedup": 1.0930977770414614,
+        "tuned_vs_bgemm_speedup": 1.851341588854158
+      }
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 5,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 32,
+      "Q": 5,
+      "transformed_N": 320,
+      "direction": "fwd",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_320_1024_1024_B_8_ld_320_1024_320"
+      ],
+      "selected_solution": [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_320_1024_1024_B_8_ld_320_1024_320",
+        "Default",
+        "0.1740720987319946"
+      ],
+      "bgemm_vs_fp32": {
+        "nrmse": [
+          0.0002941423447432199
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "bgemm_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "default_vs_fp32": {
+        "nrmse": [
+          0.0015376000571327927
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "default_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_fp32": {
+        "nrmse": [
+          0.0015376000571327927
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "tuned_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_default": {
+        "nrmse": [
+          0.0
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "validation_pass": true,
+      "timing": {
+        "blocks": [
+          {
+            "round": 0,
+            "position": 0,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.44366900126139325,
+            "host_wall_ms": 0.4458035000425298
+          },
+          {
+            "round": 0,
+            "position": 1,
+            "arm": "winograd_default",
+            "event_ms": 0.24745317300160727,
+            "host_wall_ms": 0.24901325014070608
+          },
+          {
+            "round": 0,
+            "position": 2,
+            "arm": "winograd_tuned",
+            "event_ms": 0.24691991011301676,
+            "host_wall_ms": 0.2544215834253312
+          },
+          {
+            "round": 0,
+            "position": 3,
+            "arm": "winograd_tuned",
+            "event_ms": 0.24791316191355386,
+            "host_wall_ms": 0.24930658279724108
+          },
+          {
+            "round": 0,
+            "position": 4,
+            "arm": "winograd_default",
+            "event_ms": 0.24872992436091104,
+            "host_wall_ms": 0.25009650077360374
+          },
+          {
+            "round": 0,
+            "position": 5,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4529648224512736,
+            "host_wall_ms": 0.45441258286397596
+          },
+          {
+            "round": 1,
+            "position": 0,
+            "arm": "winograd_default",
+            "event_ms": 0.25054657459259033,
+            "host_wall_ms": 0.2519115005270578
+          },
+          {
+            "round": 1,
+            "position": 1,
+            "arm": "winograd_tuned",
+            "event_ms": 0.25019657611846924,
+            "host_wall_ms": 0.2518349162225301
+          },
+          {
+            "round": 1,
+            "position": 2,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.45491981506347656,
+            "host_wall_ms": 0.45673924978473224
+          },
+          {
+            "round": 1,
+            "position": 3,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4564164876937866,
+            "host_wall_ms": 0.4580325839924626
+          },
+          {
+            "round": 1,
+            "position": 4,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2509365876515706,
+            "host_wall_ms": 0.252586584489715
+          },
+          {
+            "round": 1,
+            "position": 5,
+            "arm": "winograd_default",
+            "event_ms": 0.2501232425371806,
+            "host_wall_ms": 0.25170233251022484
+          },
+          {
+            "round": 2,
+            "position": 0,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2505699197451274,
+            "host_wall_ms": 0.2521806673030369
+          },
+          {
+            "round": 2,
+            "position": 1,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.45470233758290607,
+            "host_wall_ms": 0.45631008348815766
+          },
+          {
+            "round": 2,
+            "position": 2,
+            "arm": "winograd_default",
+            "event_ms": 0.2502232591311137,
+            "host_wall_ms": 0.252128999515359
+          },
+          {
+            "round": 2,
+            "position": 3,
+            "arm": "winograd_default",
+            "event_ms": 0.24976317087809244,
+            "host_wall_ms": 0.25148066682352993
+          },
+          {
+            "round": 2,
+            "position": 4,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4543039798736572,
+            "host_wall_ms": 0.4559675823353852
+          },
+          {
+            "round": 2,
+            "position": 5,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2506599227587382,
+            "host_wall_ms": 0.25223316697520204
+          }
+        ],
+        "bgemm_fixed": {
+          "event_ms": 0.4545031587282816,
+          "host_wall_ms": 0.45613883291177143
+        },
+        "winograd_default": {
+          "event_ms": 0.24994320670763653,
+          "host_wall_ms": 0.2515914996668774
+        },
+        "winograd_tuned": {
+          "event_ms": 0.25038324793179834,
+          "host_wall_ms": 0.25220691713911947
+        },
+        "saved_ms": -0.00044004122416180236,
+        "relative_time_saved": -0.0017605648497441549,
+        "tuning_speedup": 0.9982425292914099,
+        "tuned_vs_bgemm_speedup": 1.8152299024896559
+      }
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 5,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 32,
+      "Q": 5,
+      "transformed_N": 320,
+      "direction": "dx",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_320_1024_1024_B_8_ld_320_1024_320"
+      ],
+      "selected_solution": [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_320_1024_1024_B_8_ld_320_1024_320",
+        "Default",
+        "0.16649199724197386"
+      ],
+      "bgemm_vs_fp32": {
+        "nrmse": [
+          0.00029565593117860105
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "bgemm_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "default_vs_fp32": {
+        "nrmse": [
+          0.0015219593041048921
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "default_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_fp32": {
+        "nrmse": [
+          0.0015219593041048921
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "tuned_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_default": {
+        "nrmse": [
+          0.0
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "validation_pass": true,
+      "timing": {
+        "blocks": [
+          {
+            "round": 0,
+            "position": 0,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.3804699182510376,
+            "host_wall_ms": 0.38294558301762055
+          },
+          {
+            "round": 0,
+            "position": 1,
+            "arm": "winograd_default",
+            "event_ms": 0.23802324136098227,
+            "host_wall_ms": 0.23991324997041374
+          },
+          {
+            "round": 0,
+            "position": 2,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2388532559076945,
+            "host_wall_ms": 0.24063908252477026
+          },
+          {
+            "round": 0,
+            "position": 3,
+            "arm": "winograd_tuned",
+            "event_ms": 0.23776992162068686,
+            "host_wall_ms": 0.2395165829511825
+          },
+          {
+            "round": 0,
+            "position": 4,
+            "arm": "winograd_default",
+            "event_ms": 0.2382932504018148,
+            "host_wall_ms": 0.23981500028943023
+          },
+          {
+            "round": 0,
+            "position": 5,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.3885123332341512,
+            "host_wall_ms": 0.3900446669528416
+          },
+          {
+            "round": 1,
+            "position": 0,
+            "arm": "winograd_default",
+            "event_ms": 0.24193650484085083,
+            "host_wall_ms": 0.24341491734958254
+          },
+          {
+            "round": 1,
+            "position": 1,
+            "arm": "winograd_tuned",
+            "event_ms": 0.24092992146809897,
+            "host_wall_ms": 0.24253408264485188
+          },
+          {
+            "round": 1,
+            "position": 2,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.3906906843185425,
+            "host_wall_ms": 0.3922788334117892
+          },
+          {
+            "round": 1,
+            "position": 3,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.3939456542332967,
+            "host_wall_ms": 0.3956305008614436
+          },
+          {
+            "round": 1,
+            "position": 4,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2425732413927714,
+            "host_wall_ms": 0.24407824942803322
+          },
+          {
+            "round": 1,
+            "position": 5,
+            "arm": "winograd_default",
+            "event_ms": 0.24263658126195273,
+            "host_wall_ms": 0.2444357511800869
+          },
+          {
+            "round": 2,
+            "position": 0,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2415999174118042,
+            "host_wall_ms": 0.24312166594124088
+          },
+          {
+            "round": 2,
+            "position": 1,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.3909114996592204,
+            "host_wall_ms": 0.39240808352284756
+          },
+          {
+            "round": 2,
+            "position": 2,
+            "arm": "winograd_default",
+            "event_ms": 0.24171984195709229,
+            "host_wall_ms": 0.243219916834884
+          },
+          {
+            "round": 2,
+            "position": 3,
+            "arm": "winograd_default",
+            "event_ms": 0.24132990837097168,
+            "host_wall_ms": 0.24307583347156955
+          },
+          {
+            "round": 2,
+            "position": 4,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.3914939959843953,
+            "host_wall_ms": 0.39308133273152635
+          },
+          {
+            "round": 2,
+            "position": 5,
+            "arm": "winograd_tuned",
+            "event_ms": 0.241886576016744,
+            "host_wall_ms": 0.24328399983157092
+          }
+        ],
+        "bgemm_fixed": {
+          "event_ms": 0.39080109198888147,
+          "host_wall_ms": 0.3923434584673184
+        },
+        "winograd_default": {
+          "event_ms": 0.24152487516403198,
+          "host_wall_ms": 0.24314787515322678
+        },
+        "winograd_tuned": {
+          "event_ms": 0.2412649194399516,
+          "host_wall_ms": 0.24282787429304636
+        },
+        "saved_ms": 0.00025995572408038514,
+        "relative_time_saved": 0.001076310354798179,
+        "tuning_speedup": 1.0010774700469667,
+        "tuned_vs_bgemm_speedup": 1.619800727333457
+      }
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 5,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 32,
+      "Q": 5,
+      "transformed_N": 320,
+      "direction": "dw",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_320_B_8_ld_320_320_1024"
+      ],
+      "selected_solution": [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_320_B_8_ld_320_320_1024",
+        "Gemm_Rocblas_-1086327935",
+        "0.14730999916791918"
+      ],
+      "bgemm_vs_fp32": {
+        "nrmse": [
+          0.00020771759998742232
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "bgemm_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "default_vs_fp32": {
+        "nrmse": [
+          0.0015253466606292225
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "default_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_fp32": {
+        "nrmse": [
+          0.0015253466606292225
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "tuned_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_default": {
+        "nrmse": [
+          0.0
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "validation_pass": true,
+      "timing": {
+        "blocks": [
+          {
+            "round": 0,
+            "position": 0,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4262163241704305,
+            "host_wall_ms": 0.4282577501726337
+          },
+          {
+            "round": 0,
+            "position": 1,
+            "arm": "winograd_default",
+            "event_ms": 0.2331565817197164,
+            "host_wall_ms": 0.23465833267740285
+          },
+          {
+            "round": 0,
+            "position": 2,
+            "arm": "winograd_tuned",
+            "event_ms": 0.21412324905395508,
+            "host_wall_ms": 0.2155409165425226
+          },
+          {
+            "round": 0,
+            "position": 3,
+            "arm": "winograd_tuned",
+            "event_ms": 0.21467657883961996,
+            "host_wall_ms": 0.215998500304219
+          },
+          {
+            "round": 0,
+            "position": 4,
+            "arm": "winograd_default",
+            "event_ms": 0.23475648959477743,
+            "host_wall_ms": 0.23611083330858187
+          },
+          {
+            "round": 0,
+            "position": 5,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4418331782023112,
+            "host_wall_ms": 0.44325766672651906
+          },
+          {
+            "round": 1,
+            "position": 0,
+            "arm": "winograd_default",
+            "event_ms": 0.23562324047088623,
+            "host_wall_ms": 0.237209916425248
+          },
+          {
+            "round": 1,
+            "position": 1,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2169765035311381,
+            "host_wall_ms": 0.21846508388989605
+          },
+          {
+            "round": 1,
+            "position": 2,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.45057650407155353,
+            "host_wall_ms": 0.4521909177128691
+          },
+          {
+            "round": 1,
+            "position": 3,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4500364065170288,
+            "host_wall_ms": 0.4515767504926771
+          },
+          {
+            "round": 1,
+            "position": 4,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2172632416089376,
+            "host_wall_ms": 0.21892758377362043
+          },
+          {
+            "round": 1,
+            "position": 5,
+            "arm": "winograd_default",
+            "event_ms": 0.2370599110921224,
+            "host_wall_ms": 0.23856916717098406
+          },
+          {
+            "round": 2,
+            "position": 0,
+            "arm": "winograd_tuned",
+            "event_ms": 0.21621992190678915,
+            "host_wall_ms": 0.21769600061816163
+          },
+          {
+            "round": 2,
+            "position": 1,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.45103975137074787,
+            "host_wall_ms": 0.45270591605609906
+          },
+          {
+            "round": 2,
+            "position": 2,
+            "arm": "winograd_default",
+            "event_ms": 0.23620158433914185,
+            "host_wall_ms": 0.2380558338093882
+          },
+          {
+            "round": 2,
+            "position": 3,
+            "arm": "winograd_default",
+            "event_ms": 0.23508324225743613,
+            "host_wall_ms": 0.23672666672306755
+          },
+          {
+            "round": 2,
+            "position": 4,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.43476641178131104,
+            "host_wall_ms": 0.4365094173408579
+          },
+          {
+            "round": 2,
+            "position": 5,
+            "arm": "winograd_tuned",
+            "event_ms": 0.21640658378601074,
+            "host_wall_ms": 0.2187017501758722
+          }
+        ],
+        "bgemm_fixed": {
+          "event_ms": 0.44593479235967004,
+          "host_wall_ms": 0.4474172086095981
+        },
+        "winograd_default": {
+          "event_ms": 0.2353532413641612,
+          "host_wall_ms": 0.23696829157415777
+        },
+        "winograd_tuned": {
+          "event_ms": 0.21631325284639996,
+          "host_wall_ms": 0.21808054225402884
+        },
+        "saved_ms": 0.01903998851776123,
+        "relative_time_saved": 0.08089962308316259,
+        "tuning_speedup": 1.0880204438110928,
+        "tuned_vs_bgemm_speedup": 2.061523214559212
+      }
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 7,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 23,
+      "Q": 7,
+      "transformed_N": 336,
+      "direction": "fwd",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_336_1024_1024_B_8_ld_336_1024_336"
+      ],
+      "selected_solution": [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_336_1024_1024_B_8_ld_336_1024_336",
+        "Gemm_Rocblas_-1086329028",
+        "0.1916179984807968"
+      ],
+      "bgemm_vs_fp32": {
+        "nrmse": [
+          0.0002935991249262567
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "bgemm_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "default_vs_fp32": {
+        "nrmse": [
+          0.0015263244849102319
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "default_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_fp32": {
+        "nrmse": [
+          0.0015263244849102319
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "tuned_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_default": {
+        "nrmse": [
+          0.0
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "validation_pass": true,
+      "timing": {
+        "blocks": [
+          {
+            "round": 0,
+            "position": 0,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4801923433939616,
+            "host_wall_ms": 0.48236566726700403
+          },
+          {
+            "round": 0,
+            "position": 1,
+            "arm": "winograd_default",
+            "event_ms": 0.2514898379643758,
+            "host_wall_ms": 0.2531589998397976
+          },
+          {
+            "round": 0,
+            "position": 2,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2514465848604838,
+            "host_wall_ms": 0.25311983335996047
+          },
+          {
+            "round": 0,
+            "position": 3,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2515931725502014,
+            "host_wall_ms": 0.25308991704757017
+          },
+          {
+            "round": 0,
+            "position": 4,
+            "arm": "winograd_default",
+            "event_ms": 0.2526032527287801,
+            "host_wall_ms": 0.254163917513021
+          },
+          {
+            "round": 0,
+            "position": 5,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4916197458902995,
+            "host_wall_ms": 0.4932006668241229
+          },
+          {
+            "round": 1,
+            "position": 0,
+            "arm": "winograd_default",
+            "event_ms": 0.25481990973154706,
+            "host_wall_ms": 0.25651566708499257
+          },
+          {
+            "round": 1,
+            "position": 1,
+            "arm": "winograd_tuned",
+            "event_ms": 0.25322983662287396,
+            "host_wall_ms": 0.25467733333546977
+          },
+          {
+            "round": 1,
+            "position": 2,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4926331837972005,
+            "host_wall_ms": 0.4945147496376497
+          },
+          {
+            "round": 1,
+            "position": 3,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.49470651149749756,
+            "host_wall_ms": 0.49616058337657404
+          },
+          {
+            "round": 1,
+            "position": 4,
+            "arm": "winograd_tuned",
+            "event_ms": 0.25459982951482135,
+            "host_wall_ms": 0.2560298344178591
+          },
+          {
+            "round": 1,
+            "position": 5,
+            "arm": "winograd_default",
+            "event_ms": 0.2545732458432515,
+            "host_wall_ms": 0.25611400027022074
+          },
+          {
+            "round": 2,
+            "position": 0,
+            "arm": "winograd_tuned",
+            "event_ms": 0.25346992413202923,
+            "host_wall_ms": 0.2549806667957455
+          },
+          {
+            "round": 2,
+            "position": 1,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.49160226186116535,
+            "host_wall_ms": 0.4930581659815895
+          },
+          {
+            "round": 2,
+            "position": 2,
+            "arm": "winograd_default",
+            "event_ms": 0.2545265754063924,
+            "host_wall_ms": 0.2560706658793303
+          },
+          {
+            "round": 2,
+            "position": 3,
+            "arm": "winograd_default",
+            "event_ms": 0.2537565032641093,
+            "host_wall_ms": 0.2553048337479898
+          },
+          {
+            "round": 2,
+            "position": 4,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4925098419189453,
+            "host_wall_ms": 0.4940073328422538
+          },
+          {
+            "round": 2,
+            "position": 5,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2538064916928609,
+            "host_wall_ms": 0.2557439996356455
+          }
+        ],
+        "bgemm_fixed": {
+          "event_ms": 0.49206479390462243,
+          "host_wall_ms": 0.49360399983318837
+        },
+        "winograd_default": {
+          "event_ms": 0.25414153933525085,
+          "host_wall_ms": 0.25568774981366005
+        },
+        "winograd_tuned": {
+          "event_ms": 0.2533498803774516,
+          "host_wall_ms": 0.2548290000656076
+        },
+        "saved_ms": 0.0007916589577992572,
+        "relative_time_saved": 0.0031150317255100126,
+        "tuning_speedup": 1.003124765469081,
+        "tuned_vs_bgemm_speedup": 1.9422341671190966
+      }
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 7,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 23,
+      "Q": 7,
+      "transformed_N": 336,
+      "direction": "dx",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_336_1024_1024_B_8_ld_336_1024_336"
+      ],
+      "selected_solution": [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_336_1024_1024_B_8_ld_336_1024_336",
+        "Default",
+        "0.18564199954271315"
+      ],
+      "bgemm_vs_fp32": {
+        "nrmse": [
+          0.0002953737190658831
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "bgemm_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "default_vs_fp32": {
+        "nrmse": [
+          0.0015122354162508036
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "default_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_fp32": {
+        "nrmse": [
+          0.0015122354162508036
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "tuned_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_default": {
+        "nrmse": [
+          0.0
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "validation_pass": true,
+      "timing": {
+        "blocks": [
+          {
+            "round": 0,
+            "position": 0,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.428033987681071,
+            "host_wall_ms": 0.4306844166421797
+          },
+          {
+            "round": 0,
+            "position": 1,
+            "arm": "winograd_default",
+            "event_ms": 0.23969324429829916,
+            "host_wall_ms": 0.2412141669386377
+          },
+          {
+            "round": 0,
+            "position": 2,
+            "arm": "winograd_tuned",
+            "event_ms": 0.23997992277145386,
+            "host_wall_ms": 0.24157416676947227
+          },
+          {
+            "round": 0,
+            "position": 3,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2400298317273458,
+            "host_wall_ms": 0.24151666608910696
+          },
+          {
+            "round": 0,
+            "position": 4,
+            "arm": "winograd_default",
+            "event_ms": 0.24017991622289023,
+            "host_wall_ms": 0.24163324997061864
+          },
+          {
+            "round": 0,
+            "position": 5,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.43577901522318524,
+            "host_wall_ms": 0.4372768332056391
+          },
+          {
+            "round": 1,
+            "position": 0,
+            "arm": "winograd_default",
+            "event_ms": 0.24287648995717367,
+            "host_wall_ms": 0.2443332499145375
+          },
+          {
+            "round": 1,
+            "position": 1,
+            "arm": "winograd_tuned",
+            "event_ms": 0.24240992466608682,
+            "host_wall_ms": 0.24383408284241645
+          },
+          {
+            "round": 1,
+            "position": 2,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.43828149636586505,
+            "host_wall_ms": 0.4397893329345
+          },
+          {
+            "round": 1,
+            "position": 3,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4397964080174764,
+            "host_wall_ms": 0.44135433320964995
+          },
+          {
+            "round": 1,
+            "position": 4,
+            "arm": "winograd_tuned",
+            "event_ms": 0.24392658472061157,
+            "host_wall_ms": 0.24544400002923794
+          },
+          {
+            "round": 1,
+            "position": 5,
+            "arm": "winograd_default",
+            "event_ms": 0.2428798278172811,
+            "host_wall_ms": 0.24432908321614377
+          },
+          {
+            "round": 2,
+            "position": 0,
+            "arm": "winograd_tuned",
+            "event_ms": 0.24270657698313394,
+            "host_wall_ms": 0.24417074988984191
+          },
+          {
+            "round": 2,
+            "position": 1,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4368523359298706,
+            "host_wall_ms": 0.43847850004870753
+          },
+          {
+            "round": 2,
+            "position": 2,
+            "arm": "winograd_default",
+            "event_ms": 0.2426698406537374,
+            "host_wall_ms": 0.24412408432302377
+          },
+          {
+            "round": 2,
+            "position": 3,
+            "arm": "winograd_default",
+            "event_ms": 0.24216324090957642,
+            "host_wall_ms": 0.24375491678559533
+          },
+          {
+            "round": 2,
+            "position": 4,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.43739473819732666,
+            "host_wall_ms": 0.43903525026204687
+          },
+          {
+            "round": 2,
+            "position": 5,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2429399092992147,
+            "host_wall_ms": 0.24440991667991815
+          }
+        ],
+        "bgemm_fixed": {
+          "event_ms": 0.43712353706359863,
+          "host_wall_ms": 0.4387568751553772
+        },
+        "winograd_default": {
+          "event_ms": 0.24241654078165692,
+          "host_wall_ms": 0.24393950055430955
+        },
+        "winograd_tuned": {
+          "event_ms": 0.24255825082461038,
+          "host_wall_ms": 0.24400241636612918
+        },
+        "saved_ms": -0.00014171004295346346,
+        "relative_time_saved": -0.000584572498627892,
+        "tuning_speedup": 0.9994157690267319,
+        "tuned_vs_bgemm_speedup": 1.8021383959421566
+      }
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 7,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 23,
+      "Q": 7,
+      "transformed_N": 336,
+      "direction": "dw",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_336_B_8_ld_336_336_1024"
+      ],
+      "selected_solution": [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_336_B_8_ld_336_336_1024",
+        "Gemm_Rocblas_-1086327907",
+        "0.15408399924635893"
+      ],
+      "bgemm_vs_fp32": {
+        "nrmse": [
+          0.00020775050622809363
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "bgemm_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "default_vs_fp32": {
+        "nrmse": [
+          0.001516757160023841
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "default_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_fp32": {
+        "nrmse": [
+          0.001516757160023841
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "tuned_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_default": {
+        "nrmse": [
+          0.0
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "validation_pass": true,
+      "timing": {
+        "blocks": [
+          {
+            "round": 0,
+            "position": 0,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4102763334910075,
+            "host_wall_ms": 0.4124304165695018
+          },
+          {
+            "round": 0,
+            "position": 1,
+            "arm": "winograd_default",
+            "event_ms": 0.24373658498128256,
+            "host_wall_ms": 0.24532158325503892
+          },
+          {
+            "round": 0,
+            "position": 2,
+            "arm": "winograd_tuned",
+            "event_ms": 0.22325658798217773,
+            "host_wall_ms": 0.22480758343590423
+          },
+          {
+            "round": 0,
+            "position": 3,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2243865728378296,
+            "host_wall_ms": 0.22585425055391775
+          },
+          {
+            "round": 0,
+            "position": 4,
+            "arm": "winograd_default",
+            "event_ms": 0.2461864948272705,
+            "host_wall_ms": 0.24772408263136944
+          },
+          {
+            "round": 0,
+            "position": 5,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.42492647965749103,
+            "host_wall_ms": 0.4264185833259641
+          },
+          {
+            "round": 1,
+            "position": 0,
+            "arm": "winograd_default",
+            "event_ms": 0.24847658475240073,
+            "host_wall_ms": 0.2500024165783543
+          },
+          {
+            "round": 1,
+            "position": 1,
+            "arm": "winograd_tuned",
+            "event_ms": 0.22679324944814047,
+            "host_wall_ms": 0.22828008271365738
+          },
+          {
+            "round": 1,
+            "position": 2,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4272497495015462,
+            "host_wall_ms": 0.42868275098347414
+          },
+          {
+            "round": 1,
+            "position": 3,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.42838982741038006,
+            "host_wall_ms": 0.4298594164235207
+          },
+          {
+            "round": 1,
+            "position": 4,
+            "arm": "winograd_tuned",
+            "event_ms": 0.22810991605122885,
+            "host_wall_ms": 0.22960416633092487
+          },
+          {
+            "round": 1,
+            "position": 5,
+            "arm": "winograd_default",
+            "event_ms": 0.2490499218304952,
+            "host_wall_ms": 0.2504098338249605
+          },
+          {
+            "round": 2,
+            "position": 0,
+            "arm": "winograd_tuned",
+            "event_ms": 0.22724658250808716,
+            "host_wall_ms": 0.22873166623564126
+          },
+          {
+            "round": 2,
+            "position": 1,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.42703306674957275,
+            "host_wall_ms": 0.4285410832380876
+          },
+          {
+            "round": 2,
+            "position": 2,
+            "arm": "winograd_default",
+            "event_ms": 0.24837658802668253,
+            "host_wall_ms": 0.2499849166876326
+          },
+          {
+            "round": 2,
+            "position": 3,
+            "arm": "winograd_default",
+            "event_ms": 0.24662325779596964,
+            "host_wall_ms": 0.2481265000824351
+          },
+          {
+            "round": 2,
+            "position": 4,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.42388975620269775,
+            "host_wall_ms": 0.4255078323088431
+          },
+          {
+            "round": 2,
+            "position": 5,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2259565790494283,
+            "host_wall_ms": 0.22797008326354748
+          }
+        ],
+        "bgemm_fixed": {
+          "event_ms": 0.42597977320353186,
+          "host_wall_ms": 0.4274798332820259
+        },
+        "winograd_default": {
+          "event_ms": 0.24749992291132608,
+          "host_wall_ms": 0.24905570838503382
+        },
+        "winograd_tuned": {
+          "event_ms": 0.2263749142487844,
+          "host_wall_ms": 0.22812508298860243
+        },
+        "saved_ms": 0.02112500866254169,
+        "relative_time_saved": 0.08535359693873652,
+        "tuning_speedup": 1.093318682119192,
+        "tuned_vs_bgemm_speedup": 1.8817446032707634
+      }
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 11,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 15,
+      "Q": 11,
+      "transformed_N": 352,
+      "direction": "fwd",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_352_1024_1024_B_8_ld_352_1024_352"
+      ],
+      "selected_solution": [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_352_1024_1024_B_8_ld_352_1024_352",
+        "Default",
+        "0.18939800038933752"
+      ],
+      "bgemm_vs_fp32": {
+        "nrmse": [
+          0.00029471956997012056
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "bgemm_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "default_vs_fp32": {
+        "nrmse": [
+          0.001536296552963278
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "default_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_fp32": {
+        "nrmse": [
+          0.001536296552963278
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "tuned_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_default": {
+        "nrmse": [
+          0.0
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "validation_pass": true,
+      "timing": {
+        "blocks": [
+          {
+            "round": 0,
+            "position": 0,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4823223352432251,
+            "host_wall_ms": 0.48436316622731584
+          },
+          {
+            "round": 0,
+            "position": 1,
+            "arm": "winograd_default",
+            "event_ms": 0.24925325314203897,
+            "host_wall_ms": 0.25068908265287365
+          },
+          {
+            "round": 0,
+            "position": 2,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2501865824063619,
+            "host_wall_ms": 0.2515882503454729
+          },
+          {
+            "round": 0,
+            "position": 3,
+            "arm": "winograd_tuned",
+            "event_ms": 0.25062984228134155,
+            "host_wall_ms": 0.25196399898656335
+          },
+          {
+            "round": 0,
+            "position": 4,
+            "arm": "winograd_default",
+            "event_ms": 0.2508465846379598,
+            "host_wall_ms": 0.2521798329932305
+          },
+          {
+            "round": 0,
+            "position": 5,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.49400973320007324,
+            "host_wall_ms": 0.4953739165406053
+          },
+          {
+            "round": 1,
+            "position": 0,
+            "arm": "winograd_default",
+            "event_ms": 0.253009835879008,
+            "host_wall_ms": 0.2545989991631359
+          },
+          {
+            "round": 1,
+            "position": 1,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2530132532119751,
+            "host_wall_ms": 0.254446499942181
+          },
+          {
+            "round": 1,
+            "position": 2,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.49487316608428955,
+            "host_wall_ms": 0.4965623338648584
+          },
+          {
+            "round": 1,
+            "position": 3,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.49675317605336505,
+            "host_wall_ms": 0.4981531662148579
+          },
+          {
+            "round": 1,
+            "position": 4,
+            "arm": "winograd_tuned",
+            "event_ms": 0.25365982453028363,
+            "host_wall_ms": 0.25492149992108654
+          },
+          {
+            "round": 1,
+            "position": 5,
+            "arm": "winograd_default",
+            "event_ms": 0.25296658277511597,
+            "host_wall_ms": 0.25446483414270915
+          },
+          {
+            "round": 2,
+            "position": 0,
+            "arm": "winograd_tuned",
+            "event_ms": 0.25205324093500775,
+            "host_wall_ms": 0.2533906675428928
+          },
+          {
+            "round": 2,
+            "position": 1,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4938964049021403,
+            "host_wall_ms": 0.495410583729002
+          },
+          {
+            "round": 2,
+            "position": 2,
+            "arm": "winograd_default",
+            "event_ms": 0.25289658705393475,
+            "host_wall_ms": 0.25436983317680034
+          },
+          {
+            "round": 2,
+            "position": 3,
+            "arm": "winograd_default",
+            "event_ms": 0.2520431677500407,
+            "host_wall_ms": 0.2534873334904357
+          },
+          {
+            "round": 2,
+            "position": 4,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.49315643310546875,
+            "host_wall_ms": 0.4946955826502138
+          },
+          {
+            "round": 2,
+            "position": 5,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2528165777524312,
+            "host_wall_ms": 0.25428399991748546
+          }
+        ],
+        "bgemm_fixed": {
+          "event_ms": 0.4939530690511068,
+          "host_wall_ms": 0.49539225013480365
+        },
+        "winograd_default": {
+          "event_ms": 0.25246987740198773,
+          "host_wall_ms": 0.253928583333618
+        },
+        "winograd_tuned": {
+          "event_ms": 0.2524349093437195,
+          "host_wall_ms": 0.25383733373018913
+        },
+        "saved_ms": 3.496805826824767e-05,
+        "relative_time_saved": 0.00013850388263377181,
+        "tuning_speedup": 1.0001385230686166,
+        "tuned_vs_bgemm_speedup": 1.9567541998659634
+      }
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 11,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 15,
+      "Q": 11,
+      "transformed_N": 352,
+      "direction": "dx",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_352_1024_1024_B_8_ld_352_1024_352"
+      ],
+      "selected_solution": [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_352_1024_1024_B_8_ld_352_1024_352",
+        "Default",
+        "0.18740000054240225"
+      ],
+      "bgemm_vs_fp32": {
+        "nrmse": [
+          0.0002959304642087007
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "bgemm_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "default_vs_fp32": {
+        "nrmse": [
+          0.001521303725734823
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "default_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_fp32": {
+        "nrmse": [
+          0.001521303725734823
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "tuned_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_default": {
+        "nrmse": [
+          0.0
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "validation_pass": true,
+      "timing": {
+        "blocks": [
+          {
+            "round": 0,
+            "position": 0,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4270056486129761,
+            "host_wall_ms": 0.4294310832240929
+          },
+          {
+            "round": 0,
+            "position": 1,
+            "arm": "winograd_default",
+            "event_ms": 0.23779324690500894,
+            "host_wall_ms": 0.23922991628448168
+          },
+          {
+            "round": 0,
+            "position": 2,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2379032572110494,
+            "host_wall_ms": 0.23927083263212504
+          },
+          {
+            "round": 0,
+            "position": 3,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2381964921951294,
+            "host_wall_ms": 0.2395925002929289
+          },
+          {
+            "round": 0,
+            "position": 4,
+            "arm": "winograd_default",
+            "event_ms": 0.2388132413228353,
+            "host_wall_ms": 0.24019908232730813
+          },
+          {
+            "round": 0,
+            "position": 5,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4366130828857422,
+            "host_wall_ms": 0.4379493329906836
+          },
+          {
+            "round": 1,
+            "position": 0,
+            "arm": "winograd_default",
+            "event_ms": 0.24140657981236777,
+            "host_wall_ms": 0.24279658343099678
+          },
+          {
+            "round": 1,
+            "position": 1,
+            "arm": "winograd_tuned",
+            "event_ms": 0.24030983448028564,
+            "host_wall_ms": 0.24165825016098097
+          },
+          {
+            "round": 1,
+            "position": 2,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4373764991760254,
+            "host_wall_ms": 0.43874608430390555
+          },
+          {
+            "round": 1,
+            "position": 3,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4398297468821208,
+            "host_wall_ms": 0.4412952500085036
+          },
+          {
+            "round": 1,
+            "position": 4,
+            "arm": "winograd_tuned",
+            "event_ms": 0.24186325073242188,
+            "host_wall_ms": 0.24335408306797035
+          },
+          {
+            "round": 1,
+            "position": 5,
+            "arm": "winograd_default",
+            "event_ms": 0.24138317505518594,
+            "host_wall_ms": 0.24283991660922766
+          },
+          {
+            "round": 2,
+            "position": 0,
+            "arm": "winograd_tuned",
+            "event_ms": 0.24040991067886353,
+            "host_wall_ms": 0.2422649170815324
+          },
+          {
+            "round": 2,
+            "position": 1,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.43810808658599854,
+            "host_wall_ms": 0.4396944168547634
+          },
+          {
+            "round": 2,
+            "position": 2,
+            "arm": "winograd_default",
+            "event_ms": 0.24129990736643472,
+            "host_wall_ms": 0.24273499972575033
+          },
+          {
+            "round": 2,
+            "position": 3,
+            "arm": "winograd_default",
+            "event_ms": 0.24077991644541422,
+            "host_wall_ms": 0.24219833358074538
+          },
+          {
+            "round": 2,
+            "position": 4,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4381297429402669,
+            "host_wall_ms": 0.43974024932443473
+          },
+          {
+            "round": 2,
+            "position": 5,
+            "arm": "winograd_tuned",
+            "event_ms": 0.24095658461252847,
+            "host_wall_ms": 0.24228916663560085
+          }
+        ],
+        "bgemm_fixed": {
+          "event_ms": 0.43774229288101196,
+          "host_wall_ms": 0.43922025057933445
+        },
+        "winograd_default": {
+          "event_ms": 0.24103991190592447,
+          "host_wall_ms": 0.24246666665324784
+        },
+        "winograd_tuned": {
+          "event_ms": 0.24035987257957458,
+          "host_wall_ms": 0.2419615836212567
+        },
+        "saved_ms": 0.000680039326349885,
+        "relative_time_saved": 0.0028212727136047813,
+        "tuning_speedup": 1.0028292548130087,
+        "tuned_vs_bgemm_speedup": 1.8211953941525372
+      }
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 11,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 15,
+      "Q": 11,
+      "transformed_N": 352,
+      "direction": "dw",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_352_B_8_ld_352_352_1024"
+      ],
+      "selected_solution": [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_352_B_8_ld_352_352_1024",
+        "Gemm_Rocblas_-1086327935",
+        "0.17336999922990798"
+      ],
+      "bgemm_vs_fp32": {
+        "nrmse": [
+          0.00020781891040439314
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "bgemm_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "default_vs_fp32": {
+        "nrmse": [
+          0.0015236133255150956
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "default_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_fp32": {
+        "nrmse": [
+          0.0015236133255150956
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "tuned_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_default": {
+        "nrmse": [
+          0.0
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "validation_pass": true,
+      "timing": {
+        "blocks": [
+          {
+            "round": 0,
+            "position": 0,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4214096466700236,
+            "host_wall_ms": 0.42347524989357527
+          },
+          {
+            "round": 0,
+            "position": 1,
+            "arm": "winograd_default",
+            "event_ms": 0.2513165871302287,
+            "host_wall_ms": 0.25302066690831754
+          },
+          {
+            "round": 0,
+            "position": 2,
+            "arm": "winograd_tuned",
+            "event_ms": 0.23090658585230509,
+            "host_wall_ms": 0.2323233323598591
+          },
+          {
+            "round": 0,
+            "position": 3,
+            "arm": "winograd_tuned",
+            "event_ms": 0.23196649551391602,
+            "host_wall_ms": 0.2333250001053481
+          },
+          {
+            "round": 0,
+            "position": 4,
+            "arm": "winograd_default",
+            "event_ms": 0.25388991832733154,
+            "host_wall_ms": 0.25520399988939363
+          },
+          {
+            "round": 0,
+            "position": 5,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.43509984016418457,
+            "host_wall_ms": 0.43650349956199835
+          },
+          {
+            "round": 1,
+            "position": 0,
+            "arm": "winograd_default",
+            "event_ms": 0.2559464971224467,
+            "host_wall_ms": 0.2573648331842075
+          },
+          {
+            "round": 1,
+            "position": 1,
+            "arm": "winograd_tuned",
+            "event_ms": 0.23394991954167685,
+            "host_wall_ms": 0.23530500038759783
+          },
+          {
+            "round": 1,
+            "position": 2,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4368197520573934,
+            "host_wall_ms": 0.43818766668361303
+          },
+          {
+            "round": 1,
+            "position": 3,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.43839649359385174,
+            "host_wall_ms": 0.43976933253967826
+          },
+          {
+            "round": 1,
+            "position": 4,
+            "arm": "winograd_tuned",
+            "event_ms": 0.23505324125289917,
+            "host_wall_ms": 0.2364316666595793
+          },
+          {
+            "round": 1,
+            "position": 5,
+            "arm": "winograd_default",
+            "event_ms": 0.2565231720606486,
+            "host_wall_ms": 0.2578731667502628
+          },
+          {
+            "round": 2,
+            "position": 0,
+            "arm": "winograd_tuned",
+            "event_ms": 0.23425992329915366,
+            "host_wall_ms": 0.23561333364341408
+          },
+          {
+            "round": 2,
+            "position": 1,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4366531769434611,
+            "host_wall_ms": 0.43808099993232946
+          },
+          {
+            "round": 2,
+            "position": 2,
+            "arm": "winograd_default",
+            "event_ms": 0.25670315821965534,
+            "host_wall_ms": 0.2581106661333858
+          },
+          {
+            "round": 2,
+            "position": 3,
+            "arm": "winograd_default",
+            "event_ms": 0.2557599147160848,
+            "host_wall_ms": 0.25705308265363175
+          },
+          {
+            "round": 2,
+            "position": 4,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.43522318204243976,
+            "host_wall_ms": 0.4371119175630156
+          },
+          {
+            "round": 2,
+            "position": 5,
+            "arm": "winograd_tuned",
+            "event_ms": 0.23353658119837442,
+            "host_wall_ms": 0.23518825037172064
+          }
+        ],
+        "bgemm_fixed": {
+          "event_ms": 0.43593817949295044,
+          "host_wall_ms": 0.4375964587476725
+        },
+        "winograd_default": {
+          "event_ms": 0.25585320591926575,
+          "host_wall_ms": 0.2572089579189196
+        },
+        "winograd_tuned": {
+          "event_ms": 0.23374325037002563,
+          "host_wall_ms": 0.23524662537965924
+        },
+        "saved_ms": 0.022109955549240112,
+        "relative_time_saved": 0.08641656636585937,
+        "tuning_speedup": 1.0945907764790603,
+        "tuned_vs_bgemm_speedup": 1.8650300224833938
+      }
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 17,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 10,
+      "Q": 17,
+      "transformed_N": 408,
+      "direction": "fwd",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_408_1024_1024_B_8_ld_408_1024_408"
+      ],
+      "selected_solution": [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_408_1024_1024_B_8_ld_408_1024_408",
+        "Gemm_Rocblas_-1086329028",
+        "0.2614079982042312"
+      ],
+      "bgemm_vs_fp32": {
+        "nrmse": [
+          0.000294166370568963
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "bgemm_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "default_vs_fp32": {
+        "nrmse": [
+          0.0015234345125692947
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "default_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_fp32": {
+        "nrmse": [
+          0.0015234345125692947
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "tuned_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_default": {
+        "nrmse": [
+          0.0
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "validation_pass": true,
+      "timing": {
+        "blocks": [
+          {
+            "round": 0,
+            "position": 0,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.48329806327819824,
+            "host_wall_ms": 0.48536650016709854
+          },
+          {
+            "round": 0,
+            "position": 1,
+            "arm": "winograd_default",
+            "event_ms": 0.35288651784261066,
+            "host_wall_ms": 0.3543733328115195
+          },
+          {
+            "round": 0,
+            "position": 2,
+            "arm": "winograd_tuned",
+            "event_ms": 0.3260299166043599,
+            "host_wall_ms": 0.327453499873324
+          },
+          {
+            "round": 0,
+            "position": 3,
+            "arm": "winograd_tuned",
+            "event_ms": 0.3267398277918498,
+            "host_wall_ms": 0.32807600049030344
+          },
+          {
+            "round": 0,
+            "position": 4,
+            "arm": "winograd_default",
+            "event_ms": 0.3518565098444621,
+            "host_wall_ms": 0.3531140828272328
+          },
+          {
+            "round": 0,
+            "position": 5,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.48880982398986816,
+            "host_wall_ms": 0.49066733360329334
+          },
+          {
+            "round": 1,
+            "position": 0,
+            "arm": "winograd_default",
+            "event_ms": 0.35455981890360516,
+            "host_wall_ms": 0.3559715830003067
+          },
+          {
+            "round": 1,
+            "position": 1,
+            "arm": "winograd_tuned",
+            "event_ms": 0.3277399142583211,
+            "host_wall_ms": 0.3293759994752084
+          },
+          {
+            "round": 1,
+            "position": 2,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4909680684407552,
+            "host_wall_ms": 0.4923673332086764
+          },
+          {
+            "round": 1,
+            "position": 3,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.493333101272583,
+            "host_wall_ms": 0.4948105840109444
+          },
+          {
+            "round": 1,
+            "position": 4,
+            "arm": "winograd_tuned",
+            "event_ms": 0.33113982280095416,
+            "host_wall_ms": 0.3328542503974556
+          },
+          {
+            "round": 1,
+            "position": 5,
+            "arm": "winograd_default",
+            "event_ms": 0.35514648755391437,
+            "host_wall_ms": 0.3565215835502992
+          },
+          {
+            "round": 2,
+            "position": 0,
+            "arm": "winograd_tuned",
+            "event_ms": 0.32710983355840045,
+            "host_wall_ms": 0.3287368332773137
+          },
+          {
+            "round": 2,
+            "position": 1,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.49054308732350665,
+            "host_wall_ms": 0.49206816644679446
+          },
+          {
+            "round": 2,
+            "position": 2,
+            "arm": "winograd_default",
+            "event_ms": 0.3546331723531087,
+            "host_wall_ms": 0.3559041664023728
+          },
+          {
+            "round": 2,
+            "position": 3,
+            "arm": "winograd_default",
+            "event_ms": 0.35287316640218097,
+            "host_wall_ms": 0.3544515833103408
+          },
+          {
+            "round": 2,
+            "position": 4,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.489246408144633,
+            "host_wall_ms": 0.490757333561002
+          },
+          {
+            "round": 2,
+            "position": 5,
+            "arm": "winograd_tuned",
+            "event_ms": 0.3286431630452474,
+            "host_wall_ms": 0.3304892500940089
+          }
+        ],
+        "bgemm_fixed": {
+          "event_ms": 0.4898947477340698,
+          "host_wall_ms": 0.4914127500038982
+        },
+        "winograd_default": {
+          "event_ms": 0.3537231683731079,
+          "host_wall_ms": 0.3551778748563568
+        },
+        "winograd_tuned": {
+          "event_ms": 0.3274248739083608,
+          "host_wall_ms": 0.32905641637626104
+        },
+        "saved_ms": 0.02629829446474713,
+        "relative_time_saved": 0.07434710761441454,
+        "tuning_speedup": 1.0803185602572989,
+        "tuned_vs_bgemm_speedup": 1.4962050435764416
+      }
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 17,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 10,
+      "Q": 17,
+      "transformed_N": 408,
+      "direction": "dx",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_408_1024_1024_B_8_ld_408_1024_408"
+      ],
+      "selected_solution": [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_408_1024_1024_B_8_ld_408_1024_408",
+        "Gemm_Rocblas_-1086328438",
+        "0.25244799852371214"
+      ],
+      "bgemm_vs_fp32": {
+        "nrmse": [
+          0.00029613765255391994
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "bgemm_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "default_vs_fp32": {
+        "nrmse": [
+          0.0015059770088993651
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "default_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_fp32": {
+        "nrmse": [
+          0.0015059770088993651
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "tuned_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_default": {
+        "nrmse": [
+          0.0
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "validation_pass": true,
+      "timing": {
+        "blocks": [
+          {
+            "round": 0,
+            "position": 0,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.42835716406504315,
+            "host_wall_ms": 0.4302352499507833
+          },
+          {
+            "round": 0,
+            "position": 1,
+            "arm": "winograd_default",
+            "event_ms": 0.3285498420397441,
+            "host_wall_ms": 0.33007933355596225
+          },
+          {
+            "round": 0,
+            "position": 2,
+            "arm": "winograd_tuned",
+            "event_ms": 0.31238649288813275,
+            "host_wall_ms": 0.3139319160254672
+          },
+          {
+            "round": 0,
+            "position": 3,
+            "arm": "winograd_tuned",
+            "event_ms": 0.31210990746816,
+            "host_wall_ms": 0.31364691676571965
+          },
+          {
+            "round": 0,
+            "position": 4,
+            "arm": "winograd_default",
+            "event_ms": 0.32838982343673706,
+            "host_wall_ms": 0.33001100018736906
+          },
+          {
+            "round": 0,
+            "position": 5,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.43504393100738525,
+            "host_wall_ms": 0.43650266767751117
+          },
+          {
+            "round": 1,
+            "position": 0,
+            "arm": "winograd_default",
+            "event_ms": 0.33098649978637695,
+            "host_wall_ms": 0.33240091579500586
+          },
+          {
+            "round": 1,
+            "position": 1,
+            "arm": "winograd_tuned",
+            "event_ms": 0.31393325328826904,
+            "host_wall_ms": 0.3152952497960844
+          },
+          {
+            "round": 1,
+            "position": 2,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4365805784861247,
+            "host_wall_ms": 0.43800183266284876
+          },
+          {
+            "round": 1,
+            "position": 3,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.44039984544118244,
+            "host_wall_ms": 0.4418326655771428
+          },
+          {
+            "round": 1,
+            "position": 4,
+            "arm": "winograd_tuned",
+            "event_ms": 0.31779982646306354,
+            "host_wall_ms": 0.31916941588860936
+          },
+          {
+            "round": 1,
+            "position": 5,
+            "arm": "winograd_default",
+            "event_ms": 0.33183316389719647,
+            "host_wall_ms": 0.3332868339687896
+          },
+          {
+            "round": 2,
+            "position": 0,
+            "arm": "winograd_tuned",
+            "event_ms": 0.3141065041224162,
+            "host_wall_ms": 0.31555441698098247
+          },
+          {
+            "round": 2,
+            "position": 1,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4360073407491048,
+            "host_wall_ms": 0.4374160004469256
+          },
+          {
+            "round": 2,
+            "position": 2,
+            "arm": "winograd_default",
+            "event_ms": 0.3322632511456807,
+            "host_wall_ms": 0.3340742502283926
+          },
+          {
+            "round": 2,
+            "position": 3,
+            "arm": "winograd_default",
+            "event_ms": 0.330146590868632,
+            "host_wall_ms": 0.33217258290581714
+          },
+          {
+            "round": 2,
+            "position": 4,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.43745891253153485,
+            "host_wall_ms": 0.43979350084555335
+          },
+          {
+            "round": 2,
+            "position": 5,
+            "arm": "winograd_tuned",
+            "event_ms": 0.31582824389139813,
+            "host_wall_ms": 0.3176185831155938
+          }
+        ],
+        "bgemm_fixed": {
+          "event_ms": 0.43629395961761475,
+          "host_wall_ms": 0.4377089165548872
+        },
+        "winograd_default": {
+          "event_ms": 0.3305665453275045,
+          "host_wall_ms": 0.33228674935041147
+        },
+        "winograd_tuned": {
+          "event_ms": 0.31401987870534265,
+          "host_wall_ms": 0.31542483338853344
+        },
+        "saved_ms": 0.016546666622161865,
+        "relative_time_saved": 0.05005547855959976,
+        "tuning_speedup": 1.052693054625654,
+        "tuned_vs_bgemm_speedup": 1.3893832499279664
+      }
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 17,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 10,
+      "Q": 17,
+      "transformed_N": 408,
+      "direction": "dw",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_408_B_8_ld_408_408_1024"
+      ],
+      "selected_solution": [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_408_B_8_ld_408_408_1024",
+        "Gemm_Rocblas_-1086327935",
+        "0.20437594875693318"
+      ],
+      "bgemm_vs_fp32": {
+        "nrmse": [
+          0.0002076931496892997
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "bgemm_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "default_vs_fp32": {
+        "nrmse": [
+          0.0015150953398819975
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "default_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_fp32": {
+        "nrmse": [
+          0.0015150953398819975
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "tuned_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_default": {
+        "nrmse": [
+          0.0
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "validation_pass": true,
+      "timing": {
+        "blocks": [
+          {
+            "round": 0,
+            "position": 0,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.45397889614105225,
+            "host_wall_ms": 0.4569000836151342
+          },
+          {
+            "round": 0,
+            "position": 1,
+            "arm": "winograd_default",
+            "event_ms": 0.29815324147542316,
+            "host_wall_ms": 0.29977283338666894
+          },
+          {
+            "round": 0,
+            "position": 2,
+            "arm": "winograd_tuned",
+            "event_ms": 0.273696502049764,
+            "host_wall_ms": 0.2752088330453262
+          },
+          {
+            "round": 0,
+            "position": 3,
+            "arm": "winograd_tuned",
+            "event_ms": 0.27431658903757733,
+            "host_wall_ms": 0.27581383255892433
+          },
+          {
+            "round": 0,
+            "position": 4,
+            "arm": "winograd_default",
+            "event_ms": 0.29972992340723675,
+            "host_wall_ms": 0.30177366716088727
+          },
+          {
+            "round": 0,
+            "position": 5,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.46434231599171955,
+            "host_wall_ms": 0.4662608334911056
+          },
+          {
+            "round": 1,
+            "position": 0,
+            "arm": "winograd_default",
+            "event_ms": 0.30056649446487427,
+            "host_wall_ms": 0.30262449945439585
+          },
+          {
+            "round": 1,
+            "position": 1,
+            "arm": "winograd_tuned",
+            "event_ms": 0.27612658341725665,
+            "host_wall_ms": 0.2780029996453474
+          },
+          {
+            "round": 1,
+            "position": 2,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4658239285151164,
+            "host_wall_ms": 0.4677632508294967
+          },
+          {
+            "round": 1,
+            "position": 3,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4683280785878499,
+            "host_wall_ms": 0.47033999968941015
+          },
+          {
+            "round": 1,
+            "position": 4,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2780565818150838,
+            "host_wall_ms": 0.2798179993988015
+          },
+          {
+            "round": 1,
+            "position": 5,
+            "arm": "winograd_default",
+            "event_ms": 0.3016098340352376,
+            "host_wall_ms": 0.30328950015245937
+          },
+          {
+            "round": 2,
+            "position": 0,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2764565745989482,
+            "host_wall_ms": 0.2781679989614834
+          },
+          {
+            "round": 2,
+            "position": 1,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.46464558442433673,
+            "host_wall_ms": 0.4663025004750428
+          },
+          {
+            "round": 2,
+            "position": 2,
+            "arm": "winograd_default",
+            "event_ms": 0.30103649695714313,
+            "host_wall_ms": 0.30304033255864243
+          },
+          {
+            "round": 2,
+            "position": 3,
+            "arm": "winograd_default",
+            "event_ms": 0.29999907811482746,
+            "host_wall_ms": 0.30212450049778755
+          },
+          {
+            "round": 2,
+            "position": 4,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.46266643206278485,
+            "host_wall_ms": 0.46478833367776434
+          },
+          {
+            "round": 2,
+            "position": 5,
+            "arm": "winograd_tuned",
+            "event_ms": 0.27580491701761883,
+            "host_wall_ms": 0.2782763331197202
+          }
+        ],
+        "bgemm_fixed": {
+          "event_ms": 0.46449395020802814,
+          "host_wall_ms": 0.46628166698307416
+        },
+        "winograd_default": {
+          "event_ms": 0.30028278628985083,
+          "host_wall_ms": 0.30237449997609167
+        },
+        "winograd_tuned": {
+          "event_ms": 0.27596575021743774,
+          "host_wall_ms": 0.2780854993034154
+        },
+        "saved_ms": 0.02431703607241309,
+        "relative_time_saved": 0.08098045303516278,
+        "tuning_speedup": 1.0881161377933795,
+        "tuned_vs_bgemm_speedup": 1.6831579637764689
+      }
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 23,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 7,
+      "Q": 23,
+      "transformed_N": 368,
+      "direction": "fwd",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_368_1024_1024_B_8_ld_368_1024_368"
+      ],
+      "selected_solution": [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_368_1024_1024_B_8_ld_368_1024_368",
+        "Gemm_Rocblas_-1086329028",
+        "0.1932719975709915"
+      ],
+      "bgemm_vs_fp32": {
+        "nrmse": [
+          0.0002933908865386326
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "bgemm_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "default_vs_fp32": {
+        "nrmse": [
+          0.0015642229048128463
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "default_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_fp32": {
+        "nrmse": [
+          0.0015642229048128463
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "tuned_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_default": {
+        "nrmse": [
+          0.0
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "validation_pass": true,
+      "timing": {
+        "blocks": [
+          {
+            "round": 0,
+            "position": 0,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.48219215869903564,
+            "host_wall_ms": 0.4847440832236316
+          },
+          {
+            "round": 0,
+            "position": 1,
+            "arm": "winograd_default",
+            "event_ms": 0.25057242314020794,
+            "host_wall_ms": 0.25315650054835714
+          },
+          {
+            "round": 0,
+            "position": 2,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2514956593513489,
+            "host_wall_ms": 0.2536039998328003
+          },
+          {
+            "round": 0,
+            "position": 3,
+            "arm": "winograd_tuned",
+            "event_ms": 0.25169825553894043,
+            "host_wall_ms": 0.25367566680264036
+          },
+          {
+            "round": 0,
+            "position": 4,
+            "arm": "winograd_default",
+            "event_ms": 0.2528332471847534,
+            "host_wall_ms": 0.25474649980120984
+          },
+          {
+            "round": 0,
+            "position": 5,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4950905640920003,
+            "host_wall_ms": 0.4975505835318472
+          },
+          {
+            "round": 1,
+            "position": 0,
+            "arm": "winograd_default",
+            "event_ms": 0.2542932430903117,
+            "host_wall_ms": 0.2567839170903123
+          },
+          {
+            "round": 1,
+            "position": 1,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2530073324839274,
+            "host_wall_ms": 0.2553748333108767
+          },
+          {
+            "round": 1,
+            "position": 2,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.49594982465108234,
+            "host_wall_ms": 0.4980980835777397
+          },
+          {
+            "round": 1,
+            "position": 3,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4964255889256795,
+            "host_wall_ms": 0.49892891668908607
+          },
+          {
+            "round": 1,
+            "position": 4,
+            "arm": "winograd_tuned",
+            "event_ms": 0.253114918867747,
+            "host_wall_ms": 0.2550148334800421
+          },
+          {
+            "round": 1,
+            "position": 5,
+            "arm": "winograd_default",
+            "event_ms": 0.25310983260472614,
+            "host_wall_ms": 0.25476816639032523
+          },
+          {
+            "round": 2,
+            "position": 0,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2521865765253703,
+            "host_wall_ms": 0.2537815004567771
+          },
+          {
+            "round": 2,
+            "position": 1,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4941048224767049,
+            "host_wall_ms": 0.495696417298556
+          },
+          {
+            "round": 2,
+            "position": 2,
+            "arm": "winograd_default",
+            "event_ms": 0.25372650225957233,
+            "host_wall_ms": 0.2554923339630477
+          },
+          {
+            "round": 2,
+            "position": 3,
+            "arm": "winograd_default",
+            "event_ms": 0.2531399130821228,
+            "host_wall_ms": 0.25520733349064056
+          },
+          {
+            "round": 2,
+            "position": 4,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.49589566389719647,
+            "host_wall_ms": 0.49751058274220367
+          },
+          {
+            "round": 2,
+            "position": 5,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2526432474454244,
+            "host_wall_ms": 0.2544048329582438
+          }
+        ],
+        "bgemm_fixed": {
+          "event_ms": 0.4954931139945984,
+          "host_wall_ms": 0.4975305831370255
+        },
+        "winograd_default": {
+          "event_ms": 0.25312487284342444,
+          "host_wall_ms": 0.2549877499404829
+        },
+        "winograd_tuned": {
+          "event_ms": 0.25241491198539734,
+          "host_wall_ms": 0.2540931667075105
+        },
+        "saved_ms": 0.0007099608580271033,
+        "relative_time_saved": 0.0028047850456255404,
+        "tuning_speedup": 1.0028126739915753,
+        "tuned_vs_bgemm_speedup": 1.963010465971454
+      }
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 23,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 7,
+      "Q": 23,
+      "transformed_N": 368,
+      "direction": "dx",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_368_1024_1024_B_8_ld_368_1024_368"
+      ],
+      "selected_solution": [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_368_1024_1024_B_8_ld_368_1024_368",
+        "Default",
+        "0.18867994919419287"
+      ],
+      "bgemm_vs_fp32": {
+        "nrmse": [
+          0.0002959741561893532
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "bgemm_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "default_vs_fp32": {
+        "nrmse": [
+          0.0015465547459183851
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "default_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_fp32": {
+        "nrmse": [
+          0.0015465547459183851
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "tuned_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_default": {
+        "nrmse": [
+          0.0
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "validation_pass": true,
+      "timing": {
+        "blocks": [
+          {
+            "round": 0,
+            "position": 0,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.42643733819325763,
+            "host_wall_ms": 0.42882941609908204
+          },
+          {
+            "round": 0,
+            "position": 1,
+            "arm": "winograd_default",
+            "event_ms": 0.23864324887593588,
+            "host_wall_ms": 0.2404057510527006
+          },
+          {
+            "round": 0,
+            "position": 2,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2398432493209839,
+            "host_wall_ms": 0.2415740830959597
+          },
+          {
+            "round": 0,
+            "position": 3,
+            "arm": "winograd_tuned",
+            "event_ms": 0.23899992307027182,
+            "host_wall_ms": 0.2407241663604509
+          },
+          {
+            "round": 0,
+            "position": 4,
+            "arm": "winograd_default",
+            "event_ms": 0.23948991298675537,
+            "host_wall_ms": 0.24111333308004154
+          },
+          {
+            "round": 0,
+            "position": 5,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.43954817454020184,
+            "host_wall_ms": 0.4410810834087897
+          },
+          {
+            "round": 1,
+            "position": 0,
+            "arm": "winograd_default",
+            "event_ms": 0.24264649550120035,
+            "host_wall_ms": 0.2441124161123298
+          },
+          {
+            "round": 1,
+            "position": 1,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2416432499885559,
+            "host_wall_ms": 0.24362908273663683
+          },
+          {
+            "round": 1,
+            "position": 2,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.43878650665283203,
+            "host_wall_ms": 0.44046516632079147
+          },
+          {
+            "round": 1,
+            "position": 3,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4417639970779419,
+            "host_wall_ms": 0.4433793328644242
+          },
+          {
+            "round": 1,
+            "position": 4,
+            "arm": "winograd_tuned",
+            "event_ms": 0.24428983529408774,
+            "host_wall_ms": 0.24587908289201246
+          },
+          {
+            "round": 1,
+            "position": 5,
+            "arm": "winograd_default",
+            "event_ms": 0.24330991506576538,
+            "host_wall_ms": 0.24499991680689467
+          },
+          {
+            "round": 2,
+            "position": 0,
+            "arm": "winograd_tuned",
+            "event_ms": 0.24278408288955688,
+            "host_wall_ms": 0.2445515832126451
+          },
+          {
+            "round": 2,
+            "position": 1,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4385664065678914,
+            "host_wall_ms": 0.44028016660983366
+          },
+          {
+            "round": 2,
+            "position": 2,
+            "arm": "winograd_default",
+            "event_ms": 0.2423232396443685,
+            "host_wall_ms": 0.2438532501400914
+          },
+          {
+            "round": 2,
+            "position": 3,
+            "arm": "winograd_default",
+            "event_ms": 0.2414532502492269,
+            "host_wall_ms": 0.24324575012239316
+          },
+          {
+            "round": 2,
+            "position": 4,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.43721723556518555,
+            "host_wall_ms": 0.43914266643696465
+          },
+          {
+            "round": 2,
+            "position": 5,
+            "arm": "winograd_tuned",
+            "event_ms": 0.24270657698313394,
+            "host_wall_ms": 0.2449599172299107
+          }
+        ],
+        "bgemm_fixed": {
+          "event_ms": 0.4386764566103617,
+          "host_wall_ms": 0.4403726664653126
+        },
+        "winograd_default": {
+          "event_ms": 0.2418882449467977,
+          "host_wall_ms": 0.24354950013124227
+        },
+        "winograd_tuned": {
+          "event_ms": 0.2421749134858449,
+          "host_wall_ms": 0.24409033297464097
+        },
+        "saved_ms": -0.00028666853904721346,
+        "relative_time_saved": -0.0011851280293106636,
+        "tuning_speedup": 0.9988162748365595,
+        "tuned_vs_bgemm_speedup": 1.8114033790539674
+      }
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 23,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 7,
+      "Q": 23,
+      "transformed_N": 368,
+      "direction": "dw",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_368_B_8_ld_368_368_1024"
+      ],
+      "selected_solution": [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_368_B_8_ld_368_368_1024",
+        "Gemm_Rocblas_-1086327935",
+        "0.17994394972920422"
+      ],
+      "bgemm_vs_fp32": {
+        "nrmse": [
+          0.00020759672637395295
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "bgemm_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "default_vs_fp32": {
+        "nrmse": [
+          0.0015550587672335263
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "default_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_fp32": {
+        "nrmse": [
+          0.0015550587672335263
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "tuned_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_default": {
+        "nrmse": [
+          0.0
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "validation_pass": true,
+      "timing": {
+        "blocks": [
+          {
+            "round": 0,
+            "position": 0,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.41344718138376874,
+            "host_wall_ms": 0.4176894993482468
+          },
+          {
+            "round": 0,
+            "position": 1,
+            "arm": "winograd_default",
+            "event_ms": 0.26254574457804364,
+            "host_wall_ms": 0.264998083972993
+          },
+          {
+            "round": 0,
+            "position": 2,
+            "arm": "winograd_tuned",
+            "event_ms": 0.24018659194310507,
+            "host_wall_ms": 0.24233991643995978
+          },
+          {
+            "round": 0,
+            "position": 3,
+            "arm": "winograd_tuned",
+            "event_ms": 0.24044825633366904,
+            "host_wall_ms": 0.24248491657393365
+          },
+          {
+            "round": 0,
+            "position": 4,
+            "arm": "winograd_default",
+            "event_ms": 0.2655506730079651,
+            "host_wall_ms": 0.26756649943611893
+          },
+          {
+            "round": 0,
+            "position": 5,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.42733816305796307,
+            "host_wall_ms": 0.42942941702979925
+          },
+          {
+            "round": 1,
+            "position": 0,
+            "arm": "winograd_default",
+            "event_ms": 0.26719075441360474,
+            "host_wall_ms": 0.2692522502911743
+          },
+          {
+            "round": 1,
+            "position": 1,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2437231739362081,
+            "host_wall_ms": 0.24586158300129077
+          },
+          {
+            "round": 1,
+            "position": 2,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4291348457336426,
+            "host_wall_ms": 0.43111191674446064
+          },
+          {
+            "round": 1,
+            "position": 3,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.43138400713602704,
+            "host_wall_ms": 0.4338327501803481
+          },
+          {
+            "round": 1,
+            "position": 4,
+            "arm": "winograd_tuned",
+            "event_ms": 0.24585074186325073,
+            "host_wall_ms": 0.24804574907951368
+          },
+          {
+            "round": 1,
+            "position": 5,
+            "arm": "winograd_default",
+            "event_ms": 0.26810650030771893,
+            "host_wall_ms": 0.2702239168381008
+          },
+          {
+            "round": 2,
+            "position": 0,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2435432473818461,
+            "host_wall_ms": 0.24546066682281284
+          },
+          {
+            "round": 2,
+            "position": 1,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.42763984203338623,
+            "host_wall_ms": 0.42967025001416914
+          },
+          {
+            "round": 2,
+            "position": 2,
+            "arm": "winograd_default",
+            "event_ms": 0.26683900753657025,
+            "host_wall_ms": 0.2688280837901402
+          },
+          {
+            "round": 2,
+            "position": 3,
+            "arm": "winograd_default",
+            "event_ms": 0.2657915751139323,
+            "host_wall_ms": 0.26796974998433143
+          },
+          {
+            "round": 2,
+            "position": 4,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4270823399225871,
+            "host_wall_ms": 0.43015191598290886
+          },
+          {
+            "round": 2,
+            "position": 5,
+            "arm": "winograd_tuned",
+            "event_ms": 0.2429432471593221,
+            "host_wall_ms": 0.24503158298709118
+          }
+        ],
+        "bgemm_fixed": {
+          "event_ms": 0.4274890025456747,
+          "host_wall_ms": 0.429911082998539
+        },
+        "winograd_default": {
+          "event_ms": 0.2663152913252513,
+          "host_wall_ms": 0.2683989168872358
+        },
+        "winograd_tuned": {
+          "event_ms": 0.2432432472705841,
+          "host_wall_ms": 0.245246124904952
+        },
+        "saved_ms": 0.023072044054667173,
+        "relative_time_saved": 0.0866343195685645,
+        "tuning_speedup": 1.0948517350987417,
+        "tuned_vs_bgemm_speedup": 1.757454759145422
+      }
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 37,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 5,
+      "Q": 37,
+      "transformed_N": 592,
+      "direction": "fwd",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_592_1024_1024_B_8_ld_592_1024_592"
+      ],
+      "selected_solution": [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_592_1024_1024_B_8_ld_592_1024_592",
+        "Gemm_Rocblas_-1086328788",
+        "0.298157948255539"
+      ],
+      "bgemm_vs_fp32": {
+        "nrmse": [
+          0.00029410878727244885
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "bgemm_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "default_vs_fp32": {
+        "nrmse": [
+          0.0016242712738873582
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "default_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_fp32": {
+        "nrmse": [
+          0.0016243410773854685
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "tuned_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_default": {
+        "nrmse": [
+          7.751004625271135e-05
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "validation_pass": true,
+      "timing": {
+        "blocks": [
+          {
+            "round": 0,
+            "position": 0,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.5407739082972208,
+            "host_wall_ms": 0.5448335832625162
+          },
+          {
+            "round": 0,
+            "position": 1,
+            "arm": "winograd_default",
+            "event_ms": 0.40285317103068036,
+            "host_wall_ms": 0.4046770833762518
+          },
+          {
+            "round": 0,
+            "position": 2,
+            "arm": "winograd_tuned",
+            "event_ms": 0.3725331624348958,
+            "host_wall_ms": 0.37468308316116844
+          },
+          {
+            "round": 0,
+            "position": 3,
+            "arm": "winograd_tuned",
+            "event_ms": 0.3731064796447754,
+            "host_wall_ms": 0.37555150023157086
+          },
+          {
+            "round": 0,
+            "position": 4,
+            "arm": "winograd_default",
+            "event_ms": 0.40429651737213135,
+            "host_wall_ms": 0.4059645834786352
+          },
+          {
+            "round": 0,
+            "position": 5,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.54730224609375,
+            "host_wall_ms": 0.5489869169347609
+          },
+          {
+            "round": 1,
+            "position": 0,
+            "arm": "winograd_default",
+            "event_ms": 0.4050556818644206,
+            "host_wall_ms": 0.40700958318969543
+          },
+          {
+            "round": 1,
+            "position": 1,
+            "arm": "winograd_tuned",
+            "event_ms": 0.3724464972813924,
+            "host_wall_ms": 0.37461150107750046
+          },
+          {
+            "round": 1,
+            "position": 2,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.546286424001058,
+            "host_wall_ms": 0.5479869165962251
+          },
+          {
+            "round": 1,
+            "position": 3,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.5457364320755005,
+            "host_wall_ms": 0.5473919166737081
+          },
+          {
+            "round": 1,
+            "position": 4,
+            "arm": "winograd_tuned",
+            "event_ms": 0.37269067764282227,
+            "host_wall_ms": 0.37461816585467506
+          },
+          {
+            "round": 1,
+            "position": 5,
+            "arm": "winograd_default",
+            "event_ms": 0.40405650933583576,
+            "host_wall_ms": 0.40601125025811297
+          },
+          {
+            "round": 2,
+            "position": 0,
+            "arm": "winograd_tuned",
+            "event_ms": 0.37263981501261395,
+            "host_wall_ms": 0.3743714999776178
+          },
+          {
+            "round": 2,
+            "position": 1,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.5462180773417155,
+            "host_wall_ms": 0.547928582818713
+          },
+          {
+            "round": 2,
+            "position": 2,
+            "arm": "winograd_default",
+            "event_ms": 0.4044122298558553,
+            "host_wall_ms": 0.40613958359851193
+          },
+          {
+            "round": 2,
+            "position": 3,
+            "arm": "winograd_default",
+            "event_ms": 0.40413983662923175,
+            "host_wall_ms": 0.4062312497505142
+          },
+          {
+            "round": 2,
+            "position": 4,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.5468790133794149,
+            "host_wall_ms": 0.5486052505148109
+          },
+          {
+            "round": 2,
+            "position": 5,
+            "arm": "winograd_tuned",
+            "event_ms": 0.3719464937845866,
+            "host_wall_ms": 0.37360483353647095
+          }
+        ],
+        "bgemm_fixed": {
+          "event_ms": 0.5462522506713867,
+          "host_wall_ms": 0.547957749707469
+        },
+        "winograd_default": {
+          "event_ms": 0.4042181770006815,
+          "host_wall_ms": 0.40607541692831245
+        },
+        "winograd_tuned": {
+          "event_ms": 0.3725864887237549,
+          "host_wall_ms": 0.37461483346608776
+        },
+        "saved_ms": 0.03163168827692664,
+        "relative_time_saved": 0.07825399765947019,
+        "tuning_speedup": 1.0848975720651512,
+        "tuned_vs_bgemm_speedup": 1.4661085874114776
+      }
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 37,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 5,
+      "Q": 37,
+      "transformed_N": 592,
+      "direction": "dx",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_592_1024_1024_B_8_ld_592_1024_592"
+      ],
+      "selected_solution": [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_592_1024_1024_B_8_ld_592_1024_592",
+        "Gemm_Rocblas_-1086328448",
+        "0.2941179469227791"
+      ],
+      "bgemm_vs_fp32": {
+        "nrmse": [
+          0.000296686642013577
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "bgemm_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "default_vs_fp32": {
+        "nrmse": [
+          0.0016101206759267508
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "default_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_fp32": {
+        "nrmse": [
+          0.0016101206759267508
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "tuned_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_default": {
+        "nrmse": [
+          0.0
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "validation_pass": true,
+      "timing": {
+        "blocks": [
+          {
+            "round": 0,
+            "position": 0,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.47286224365234375,
+            "host_wall_ms": 0.4753690833846728
+          },
+          {
+            "round": 0,
+            "position": 1,
+            "arm": "winograd_default",
+            "event_ms": 0.37413982550303143,
+            "host_wall_ms": 0.3759573337447364
+          },
+          {
+            "round": 0,
+            "position": 2,
+            "arm": "winograd_tuned",
+            "event_ms": 0.35604910055796307,
+            "host_wall_ms": 0.3578583333971134
+          },
+          {
+            "round": 0,
+            "position": 3,
+            "arm": "winograd_tuned",
+            "event_ms": 0.355943242708842,
+            "host_wall_ms": 0.3575866661170342
+          },
+          {
+            "round": 0,
+            "position": 4,
+            "arm": "winograd_default",
+            "event_ms": 0.3767799139022827,
+            "host_wall_ms": 0.3788822493030845
+          },
+          {
+            "round": 0,
+            "position": 5,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.48096481959025067,
+            "host_wall_ms": 0.4826848332110482
+          },
+          {
+            "round": 1,
+            "position": 0,
+            "arm": "winograd_default",
+            "event_ms": 0.37789984544118244,
+            "host_wall_ms": 0.37961724956403486
+          },
+          {
+            "round": 1,
+            "position": 1,
+            "arm": "winograd_tuned",
+            "event_ms": 0.3583231767018636,
+            "host_wall_ms": 0.36010741678182967
+          },
+          {
+            "round": 1,
+            "position": 2,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.48008398214975995,
+            "host_wall_ms": 0.4817699167081931
+          },
+          {
+            "round": 1,
+            "position": 3,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.47994474569956463,
+            "host_wall_ms": 0.48171900076946866
+          },
+          {
+            "round": 1,
+            "position": 4,
+            "arm": "winograd_tuned",
+            "event_ms": 0.35847318172454834,
+            "host_wall_ms": 0.36014824945596047
+          },
+          {
+            "round": 1,
+            "position": 5,
+            "arm": "winograd_default",
+            "event_ms": 0.37707316875457764,
+            "host_wall_ms": 0.37885141622003476
+          },
+          {
+            "round": 2,
+            "position": 0,
+            "arm": "winograd_tuned",
+            "event_ms": 0.3575681845347087,
+            "host_wall_ms": 0.35926158307120204
+          },
+          {
+            "round": 2,
+            "position": 1,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.48056817054748535,
+            "host_wall_ms": 0.48224825028834556
+          },
+          {
+            "round": 2,
+            "position": 2,
+            "arm": "winograd_default",
+            "event_ms": 0.3773239850997925,
+            "host_wall_ms": 0.37903233290611144
+          },
+          {
+            "round": 2,
+            "position": 3,
+            "arm": "winograd_default",
+            "event_ms": 0.376548171043396,
+            "host_wall_ms": 0.37826724898574565
+          },
+          {
+            "round": 2,
+            "position": 4,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4803147315979004,
+            "host_wall_ms": 0.48206158317043446
+          },
+          {
+            "round": 2,
+            "position": 5,
+            "arm": "winograd_tuned",
+            "event_ms": 0.3574199279149373,
+            "host_wall_ms": 0.3594466664556724
+          }
+        ],
+        "bgemm_fixed": {
+          "event_ms": 0.4801993568738302,
+          "host_wall_ms": 0.48191574993931374
+        },
+        "winograd_default": {
+          "event_ms": 0.3769265413284302,
+          "host_wall_ms": 0.37886683276155964
+        },
+        "winograd_tuned": {
+          "event_ms": 0.357494056224823,
+          "host_wall_ms": 0.3593541247634372
+        },
+        "saved_ms": 0.019432485103607178,
+        "relative_time_saved": 0.051555098866532,
+        "tuning_speedup": 1.054357505433283,
+        "tuned_vs_bgemm_speedup": 1.343237316851611
+      }
+    },
+    {
+      "tile": 4,
+      "alpha": 8,
+      "period": 37,
+      "B": 8,
+      "CI": 1024,
+      "CO": 1024,
+      "H": 5,
+      "Q": 37,
+      "transformed_N": 592,
+      "direction": "dw",
+      "gemm_key": [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_592_B_8_ld_592_592_1024"
+      ],
+      "selected_solution": [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_592_B_8_ld_592_592_1024",
+        "Gemm_Rocblas_-1086327935",
+        "0.28746195137500763"
+      ],
+      "bgemm_vs_fp32": {
+        "nrmse": [
+          0.0002076300593493626
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "bgemm_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "default_vs_fp32": {
+        "nrmse": [
+          0.001594890843878121
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "default_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_fp32": {
+        "nrmse": [
+          0.001594890843878121
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "tuned_repeatability": {
+        "pass_gate": true,
+        "observations": 16,
+        "requested": 16
+      },
+      "tuned_vs_default": {
+        "nrmse": [
+          0.0
+        ],
+        "all_finite": true,
+        "outputs_half": true,
+        "pass_gate": true
+      },
+      "validation_pass": true,
+      "timing": {
+        "blocks": [
+          {
+            "round": 0,
+            "position": 0,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4748956759770711,
+            "host_wall_ms": 0.4780774167253791
+          },
+          {
+            "round": 0,
+            "position": 1,
+            "arm": "winograd_default",
+            "event_ms": 0.5782997608184814,
+            "host_wall_ms": 0.5799116661364678
+          },
+          {
+            "round": 0,
+            "position": 2,
+            "arm": "winograd_tuned",
+            "event_ms": 0.358659823735555,
+            "host_wall_ms": 0.3603674170638745
+          },
+          {
+            "round": 0,
+            "position": 3,
+            "arm": "winograd_tuned",
+            "event_ms": 0.3651390075683594,
+            "host_wall_ms": 0.36686066717569094
+          },
+          {
+            "round": 0,
+            "position": 4,
+            "arm": "winograd_default",
+            "event_ms": 0.5740606784820557,
+            "host_wall_ms": 0.5763267496755967
+          },
+          {
+            "round": 0,
+            "position": 5,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4762924114863078,
+            "host_wall_ms": 0.4779349158828457
+          },
+          {
+            "round": 1,
+            "position": 0,
+            "arm": "winograd_default",
+            "event_ms": 0.5691630840301514,
+            "host_wall_ms": 0.5708109165425412
+          },
+          {
+            "round": 1,
+            "position": 1,
+            "arm": "winograd_tuned",
+            "event_ms": 0.36086992422739667,
+            "host_wall_ms": 0.3624765825710104
+          },
+          {
+            "round": 1,
+            "position": 2,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.48085232575734455,
+            "host_wall_ms": 0.48252900038884644
+          },
+          {
+            "round": 1,
+            "position": 3,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4870314995447795,
+            "host_wall_ms": 0.48873733370176825
+          },
+          {
+            "round": 1,
+            "position": 4,
+            "arm": "winograd_tuned",
+            "event_ms": 0.37370232741038006,
+            "host_wall_ms": 0.3753814999072347
+          },
+          {
+            "round": 1,
+            "position": 5,
+            "arm": "winograd_default",
+            "event_ms": 0.5741931597391764,
+            "host_wall_ms": 0.5759842509481435
+          },
+          {
+            "round": 2,
+            "position": 0,
+            "arm": "winograd_tuned",
+            "event_ms": 0.36068232854207355,
+            "host_wall_ms": 0.36364908373798244
+          },
+          {
+            "round": 2,
+            "position": 1,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.48128147919972736,
+            "host_wall_ms": 0.483305750094587
+          },
+          {
+            "round": 2,
+            "position": 2,
+            "arm": "winograd_default",
+            "event_ms": 0.58051065603892,
+            "host_wall_ms": 0.5822225005734557
+          },
+          {
+            "round": 2,
+            "position": 3,
+            "arm": "winograd_default",
+            "event_ms": 0.5515431563059489,
+            "host_wall_ms": 0.553607749073611
+          },
+          {
+            "round": 2,
+            "position": 4,
+            "arm": "bgemm_fixed",
+            "event_ms": 0.4716731707255046,
+            "host_wall_ms": 0.4734857502626255
+          },
+          {
+            "round": 2,
+            "position": 5,
+            "arm": "winograd_tuned",
+            "event_ms": 0.3640798330307007,
+            "host_wall_ms": 0.3660414998497193
+          }
+        ],
+        "bgemm_fixed": {
+          "event_ms": 0.47857236862182617,
+          "host_wall_ms": 0.4803032085571128
+        },
+        "winograd_default": {
+          "event_ms": 0.574126919110616,
+          "host_wall_ms": 0.5761555003118701
+        },
+        "winograd_tuned": {
+          "event_ms": 0.3624748786290487,
+          "host_wall_ms": 0.36484529179385083
+        },
+        "saved_ms": 0.21165204048156727,
+        "relative_time_saved": 0.36865026431688475,
+        "tuning_speedup": 1.5839081629107015,
+        "tuned_vs_bgemm_speedup": 1.320291134193578
+      }
+    }
+  ],
+  "validators": [
+    [
+      "PT_VERSION",
+      "2.11.0"
+    ],
+    [
+      "HIP_VERSION",
+      "715"
+    ],
+    [
+      "HIPBLASLT_VERSION",
+      "100401-8d1ae90e"
+    ],
+    [
+      "GCN_ARCH_NAME",
+      "gfx1030"
+    ],
+    [
+      "ROCBLAS_VERSION",
+      "5.6.0.8d1ae90e"
+    ]
+  ],
+  "source_sha256": {
+    "src/v7_winograd.hip": "2e83947e44edee733c765ebf096c68634a5665461d0f8f6c3d61ad010968feea",
+    "src/v7_winograd_cpp.h": "9e591a9ef6c83e7734ecbac5464518f01b35f9528ed8dcf08f1aa7182a1ea91e",
+    "src/rdna2_applio_full.hip": "1a6a315b83b5b74056553ef44bbf48c30b1e9feff9d1520ed2f60dab297c1aeb",
+    "src/applio_hip_cpp.cpp": "3b6fb75181ecbee5525af41dee3d81fda9412b1cd87ed6f91609741465d97492",
+    "src/librdna2_applio_full.so": "238129bf76e4775caed7fe9f1597560d6436132abbd3d8b61be1160ef03d608e",
+    "src/applio_hip_cpp.cpython-312-x86_64-linux-gnu.so": "a0bf5717fc214cf56b308105b8f1455a569994e84f160f3602255041948e4b04",
+    "bench/tune_v7_winograd.py": "88a4d4cc93a5a1370e1c1e829db68de27ba021dd4bf5175af95a7aa394c3c604",
+    "bench/bench_v7_tunable.py": "6773698e98296f4a9c2adff41001a371704b3cbefc2a5992ffa54601257c751d"
+  },
+  "baseline_manifest": {
+    "source_csv": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/src/tuning/gfx1030_torch211_rocblas56.csv",
+    "source_sha256": "eabec977d2158186a6332161f521561bb8526ea06dcade1220570be483be86ce",
+    "source_bytes": 4898,
+    "source_validators": [
+      [
+        "PT_VERSION",
+        "2.11.0"
+      ],
+      [
+        "HIP_VERSION",
+        "715"
+      ],
+      [
+        "HIPBLASLT_VERSION",
+        "100401-8d1ae90e"
+      ],
+      [
+        "GCN_ARCH_NAME",
+        "gfx1030"
+      ],
+      [
+        "ROCBLAS_VERSION",
+        "5.6.0.8d1ae90e"
+      ]
+    ],
+    "source_row_count": 46,
+    "source_solutions": [
+      [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_148_192_192_B_8_ld_148_192_148",
+        "Gemm_Rocblas_-1086328957",
+        "0.015069959927350284"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_148_384_192_B_8_ld_148_192_148",
+        "Gemm_Rocblas_-1086328918",
+        "0.01884555984288454"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_148_192_384_B_8_ld_148_192_148",
+        "Gemm_Rocblas_-1086328519",
+        "0.018451169896870855"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1184_192_2304_ld_1184_2304_1184",
+        "Gemm_Rocblas_-1086328795",
+        "0.054507099986076356"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1272_1024_5120_ld_1272_5120_1272",
+        "Gemm_Rocblas_-1086329028",
+        "0.4124138153774638"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1288_1024_2560_ld_1288_2560_1288",
+        "Gemm_Rocblas_-1086328793",
+        "0.2523892489075661"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1288_1024_5120_ld_1288_5120_1288",
+        "Gemm_Rocblas_-1086328791",
+        "0.46110267052426934"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1320_1024_2560_ld_1320_2560_1320",
+        "Gemm_Rocblas_-1086328793",
+        "0.25414042055606845"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1320_1024_5120_ld_1320_5120_1320",
+        "Gemm_Rocblas_-1086328791",
+        "0.46308638993650675"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1360_1024_2560_ld_1360_2560_1360",
+        "Gemm_Rocblas_-1086328793",
+        "0.25349396973848337"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1360_1024_5120_ld_1360_5120_1360",
+        "Gemm_Rocblas_-1086328791",
+        "0.4627869832329453"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1480_1024_2560_ld_1480_2560_1480",
+        "Gemm_Rocblas_-1086328791",
+        "0.2761755383014679"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_1480_1024_5120_ld_1480_5120_1480",
+        "Gemm_Rocblas_-1086328791",
+        "0.5057214837649775"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_2560_256_1792_ld_2560_1792_2560",
+        "Gemm_Rocblas_-1086328770",
+        "0.08643907971680165"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_2624_384_960_ld_2624_960_2624",
+        "Gemm_Rocblas_-1086328804",
+        "0.08170306973159314"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_3800_512_640_ld_3800_640_3800",
+        "Gemm_Rocblas_-1086328988",
+        "0.08198669023811814"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_3808_512_640_ld_3808_640_3808",
+        "Gemm_Rocblas_-1086328757",
+        "0.07946435995399953"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_3816_512_640_ld_3816_640_3816",
+        "Gemm_Rocblas_-1086328769",
+        "0.08588027954101568"
+      ],
+      [
+        "GemmTunableOp_Half_NN",
+        "nn_400_1024_5120_ld_400_5120_400",
+        "Gemm_Rocblas_-1086328792",
+        "0.19207605957984925"
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_1184_576_768_ld_1184_576_1184",
+        "Gemm_Rocblas_-1086328437",
+        "0.05592350982129575"
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_1272_2560_1024_ld_1272_2560_1272",
+        "Gemm_Rocblas_-1086328448",
+        "0.18242175891995419"
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_1288_2560_1024_ld_1288_2560_1288",
+        "Gemm_Rocblas_-1086328438",
+        "0.22339728936553008"
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_1360_2560_1024_ld_1360_2560_1360",
+        "Gemm_Rocblas_-1086328461",
+        "0.22382084906101224"
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_25600_1408_128_ld_25600_1408_25600",
+        "Gemm_Rocblas_-1086328467",
+        "0.2567772284150124"
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_2560_1792_256_ld_2560_1792_2560",
+        "Gemm_Rocblas_-1086328448",
+        "0.07342827968299394"
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_2560_2816_256_ld_2560_2816_2560",
+        "Gemm_Rocblas_-1086328448",
+        "0.10835261963307857"
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_2624_960_384_ld_2624_960_2624",
+        "Gemm_Rocblas_-1086328437",
+        "0.07192666977643966"
+      ],
+      [
+        "GemmTunableOp_Half_NT",
+        "nt_400_5120_1024_ld_400_5120_400",
+        "Gemm_Rocblas_-1086328448",
+        "0.15598212003707881"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_1408_128_25600_ld_25600_25600_1408",
+        "Gemm_Rocblas_-1086327768",
+        "0.5302139447446453"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_1792_256_2560_ld_2560_2560_1792",
+        "Gemm_Rocblas_-1086327722",
+        "0.11714583955705166"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_192_192_1184_ld_1184_1184_192",
+        "Gemm_Rocblas_-1086327843",
+        "0.02179759992286564"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_192_384_1184_ld_1184_1184_192",
+        "Gemm_Rocblas_-1086327776",
+        "0.024350749980658296"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_2304_192_1184_ld_1184_1184_2304",
+        "Gemm_Rocblas_-1086327902",
+        "0.060087899900972845"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_2560_1024_1272_ld_1272_1272_2560",
+        "Gemm_Rocblas_-1086327709",
+        "0.19654974967241287"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_2560_1024_1288_ld_1288_1288_2560",
+        "Gemm_Rocblas_-1086327709",
+        "0.19881690919399259"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_2560_1024_1320_ld_1320_1320_2560",
+        "Gemm_Rocblas_-1086327709",
+        "0.20325048983097085"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_2560_1024_1360_ld_1360_1360_2560",
+        "Gemm_Rocblas_-1086327692",
+        "0.21027604922652238"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_2560_1024_1480_ld_1480_1480_2560",
+        "Gemm_Rocblas_-1086327709",
+        "0.22655800983309746"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_2816_256_2560_ld_2560_2560_2816",
+        "Gemm_Rocblas_-1086327725",
+        "0.17779448896646508"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_5120_1024_1272_ld_1272_1272_5120",
+        "Gemm_Rocblas_-1086327696",
+        "0.38807237728849636"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_5120_1024_1288_ld_1288_1288_5120",
+        "Gemm_Rocblas_-1086327696",
+        "0.392173801597796"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_5120_1024_1320_ld_1320_1320_5120",
+        "Gemm_Rocblas_-1086327696",
+        "0.40196875462660914"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_5120_1024_1480_ld_1480_1480_5120",
+        "Gemm_Rocblas_-1086327713",
+        "0.4495770159092817"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_576_768_1184_ld_1184_1184_576",
+        "Gemm_Rocblas_-1086327902",
+        "0.06060188978910445"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_768_256_2560_ld_2560_2560_768",
+        "Gemm_Rocblas_-1086327776",
+        "0.06976348973810673"
+      ],
+      [
+        "GemmTunableOp_Half_TN",
+        "tn_960_384_2624_ld_2624_2624_960",
+        "Gemm_Rocblas_-1086327772",
+        "0.09951143994927407"
+      ]
+    ]
+  },
+  "candidate_manifest": {
+    "source_csv": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/results/v7_winograd_tuning/candidates.csv",
+    "source_sha256": "7865aa7756fb720a5239fc169fd5151fc2a2a62e31cab7b775c387745bc5b6a9",
+    "source_bytes": 2186,
+    "source_validators": [
+      [
+        "PT_VERSION",
+        "2.11.0"
+      ],
+      [
+        "HIP_VERSION",
+        "715"
+      ],
+      [
+        "HIPBLASLT_VERSION",
+        "100401-8d1ae90e"
+      ],
+      [
+        "GCN_ARCH_NAME",
+        "gfx1030"
+      ],
+      [
+        "ROCBLAS_VERSION",
+        "5.6.0.8d1ae90e"
+      ]
+    ],
+    "source_row_count": 18,
+    "source_solutions": [
+      [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_320_1024_1024_B_8_ld_320_1024_320",
+        "Default",
+        "0.1740720987319946"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_336_1024_1024_B_8_ld_336_1024_336",
+        "Gemm_Rocblas_-1086329028",
+        "0.1916179984807968"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_352_1024_1024_B_8_ld_352_1024_352",
+        "Default",
+        "0.18939800038933752"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_368_1024_1024_B_8_ld_368_1024_368",
+        "Gemm_Rocblas_-1086329028",
+        "0.1932719975709915"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_408_1024_1024_B_8_ld_408_1024_408",
+        "Gemm_Rocblas_-1086329028",
+        "0.2614079982042312"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_NN",
+        "nn_592_1024_1024_B_8_ld_592_1024_592",
+        "Gemm_Rocblas_-1086328788",
+        "0.298157948255539"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_320_1024_1024_B_8_ld_320_1024_320",
+        "Default",
+        "0.16649199724197386"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_336_1024_1024_B_8_ld_336_1024_336",
+        "Default",
+        "0.18564199954271315"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_352_1024_1024_B_8_ld_352_1024_352",
+        "Default",
+        "0.18740000054240225"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_368_1024_1024_B_8_ld_368_1024_368",
+        "Default",
+        "0.18867994919419287"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_408_1024_1024_B_8_ld_408_1024_408",
+        "Gemm_Rocblas_-1086328438",
+        "0.25244799852371214"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_NT",
+        "nt_592_1024_1024_B_8_ld_592_1024_592",
+        "Gemm_Rocblas_-1086328448",
+        "0.2941179469227791"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_320_B_8_ld_320_320_1024",
+        "Gemm_Rocblas_-1086327935",
+        "0.14730999916791918"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_336_B_8_ld_336_336_1024",
+        "Gemm_Rocblas_-1086327907",
+        "0.15408399924635893"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_352_B_8_ld_352_352_1024",
+        "Gemm_Rocblas_-1086327935",
+        "0.17336999922990798"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_368_B_8_ld_368_368_1024",
+        "Gemm_Rocblas_-1086327935",
+        "0.17994394972920422"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_408_B_8_ld_408_408_1024",
+        "Gemm_Rocblas_-1086327935",
+        "0.20437594875693318"
+      ],
+      [
+        "GemmStridedBatchedTunableOp_Half_TN",
+        "tn_1024_1024_592_B_8_ld_592_592_1024",
+        "Gemm_Rocblas_-1086327935",
+        "0.28746195137500763"
+      ]
+    ]
+  },
+  "candidate_screen": {
+    "comparison": "elementwise allclose against the default Half GEMM output",
+    "enabled": true,
+    "atol": 0.001,
+    "rtol": 0.001,
+    "default_atol": 1e-05,
+    "default_rtol": 1e-05,
+    "explicitly_broadened": true,
+    "purpose": "candidate search only; broader explicit screening admits Half last-bit rounding differences",
+    "compute_dtype_unchanged": "FP32 accumulation with Half inputs/outputs",
+    "final_fp32_convolution_nrmse_limit": 0.002,
+    "official_mpd_dstep_nrmse_limit": 0.0007,
+    "mpd_gate_executed_by_this_bench": false
+  },
+  "candidate_screen_executed": false,
+  "fixed_keys_disjoint_from_winograd": true,
+  "tuning_ms_limit": 100,
+  "tuning_iteration_limit": 20,
+  "source_csvs_read_only": true,
+  "automatic_output_csv": "~/DevSpace/forgem/github-export/applio-rdna2-direct-hip/results/v7_winograd_tuning/replay_automatic_1268558_1795757611393947436.csv",
+  "iterations_per_timing_block": 12,
+  "symmetric_timing_rounds": 3,
+  "repeat_checks": 16,
+  "comparison": "Full allocating C++ calls: BGEMM with fixed CSV, default Winograd, tuned Winograd",
+  "compute_contract": "Half transformed operands/output, FP32 accumulation; full-batch dW reduction",
+  "official_mpd_gradient_gate_executed": false,
+  "production_dispatch_installed": false,
+  "effective_environment": {
+    "PYTORCH_TUNABLEOP_HIPBLASLT_ENABLED": "0",
+    "PYTORCH_TUNABLEOP_ROCBLAS_ENABLED": "1",
+    "PYTORCH_TUNABLEOP_ROTATING_BUFFER_SIZE": "0",
+    "PYTORCH_TUNABLEOP_VERBOSE": "0",
+    "APPLIO_HIP_WINOGRAD": "0",
+    "APPLIO_HIP_IMPLICIT": "0",
+    "APPLIO_HIP_DW_MULTIR": "0",
+    "APPLIO_HIP_WN_FUSED": "0",
+    "APPLIO_HIP_CAST_FUSED": "0",
+    "APPLIO_HIP_CPP_AUTOGRAD": "0"
+  },
+  "all_validation_pass": true,
+  "effective_flags_at_end": {
+    "enabled": true,
+    "tuning_enabled": false,
+    "record_untuned_enabled": false
+  },
+  "baseline_sha256_after": "eabec977d2158186a6332161f521561bb8526ea06dcade1220570be483be86ce",
+  "baseline_unchanged": true,
+  "source_sha256_after": {
+    "src/v7_winograd.hip": "2e83947e44edee733c765ebf096c68634a5665461d0f8f6c3d61ad010968feea",
+    "src/v7_winograd_cpp.h": "9e591a9ef6c83e7734ecbac5464518f01b35f9528ed8dcf08f1aa7182a1ea91e",
+    "src/rdna2_applio_full.hip": "1a6a315b83b5b74056553ef44bbf48c30b1e9feff9d1520ed2f60dab297c1aeb",
+    "src/applio_hip_cpp.cpp": "3b6fb75181ecbee5525af41dee3d81fda9412b1cd87ed6f91609741465d97492",
+    "src/librdna2_applio_full.so": "238129bf76e4775caed7fe9f1597560d6436132abbd3d8b61be1160ef03d608e",
+    "src/applio_hip_cpp.cpython-312-x86_64-linux-gnu.so": "a0bf5717fc214cf56b308105b8f1455a569994e84f160f3602255041948e4b04",
+    "bench/tune_v7_winograd.py": "88a4d4cc93a5a1370e1c1e829db68de27ba021dd4bf5175af95a7aa394c3c604",
+    "bench/bench_v7_tunable.py": "6773698e98296f4a9c2adff41001a371704b3cbefc2a5992ffa54601257c751d"
+  },
+  "source_unchanged": true,
+  "candidate_sha256_after": "7865aa7756fb720a5239fc169fd5151fc2a2a62e31cab7b775c387745bc5b6a9",
+  "candidate_unchanged": true
+}

@@ -1,0 +1,317 @@
+{
+  "groups": [
+    {
+      "op": "GemmTunableOp_Half_NN",
+      "signature": "nn_25600_128_896_ld_25600_896_25600",
+      "registered": 817,
+      "unsupported": 513,
+      "slow_skipped": 292,
+      "numerics_rejected": 0,
+      "numerics_passed": 12
+    },
+    {
+      "op": "GemmTunableOp_Half_NT",
+      "signature": "nt_25600_896_128_ld_25600_896_25600",
+      "registered": 817,
+      "unsupported": 673,
+      "slow_skipped": 129,
+      "numerics_rejected": 0,
+      "numerics_passed": 15
+    },
+    {
+      "op": "GemmTunableOp_Half_TN",
+      "signature": "tn_896_128_25600_ld_25600_25600_896",
+      "registered": 817,
+      "unsupported": 540,
+      "slow_skipped": 256,
+      "numerics_rejected": 9,
+      "numerics_passed": 12
+    },
+    {
+      "op": "GemmTunableOp_Half_NN",
+      "signature": "nn_25600_128_1408_ld_25600_1408_25600",
+      "registered": 817,
+      "unsupported": 513,
+      "slow_skipped": 287,
+      "numerics_rejected": 0,
+      "numerics_passed": 17
+    },
+    {
+      "op": "GemmTunableOp_Half_NT",
+      "signature": "nt_25600_1408_128_ld_25600_1408_25600",
+      "registered": 817,
+      "unsupported": 673,
+      "slow_skipped": 111,
+      "numerics_rejected": 0,
+      "numerics_passed": 33
+    },
+    {
+      "op": "GemmTunableOp_Half_TN",
+      "signature": "tn_1408_128_25600_ld_25600_25600_1408",
+      "registered": 817,
+      "unsupported": 540,
+      "slow_skipped": 261,
+      "numerics_rejected": 0,
+      "numerics_passed": 16
+    },
+    {
+      "op": "GemmTunableOp_Half_NN",
+      "signature": "nn_2560_256_768_ld_2560_768_2560",
+      "registered": 817,
+      "unsupported": 513,
+      "slow_skipped": 221,
+      "numerics_rejected": 0,
+      "numerics_passed": 83
+    },
+    {
+      "op": "GemmTunableOp_Half_NT",
+      "signature": "nt_2560_768_256_ld_2560_768_2560",
+      "registered": 817,
+      "unsupported": 673,
+      "slow_skipped": 84,
+      "numerics_rejected": 0,
+      "numerics_passed": 60
+    },
+    {
+      "op": "GemmTunableOp_Half_TN",
+      "signature": "tn_768_256_2560_ld_2560_2560_768",
+      "registered": 817,
+      "unsupported": 540,
+      "slow_skipped": 252,
+      "numerics_rejected": 0,
+      "numerics_passed": 25
+    },
+    {
+      "op": "GemmTunableOp_Half_NN",
+      "signature": "nn_2560_256_1792_ld_2560_1792_2560",
+      "registered": 817,
+      "unsupported": 493,
+      "slow_skipped": 252,
+      "numerics_rejected": 0,
+      "numerics_passed": 72
+    },
+    {
+      "op": "GemmTunableOp_Half_NT",
+      "signature": "nt_2560_1792_256_ld_2560_1792_2560",
+      "registered": 817,
+      "unsupported": 673,
+      "slow_skipped": 93,
+      "numerics_rejected": 0,
+      "numerics_passed": 51
+    },
+    {
+      "op": "GemmTunableOp_Half_TN",
+      "signature": "tn_1792_256_2560_ld_2560_2560_1792",
+      "registered": 817,
+      "unsupported": 540,
+      "slow_skipped": 252,
+      "numerics_rejected": 0,
+      "numerics_passed": 25
+    },
+    {
+      "op": "GemmTunableOp_Half_NN",
+      "signature": "nn_2560_256_2816_ld_2560_2816_2560",
+      "registered": 817,
+      "unsupported": 493,
+      "slow_skipped": 248,
+      "numerics_rejected": 0,
+      "numerics_passed": 76
+    },
+    {
+      "op": "GemmTunableOp_Half_NT",
+      "signature": "nt_2560_2816_256_ld_2560_2816_2560",
+      "registered": 817,
+      "unsupported": 673,
+      "slow_skipped": 97,
+      "numerics_rejected": 0,
+      "numerics_passed": 47
+    },
+    {
+      "op": "GemmTunableOp_Half_TN",
+      "signature": "tn_2816_256_2560_ld_2560_2560_2816",
+      "registered": 817,
+      "unsupported": 540,
+      "slow_skipped": 244,
+      "numerics_rejected": 0,
+      "numerics_passed": 33
+    },
+    {
+      "op": "GemmStridedBatchedTunableOp_Half_NN",
+      "signature": "nn_148_192_192_B_8_ld_148_192_148",
+      "registered": 817,
+      "unsupported": 513,
+      "slow_skipped": 211,
+      "numerics_rejected": 0,
+      "numerics_passed": 93
+    },
+    {
+      "op": "GemmStridedBatchedTunableOp_Half_NT",
+      "signature": "nt_148_192_192_B_8_ld_148_192_148",
+      "registered": 817,
+      "unsupported": 673,
+      "slow_skipped": 94,
+      "numerics_rejected": 0,
+      "numerics_passed": 50
+    },
+    {
+      "op": "GemmTunableOp_Half_TN",
+      "signature": "tn_192_192_1184_ld_1184_1184_192",
+      "registered": 817,
+      "unsupported": 540,
+      "slow_skipped": 232,
+      "numerics_rejected": 0,
+      "numerics_passed": 45
+    },
+    {
+      "op": "GemmStridedBatchedTunableOp_Half_NN",
+      "signature": "nn_148_384_192_B_8_ld_148_192_148",
+      "registered": 817,
+      "unsupported": 513,
+      "slow_skipped": 251,
+      "numerics_rejected": 0,
+      "numerics_passed": 53
+    },
+    {
+      "op": "GemmStridedBatchedTunableOp_Half_NT",
+      "signature": "nt_148_192_384_B_8_ld_148_192_148",
+      "registered": 817,
+      "unsupported": 673,
+      "slow_skipped": 124,
+      "numerics_rejected": 0,
+      "numerics_passed": 20
+    },
+    {
+      "op": "GemmTunableOp_Half_TN",
+      "signature": "tn_192_384_1184_ld_1184_1184_192",
+      "registered": 817,
+      "unsupported": 540,
+      "slow_skipped": 262,
+      "numerics_rejected": 0,
+      "numerics_passed": 15
+    },
+    {
+      "op": "GemmTunableOp_Half_NN",
+      "signature": "nn_2624_384_960_ld_2624_960_2624",
+      "registered": 817,
+      "unsupported": 513,
+      "slow_skipped": 219,
+      "numerics_rejected": 0,
+      "numerics_passed": 85
+    },
+    {
+      "op": "GemmTunableOp_Half_NT",
+      "signature": "nt_2624_960_384_ld_2624_960_2624",
+      "registered": 817,
+      "unsupported": 673,
+      "slow_skipped": 86,
+      "numerics_rejected": 0,
+      "numerics_passed": 58
+    },
+    {
+      "op": "GemmTunableOp_Half_TN",
+      "signature": "tn_960_384_2624_ld_2624_2624_960",
+      "registered": 817,
+      "unsupported": 540,
+      "slow_skipped": 203,
+      "numerics_rejected": 0,
+      "numerics_passed": 74
+    },
+    {
+      "op": "GemmTunableOp_Half_NN",
+      "signature": "nn_1184_768_576_ld_1184_576_1184",
+      "registered": 817,
+      "unsupported": 513,
+      "slow_skipped": 246,
+      "numerics_rejected": 0,
+      "numerics_passed": 58
+    },
+    {
+      "op": "GemmTunableOp_Half_NT",
+      "signature": "nt_1184_576_768_ld_1184_576_1184",
+      "registered": 817,
+      "unsupported": 672,
+      "slow_skipped": 105,
+      "numerics_rejected": 0,
+      "numerics_passed": 40
+    },
+    {
+      "op": "GemmTunableOp_Half_TN",
+      "signature": "tn_576_768_1184_ld_1184_1184_576",
+      "registered": 817,
+      "unsupported": 540,
+      "slow_skipped": 182,
+      "numerics_rejected": 0,
+      "numerics_passed": 95
+    },
+    {
+      "op": "GemmTunableOp_Half_NN",
+      "signature": "nn_1184_192_2304_ld_1184_2304_1184",
+      "registered": 817,
+      "unsupported": 493,
+      "slow_skipped": 308,
+      "numerics_rejected": 0,
+      "numerics_passed": 16
+    },
+    {
+      "op": "GemmTunableOp_Half_NT",
+      "signature": "nt_1184_2304_192_ld_1184_2304_1184",
+      "registered": 817,
+      "unsupported": 673,
+      "slow_skipped": 82,
+      "numerics_rejected": 0,
+      "numerics_passed": 62
+    },
+    {
+      "op": "GemmTunableOp_Half_TN",
+      "signature": "tn_2304_192_1184_ld_1184_1184_2304",
+      "registered": 817,
+      "unsupported": 540,
+      "slow_skipped": 198,
+      "numerics_rejected": 0,
+      "numerics_passed": 79
+    },
+    {
+      "op": "GemmTunableOp_Half_NN",
+      "signature": "nn_400_1024_5120_ld_400_5120_400",
+      "registered": 817,
+      "unsupported": 493,
+      "slow_skipped": 292,
+      "numerics_rejected": 0,
+      "numerics_passed": 32
+    },
+    {
+      "op": "GemmTunableOp_Half_NT",
+      "signature": "nt_400_5120_1024_ld_400_5120_400",
+      "registered": 817,
+      "unsupported": 652,
+      "slow_skipped": 108,
+      "numerics_rejected": 0,
+      "numerics_passed": 57
+    },
+    {
+      "op": "GemmTunableOp_Half_TN",
+      "signature": "tn_5120_1024_400_ld_400_400_5120",
+      "registered": 817,
+      "unsupported": 578,
+      "slow_skipped": 199,
+      "numerics_rejected": 0,
+      "numerics_passed": 40
+    }
+  ],
+  "verbose_candidate_log_available": true,
+  "candidate_screen": {
+    "comparison": "elementwise allclose against the default Half GEMM output",
+    "enabled": true,
+    "atol": 0.001,
+    "rtol": 0.001,
+    "default_atol": 1e-05,
+    "default_rtol": 1e-05,
+    "explicitly_broadened": true,
+    "purpose": "candidate search only; broader explicit screening admits Half last-bit rounding differences",
+    "compute_dtype_unchanged": "FP32 accumulation with Half inputs/outputs",
+    "final_fp32_convolution_nrmse_limit": 0.002,
+    "official_mpd_dstep_nrmse_limit": 0.0007,
+    "mpd_gate_executed_by_this_bench": false
+  },
+  "note": "Numerical rejection under allclose atol=0.001, rtol=0.001 is not evidence of no faster FP32-compute solution. Candidate screening is separate from unchanged final convolution/MPD gates."
+}

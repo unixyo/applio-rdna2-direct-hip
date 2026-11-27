@@ -1,0 +1,262 @@
+{
+  "schema": "applio_v7_fusion_verification",
+  "casts": {
+    "cases": [
+      {
+        "n": 1,
+        "dtype": "torch.float16",
+        "fwd_bits_exact": true,
+        "bwd_bits_exact": true
+      },
+      {
+        "n": 1,
+        "dtype": "torch.float32",
+        "fwd_bits_exact": true,
+        "bwd_bits_exact": true
+      },
+      {
+        "n": 3,
+        "dtype": "torch.float16",
+        "fwd_bits_exact": true,
+        "bwd_bits_exact": true
+      },
+      {
+        "n": 3,
+        "dtype": "torch.float32",
+        "fwd_bits_exact": true,
+        "bwd_bits_exact": true
+      },
+      {
+        "n": 4,
+        "dtype": "torch.float16",
+        "fwd_bits_exact": true,
+        "bwd_bits_exact": true
+      },
+      {
+        "n": 4,
+        "dtype": "torch.float32",
+        "fwd_bits_exact": true,
+        "bwd_bits_exact": true
+      },
+      {
+        "n": 7,
+        "dtype": "torch.float16",
+        "fwd_bits_exact": true,
+        "bwd_bits_exact": true
+      },
+      {
+        "n": 7,
+        "dtype": "torch.float32",
+        "fwd_bits_exact": true,
+        "bwd_bits_exact": true
+      },
+      {
+        "n": 1023,
+        "dtype": "torch.float16",
+        "fwd_bits_exact": true,
+        "bwd_bits_exact": true
+      },
+      {
+        "n": 1023,
+        "dtype": "torch.float32",
+        "fwd_bits_exact": true,
+        "bwd_bits_exact": true
+      },
+      {
+        "n": 1024,
+        "dtype": "torch.float16",
+        "fwd_bits_exact": true,
+        "bwd_bits_exact": true
+      },
+      {
+        "n": 1024,
+        "dtype": "torch.float32",
+        "fwd_bits_exact": true,
+        "bwd_bits_exact": true
+      },
+      {
+        "n": 1025,
+        "dtype": "torch.float16",
+        "fwd_bits_exact": true,
+        "bwd_bits_exact": true
+      },
+      {
+        "n": 1025,
+        "dtype": "torch.float32",
+        "fwd_bits_exact": true,
+        "bwd_bits_exact": true
+      },
+      {
+        "n": 65539,
+        "dtype": "torch.float16",
+        "fwd_bits_exact": true,
+        "bwd_bits_exact": true
+      },
+      {
+        "n": 65539,
+        "dtype": "torch.float32",
+        "fwd_bits_exact": true,
+        "bwd_bits_exact": true
+      }
+    ],
+    "all_finite_fp16_midpoint_ties": true,
+    "noncontiguous_input": true,
+    "non_grad_outputs_preserved": true,
+    "independent_real_fake_casts": true,
+    "fp32_real_fake_accumulation": true
+  },
+  "wn": [
+    {
+      "shape": [
+        32,
+        32,
+        3
+      ],
+      "fp32_fwd_nrmse": 7.247403863867858e-08,
+      "dv_nrmse": 3.1545589188023045e-08,
+      "dg_nrmse": 2.4338511751256765e-08,
+      "shadow_rounding_bits_exact": true
+    },
+    {
+      "shape": [
+        32,
+        32,
+        11
+      ],
+      "fp32_fwd_nrmse": 6.063140341702204e-08,
+      "dv_nrmse": 3.6006703941884326e-08,
+      "dg_nrmse": 4.6206968099843315e-08,
+      "shadow_rounding_bits_exact": true
+    },
+    {
+      "shape": [
+        64,
+        64,
+        7
+      ],
+      "fp32_fwd_nrmse": 6.317345422560425e-08,
+      "dv_nrmse": 4.555389693026235e-08,
+      "dg_nrmse": 3.30643442054817e-08,
+      "shadow_rounding_bits_exact": true
+    },
+    {
+      "shape": [
+        128,
+        128,
+        3
+      ],
+      "fp32_fwd_nrmse": 6.492140138152222e-08,
+      "dv_nrmse": 4.5649302648028106e-08,
+      "dg_nrmse": 3.52596887688173e-08,
+      "shadow_rounding_bits_exact": true
+    },
+    {
+      "shape": [
+        128,
+        128,
+        11
+      ],
+      "fp32_fwd_nrmse": 5.940021591506559e-08,
+      "dv_nrmse": 3.3587424517428305e-08,
+      "dg_nrmse": 5.6679477518551013e-08,
+      "shadow_rounding_bits_exact": true
+    },
+    {
+      "shape": [
+        256,
+        256,
+        7
+      ],
+      "fp32_fwd_nrmse": 6.059750260818532e-08,
+      "dv_nrmse": 3.395265822579958e-08,
+      "dg_nrmse": 3.43185043474298e-08,
+      "shadow_rounding_bits_exact": true
+    },
+    {
+      "shape": [
+        192,
+        192,
+        5
+      ],
+      "fp32_fwd_nrmse": 6.993992351780756e-08,
+      "dv_nrmse": 4.5111567357566606e-08,
+      "dg_nrmse": 5.798679948470822e-08,
+      "shadow_rounding_bits_exact": true
+    },
+    {
+      "shape": [
+        1024,
+        512,
+        5,
+        1
+      ],
+      "fp32_fwd_nrmse": 6.57379184242392e-08,
+      "dv_nrmse": 4.2342453173637584e-08,
+      "dg_nrmse": 4.202677132885034e-08,
+      "shadow_rounding_bits_exact": true
+    },
+    {
+      "shape": [
+        1024,
+        1024,
+        5,
+        1
+      ],
+      "fp32_fwd_nrmse": 6.563985285867482e-08,
+      "dv_nrmse": 4.442590916957482e-08,
+      "dg_nrmse": 4.4675029745940975e-08,
+      "shadow_rounding_bits_exact": true
+    }
+  ],
+  "integrated_conv_casts": [
+    {
+      "op": "k1",
+      "need_x": false,
+      "fwd_bits_exact": true,
+      "backward_fp32_cast_bits_exact": true
+    },
+    {
+      "op": "k1",
+      "need_x": true,
+      "fwd_bits_exact": true,
+      "backward_fp32_cast_bits_exact": true
+    },
+    {
+      "op": "conv1d",
+      "need_x": false,
+      "fwd_bits_exact": true,
+      "backward_fp32_cast_bits_exact": true
+    },
+    {
+      "op": "conv1d",
+      "need_x": true,
+      "fwd_bits_exact": true,
+      "backward_fp32_cast_bits_exact": true
+    },
+    {
+      "op": "gconv1d",
+      "need_x": false,
+      "fwd_bits_exact": true,
+      "backward_fp32_cast_bits_exact": true
+    },
+    {
+      "op": "gconv1d",
+      "need_x": true,
+      "fwd_bits_exact": true,
+      "backward_fp32_cast_bits_exact": true
+    },
+    {
+      "op": "conv2d",
+      "need_x": false,
+      "fwd_bits_exact": true,
+      "backward_fp32_cast_bits_exact": true
+    },
+    {
+      "op": "conv2d",
+      "need_x": true,
+      "fwd_bits_exact": true,
+      "backward_fp32_cast_bits_exact": true
+    }
+  ],
+  "passed": true
+}
