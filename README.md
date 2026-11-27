@@ -107,3 +107,10 @@ APPLIO_DIRECT_HIP=0 APPLIO_DIR=/path/to/applio-lab ./run-applio-hip.sh
 - Unsupported sample rates (`32k`/`48k`), batch sizes, `RefineGAN`, or `spectral_norm` configurations fall back safely to native paths.
 - Does not modify inference (`rvc.infer.*`), which already runs at `~23.8×` realtime under `MIOPEN_FIND_MODE=FAST`.
 - `v7` experimental flags await a full 100–200 epoch vocal listening test before being promoted to default.
+
+## Acknowledgments
+
+- Direction, local training runs, and blind vocal listening evaluation: repository owner.
+- Direct HIP kernel engineering (`v6.2` and `v7` `F(4,5)` Winograd math suite): **GPT Pro**.
+- Earlier `v0.8`/`v1.0` baseline verification and handbook integration: **Claude**.
+- Multi-stage benchmark orchestration, vanilla `Applio v3.6.5` hook/overlay packaging, verification, and documentation: **Gemini**.

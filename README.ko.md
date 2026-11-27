@@ -83,3 +83,9 @@ APPLIO_DIRECT_HIP=0 APPLIO_DIR=/path/to/applio-lab ./run-applio-hip.sh  # 훅 �
 ## 적용 범위 및 한계
 - **RX 6900 XT (`gfx1030`), PyTorch `2.11.0+rocm10.0.0`, HIP `7.15`, rocBLAS `5.6.0`, 40 kHz HiFi-GAN, FP16 AMP, `batch_size=8`** 기준 검증입니다.
 - 미지원 샘플레이트(`32k`/`48k`), 배치 크기, `RefineGAN`·`spectral_norm` 설정은 안전하게 네이티브로 폴백됩니다.
+
+## 기여
+- 방향 설정, 로컬 실학습 운용 및 블라인드 보컬 청음 판정: 리포 주인.
+- Direct HIP 커널 구현(`v6.2` 및 `v7` `F(4,5)` Winograd 수식 스위트): **GPT Pro**.
+- 초기 `v0.8`/`v1.0` 기준선 검증 및 핸드북 통합: **Claude**.
+- 단계별 벤치마크 오케스트레이션, 바닐라 `Applio v3.6.5` 훅·오버레이 패키징, 검증 및 문서화: **Gemini**.
