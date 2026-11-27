@@ -18,7 +18,16 @@ fi
 
 cd "$APPLIO_DIR"
 # shellcheck disable=SC1091
-. .venv-rocm10/bin/activate
+if [ -n "${APPLIO_VENV:-}" ] && [ -f "$APPLIO_VENV/bin/activate" ]; then
+    . "$APPLIO_VENV/bin/activate"
+elif [ -f ".venv-rocm10/bin/activate" ]; then
+    . .venv-rocm10/bin/activate
+elif [ -f ".venv/bin/activate" ]; then
+    . .venv/bin/activate
+else
+    echo "ERROR: No virtualenv found (.venv-rocm10 or .venv). Set APPLIO_VENV=/path/to/venv." >&2
+    exit 1
+fi
 
 # RDNA2 (gfx1030) MIOpen safety: disable two bad solvers on gfx1030
 export MIOPEN_DEBUG_CONV_IMPLICIT_GEMM_HIP_FWD_V4R1="${MIOPEN_DEBUG_CONV_IMPLICIT_GEMM_HIP_FWD_V4R1:-0}"

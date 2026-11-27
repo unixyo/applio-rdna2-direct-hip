@@ -1,0 +1,88 @@
+diff --git a/rvc/lib/algorithm/residuals.py b/rvc/lib/algorithm/residuals.py
+index 33c3b08..ff6043f 100644
+--- a/rvc/lib/algorithm/residuals.py
++++ b/rvc/lib/algorithm/residuals.py
+@@ -6,13 +6,14 @@ from torch.nn.utils.parametrizations import weight_norm
+ 
+ from rvc.lib.algorithm.modules import WaveNet
+ from rvc.lib.algorithm.commons import get_padding, init_weights
++from rvc.lib.algorithm.fold_conv import Conv1d as DilatedConv1d
+ 
+ LRELU_SLOPE = 0.1
+ 
+ 
+ def create_conv1d_layer(channels, kernel_size, dilation):
+     return weight_norm(
+-        torch.nn.Conv1d(
++        DilatedConv1d(
+             channels,
+             channels,
+             kernel_size,
+diff --git a/rvc/train/train.py b/rvc/train/train.py
+index 8969ac7..67653cc 100644
+--- a/rvc/train/train.py
++++ b/rvc/train/train.py
+@@ -42,6 +42,7 @@ from rvc.train.utils import (
+ import rvc.lib.zluda
+ from rvc.lib.algorithm import commons
+ from rvc.train.process.extract_model import extract_model
++from rvc.train import lab_hooks
+ 
+ # Parse command line arguments
+ model_name = sys.argv[1]
+@@ -320,6 +321,8 @@ def run(
+     if torch.cuda.is_available():
+         torch.cuda.set_device(device_id)
+ 
++    lab_hooks.install_rdna2(sys.modules[__name__])
++
+     # Create datasets and dataloaders
+     from data_utils import (
+         DistributedBucketSampler,
+@@ -412,6 +415,8 @@ def run(
+         net_g = net_g.to(device)
+         net_d = net_d.to(device)
+ 
++    lab_hooks.maybe_compile(net_g, net_d)
++
+     if bf16_adamw == True and train_dtype == torch.bfloat16:
+         print("Using BFload16 AdamW optimizer")
+         from rvc.train.anyprecision_optimizer import AnyPrecisionAdamW
+@@ -646,6 +651,7 @@ def train_and_evaluate(
+         data_iterator = enumerate(train_loader)
+ 
+     epoch_recorder = EpochRecorder()
++    lab_hooks.before_epoch()
+     with tqdm(total=len(train_loader), leave=False) as pbar:
+         for batch_idx, info in data_iterator:
+             if device.type == "cuda" and not cache_data_in_gpu:
+@@ -751,15 +757,21 @@ def train_and_evaluate(
+                 scaler.unscale_(optim_g)
+                 grad_norm_g = commons.grad_norm(net_g.parameters())
+                 scaler.step(optim_g)
++                _lab_scale_before = scaler.get_scale()
+                 scaler.update()
+             else:
+                 loss_gen_all.backward()
+                 grad_norm_g = commons.grad_norm(net_g.parameters())
+                 optim_g.step()
++                _lab_scale_before = None
+ 
+             net_d.requires_grad_(True)
+ 
+             global_step += 1
++            lab_hooks.after_step(
++                global_step, scaler, experiment_dir, loss_disc, loss_gen_all,
++                grad_norm_d, grad_norm_g, _lab_scale_before,
++            )
+ 
+             # queue for rolling losses over 50 steps
+             avg_losses["grad_d_50"].append(grad_norm_d)
+@@ -904,6 +916,7 @@ def train_and_evaluate(
+                 + f" | lowest_value={lowest_value_rounded} (epoch {lowest_value['epoch']} and step {lowest_value['step']})"
+             )
+         print(record)
++        lab_hooks.after_epoch(epoch, scaler)
+ 
+         # Save weights every N epochs
+         if epoch % save_every_epoch == 0:

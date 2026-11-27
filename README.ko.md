@@ -1,10 +1,10 @@
 # Applio RDNA2 Direct HIP (`v6.2` + `v7` 수학 커널 스위트)
 
-[English README](README.md) · [`v7` 수학·Winograd 상세 보고서](V7_MATH_REPORT.md) · [최적화 핸드오프](HANDOFF_FOR_GPT6PRO.md)
+[English README](README.md) · [**순정 Applio 설치 가이드 (`INSTALL.md`)**](INSTALL.md) · [`v7` 수학·Winograd 상세 보고서](V7_MATH_REPORT.md) · [최적화 핸드오프](HANDOFF_FOR_GPT6PRO.md)
 
 **AMD Radeon RX 6900 XT (`gfx1030`, Linux ROCm 10)** 환경에서 **Applio RVC v2 (40 kHz HiFi-GAN, FP16 AMP)** 학습을 가속하는 **Direct HIP 커널 121종 (Wave32, `0 spills / 0 scratch / 0 warnings`) + PyTorch C++ 확장 Shim + Zero-sync FP64-accumulator AdamW + 커스텀 `F(4,5)` 1D Winograd & 오프라인 고정 rocBLAS TunableOp 표** 패키지입니다.
 
-`PYTHONPATH` 기반 프로세스 로컬 훅(`sitecustomize.py` → `rvc.train.lab_hooks`)으로 기존 `v0.8 + v1.0 (B+native)` 위에 적층되며, **Applio 원본 추적 파일은 1바이트도 수정하지 않고 추론 경로에도 간섭하지 않습니다.**
+순정 [IAHispano/Applio](https://github.com/IAHispano/Applio) (`v3.6.5` / `1fd0250`, MIT) 위에 바로 올릴 수 있는 2개 파일 최소 훅 패치(`patches/applio-3.6.5-hooks.patch`, `+16/-1`줄) + 자작 MIT 오버레이(`overlay/`) + 원클릭 설치 스크립트(`scripts/apply-to-vanilla-applio.sh`)를 포함하며, **추론 경로에는 간섭하지 않습니다.**
 
 ---
 
@@ -59,6 +59,8 @@
 ---
 
 ## 빌드 & 사용법
+
+> **순정 `IAHispano/Applio`에서 처음 설치하시나요?** [`INSTALL.md`](INSTALL.md)를 참고하거나 먼저 `./scripts/apply-to-vanilla-applio.sh /path/to/Applio`를 실행해 주세요.
 
 ```bash
 # 1. 빌드 (spill / scratch / warning 0 자동 게이트 포함)

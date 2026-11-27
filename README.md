@@ -1,10 +1,10 @@
 # Applio RDNA2 Direct HIP (`v6.2` + `v7` Math Suite)
 
-[한국어 README](README.ko.md) · [`v7` Math & Winograd Report (KO)](V7_MATH_REPORT.md) · [Optimization Handoff](HANDOFF_FOR_GPT6PRO.md)
+[한국어 README](README.ko.md) · [**Vanilla Applio Install Guide (`INSTALL.md`)**](INSTALL.md) · [`v7` Math & Winograd Report (KO)](V7_MATH_REPORT.md) · [Optimization Handoff](HANDOFF_FOR_GPT6PRO.md)
 
 Process-local custom **HIP kernel suite (`121` compiled kernels, `gfx1030` Wave32, `0` VGPR/SGPR spills / `0` scratch / `0` warnings)** + **PyTorch C++ extension shim** + **zero-sync FP64-accumulator AdamW** + **custom `F(4,5)` 1D Winograd & offline read-only rocBLAS TunableOp table** for **Applio RVC v2 (40 kHz HiFi-GAN, FP16 AMP)** training on **AMD Radeon RX 6900 XT (`gfx1030`, Linux ROCm 10)**.
 
-Layers cleanly on top of operating RDNA2 `v0.8 + v1.0 (B+native)` via `PYTHONPATH` (`sitecustomize.py` → `rvc.train.lab_hooks`) with **zero modifications to upstream Applio tracked files** and **zero interference with inference**.
+Includes a self-contained vanilla [IAHispano/Applio](https://github.com/IAHispano/Applio) (`v3.6.5` / `1fd0250`, MIT) overlay (`patches/applio-3.6.5-hooks.patch` + `overlay/` + `scripts/apply-to-vanilla-applio.sh`) so any RDNA2 user can deploy the full `v0.8 + v1.0 (B+native) + Direct HIP v6.2/v7` stack onto stock Applio with **zero interference with inference**.
 
 ---
 
@@ -66,6 +66,8 @@ Source: [`results/haruka_200ep_summary.json`](results/haruka_200ep_summary.json)
 ---
 
 ## Quick Start
+
+> **Starting from stock `IAHispano/Applio`?** See [`INSTALL.md`](INSTALL.md) or run `./scripts/apply-to-vanilla-applio.sh /path/to/Applio` first (applies the `+16/-1` line 2-file hook patch and installs the MIT `lab_hooks` / `rdna2_v08` / `rdna2_v10` overlay).
 
 ### 1. Build (Checks `0` Spills / `0` Scratch / `0` Warnings Automatically)
 ```bash
