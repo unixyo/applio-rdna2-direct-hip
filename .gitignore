@@ -7,5 +7,5 @@ __pycache__/
 build*/
 .env
 results/applio_train_ab/
-results/haruka_v62_200e/
+results/voice_model_b_v62_200e/
 results/tunable_runtime_*/

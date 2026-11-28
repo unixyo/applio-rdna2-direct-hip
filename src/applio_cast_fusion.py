@@ -6,10 +6,13 @@ round independently to FP16 and convert independently back to FP32 before summin
 """
 from __future__ import annotations
 import functools
+import os
 import torch
 
 _CPP = None
 _SHADOW_ATTR = "_applio_v7_half_shadow"
+_WN_ALL = os.environ.get("APPLIO_HIP_WN_ALL", "0") == "1"
+_CAST_FUSED_ENV = os.environ.get("APPLIO_HIP_CAST_FUSED", "0") == "1"
 
 
 def _cpp():
@@ -118,7 +121,10 @@ class _WeightNormShadow(torch.autograd.Function):
     @staticmethod
     def forward(ctx, v, g):
         ctx.set_materialize_grads(False)
-        w, wh, norms = _cpp().v7_weight_norm_shadow(v, g)
+        if _WN_ALL:
+            w, wh, norms = _cpp().v8_weight_norm_shadow(v, g)
+        else:
+            w, wh, norms = _cpp().v7_weight_norm_shadow(v, g)
         ctx.save_for_backward(v, g, norms)
         ctx.mark_non_differentiable(wh)
         return w, wh
@@ -129,13 +135,40 @@ class _WeightNormShadow(torch.autograd.Function):
         if grad_w is None:
             return None, None
         v, g, norms = ctx.saved_tensors
+        if _WN_ALL:
+            need_v, need_g = ctx.needs_input_grad[0], ctx.needs_input_grad[1]
+            if not need_v and not need_g:
+                return None, None
+            gv, gg = _cpp().v8_weight_norm_bwd(grad_w.contiguous(), v, g, norms, need_v, need_g)
+            return (gv if need_v else None), (gg if need_g else None)
         return torch.ops.aten._weight_norm_interface_backward.default(
             grad_w.contiguous(), v, g, norms, 0)
 
 
+def _is_gstep_frozen_mpd_direct_shape(v) -> bool:
+    if v.requires_grad:
+        return False
+    import applio_hip_hook as _hook
+    if _hook._FP16_W_CACHE is None:
+        return False
+    if v.ndim == 4 and v.size(2) == 5 and v.size(3) == 1 and v.numel() >= 327680:
+        return (v.size(0), v.size(1)) in ((512, 128), (1024, 512), (1024, 1024))
+    if v.ndim == 3 and v.size(0) == 1024 and v.size(1) == 1024 and v.size(2) == 5:
+        return True
+    return False
+
+
 def weight_norm_shadow(v, g):
-    w, wh = _WeightNormShadow.apply(v, g)
-    setattr(w, _SHADOW_ATTR, (wh, w._version))
+    cpp = _cpp()
+    if hasattr(cpp, "v8_weight_norm_autograd"):
+        # Inside frozen G-step MPD (`_FP16_W_CACHE is not None`), return initialized Half `wh`
+        # directly without allocating an unwritten FP32 buffer (safe on both Direct HIP & native AMP fallback).
+        allow_only_half = bool(_WN_ALL and _CAST_FUSED_ENV and not g.requires_grad and _is_gstep_frozen_mpd_direct_shape(v))
+        w, wh = cpp.v8_weight_norm_autograd(v, g, _WN_ALL, allow_only_half)
+    else:
+        w, wh = _WeightNormShadow.apply(v, g)
+    if w.dtype == torch.float32:
+        setattr(w, _SHADOW_ATTR, (wh, w._version))
     return w
 
 
@@ -144,11 +177,26 @@ def install_weight_norm_shadow():
     if getattr(_WeightNorm, "_applio_v7_installed", False):
         return
     native = _WeightNorm.forward
+    v10_eval_native = os.environ.get("APPLIO_HIP_V10", "0") == "1"
 
     @functools.wraps(native)
     def forward(self, weight_g, weight_v):
+        # The trained-voice pipeline is sensitive to normalized-weight rounding.
+        # Retain native eval math for v10; its versioned cache supplies Half reuse.
+        # Training/grad-enabled and legacy presets keep their existing kernel.
+        if v10_eval_native and not self.training and not torch.is_grad_enabled():
+            return native(self, weight_g, weight_v)
         v, g = weight_v, weight_g
-        if (self.dim == 0 and v.is_cuda and v.dtype == g.dtype == torch.float32 and
+        if _WN_ALL:
+            if (self.dim == 0 and v.is_cuda and v.dtype == g.dtype == torch.float32 and
+                    v.ndim >= 2 and v.size(0) >= 1 and v.numel() >= 4 and
+                    g.ndim == v.ndim and g.size(0) == v.size(0) and g.numel() == v.size(0) and
+                    v.is_contiguous() and g.is_contiguous() and
+                    not torch.is_inference_mode_enabled() and
+                    torch.is_autocast_enabled("cuda") and
+                    torch.get_autocast_dtype("cuda") == torch.float16):
+                return weight_norm_shadow(v, g)
+        elif (self.dim == 0 and v.is_cuda and v.dtype == g.dtype == torch.float32 and
                 v.ndim >= 2 and v.size(0) >= 16 and v.numel() >= 1024 * 1024 and
                 v.numel() // v.size(0) >= 128 and
                 v.numel() // v.size(0) % 4 == 0 and

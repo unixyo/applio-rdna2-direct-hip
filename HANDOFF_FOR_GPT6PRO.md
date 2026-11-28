@@ -2,7 +2,7 @@
 
 > **Target baseline:** `v6.2` (`tag: v6.2`) in this repo (`applio-rdna2-direct-hip`).
 > **Hardware / Stack:** AMD Radeon RX 6900 XT (`gfx1030`, 80 CUs, Wave32, 16 GB GDDR6, ~512 GB/s peak, no MFMA — uses `v_dot2_f32_f16` packed FP16 dot2), Linux, PyTorch `2.11.0+rocm10.0.0`, HIP `7.15`, clang `22.1.8`, MIOpen `3.6.0`.
-> **Workload:** Real operating `~/DevSpace/applio-lab/core.py train` (`naguKR_svm_v1n`, 31 steps/ep, 40 kHz HiFi-GAN, `G/D_KLM_HFG_40k`, FP16 AMP, `batch_size=8`).
+> **Workload:** Real operating `~/DevSpace/applio-lab/core.py train` (`voice_model_A`, 31 steps/ep, 40 kHz HiFi-GAN, `custom_40k_hfg_pretrain`, FP16 AMP, `batch_size=8`).
 > **Current verified baseline (`v6.2`):** **`7.112 s/ep` steady (`11.85 min / 100 ep`, `~229 ms/step`)** — `1.617×` over operating `v1.0 (B+native)` (`11.501 s/ep`).
 > **Goal:** Push below **`6.0 s/ep` (`< 10.0 min / 100 ep`, i.e., shave `>= 36 ms/step`)** without breaking numerical parity, AMP stability, or vocal audio quality.
 
@@ -132,7 +132,7 @@ This repo is part of a broader RDNA2 (`gfx1030`) kernel-engineering workspace. F
   - `strata-rdna2-phase2-research/` — `README.md`, `reports/`, `patches/`
 - **Full Direct HIP lab kernels & benchmarks (`~/DevSpace/forgem/rdna2-hip-kernels/`):**
   - Kernels: `rdna2_applio_full.hip`, `rdna2_diffusion.hip`, `rdna2_sage_flash_d64_v2.hip`, `rdna2_flash_train.hip`, `rdna2_train_fused_ops.hip`, `rdna2_int8_v4.hip`
-  - E2E benches & JSONs: `bench_qwen_e2e.py`, `bench_moss_e2e.py`, `bench_idol_50step_ab.py`, `bench_train_bwd.py`, `results/diffusion_ops.json`, `results/step4_train_bwd.json`, `results/applio_full_suite.json`, `results/haruka_v62_200e/`
+  - E2E benches & JSONs: `bench_qwen_e2e.py`, `bench_moss_e2e.py`, `bench_idol_50step_ab.py`, `bench_train_bwd.py`, `results/diffusion_ops.json`, `results/step4_train_bwd.json`, `results/applio_full_suite.json`, `results/voice_model_b_v62_200e/`
   - Raw v6 profile (5,130 rows): `results/applio_train_ab/run_v6/profile_v6_b8/profile_rows.json`
 - **Master reports & prior external adversarial audits:**
   - `~/DevSpace/forgem/REPORT.md` & `REPORT_PHASE2.md`

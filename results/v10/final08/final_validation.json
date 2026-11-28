@@ -1,0 +1,155 @@
+{
+  "captured_kst": "2026-11-28T20:56:16.068590+09:00",
+  "base_commit": "e6932c05c3d1406c922c6e66205ecafef89462bc",
+  "branch": "main",
+  "artifact_count": 101,
+  "artifact_digest_sha256": "5c378f6c4ee09a8c260f7361ae0e0a67a9b0c4f3d7f16dc3750e6df3a1d3c5cd",
+  "frozen_manifest_sha256": "db192d4b3c5d38694d527f83b83cf518947b4f8f0b3ef9fef7becb1a00ca6ba4",
+  "frozen_artifacts_currently_unchanged": true,
+  "all_eight_measurement_stages_completed": true,
+  "per_stage_hash_and_vram_gates_pass": true,
+  "source_audit_final": {
+    "tracked_count": 238,
+    "source_unchanged": true,
+    "tracked_digest": "e4510d6a5109cc6832d60a9c8d0e54bd30ef2b4577c27f802a5ca940ac8252f5"
+  },
+  "protected_git_unchanged": true,
+  "protected_entries": 13,
+  "protected_audit_scope": "read-only git identity and tracked status; no untracked/whole-directory hash audit; GIT_OPTIONAL_LOCKS=0",
+  "protected_audit_sha256": "c59c47ad43d464b504e2f2939aa416e5d4a92fe9df8f72729f85e94fc51909fb",
+  "legacy_compatibility": {
+    "applied": true,
+    "header_sha256": "f3a2ebb66a8a38e60b68eed084ef819d8ba6c7223cc3ac8efc51350a5d77b5c8",
+    "base_commit": "e6932c05c3d1406c922c6e66205ecafef89462bc",
+    "legacy_body_verbatim_equal": true,
+    "legacy_body_sha256": "9ffd49c5e9e21ee15898a01d9716f05ac67dc108950a4c51e94d1add0dd86d64",
+    "legacy_guard_first": true,
+    "scope": "Static equivalence of the active legacy K5 cache body and first dispatch guard; no claim of exhaustive old-mode runtime validation."
+  },
+  "pipeline_quality": {
+    "pipeline": {
+      "sha256": "119271923ed631120ef9c5a4e4dfb69cb37c71e8662ee5505da033ccc2fef1e2",
+      "all_measured_gates_pass": true,
+      "cases": {
+        "stock16": "PASS_MEASURED_GATES",
+        "stock60": "PASS_MEASURED_GATES",
+        "short16": "PASS_MEASURED_GATES",
+        "short60": "PASS_MEASURED_GATES"
+      },
+      "reference_scope": "Unmodified actual pipeline WAVs. Native FP32/AMP references are used only when present. Same-seed FP32/AMP includes source dtype/RNG effects; matched AMP comparisons are separate. Within-process first/last is independent only for timed_iterations>1; fresh-process ABBA repeats remain independent. SNR guards are 40 dB FP32, 55 dB same AMP, native floor minus0.5 dB; repeat NRMSE<=0.002. Multi-STFT raw metrics are reported without inventing an extra threshold."
+    },
+    "full_song": {
+      "sha256": "96430707fed48e9a580e7f1ebdffabc9a951aae98c94a96cc416ed19128155f8",
+      "all_measured_gates_pass": true,
+      "cases": {
+        "stockfull": "PASS_MEASURED_GATES"
+      },
+      "reference_scope": "Unmodified actual pipeline WAVs. Native FP32/AMP references are used only when present. Same-seed FP32/AMP includes source dtype/RNG effects; matched AMP comparisons are separate. Within-process first/last is independent only for timed_iterations>1; fresh-process ABBA repeats remain independent. SNR guards are 40 dB FP32, 55 dB same AMP, native floor minus0.5 dB; repeat NRMSE<=0.002. Multi-STFT raw metrics are reported without inventing an extra threshold."
+    }
+  },
+  "concise_summary_sha256": "a429cc5b4f75d18a862aeaae6c8552aa95b0a117d52d9386328a05e2e637ed2b",
+  "performance_targets": {
+    "40k_4s_inference_under_18ms": false,
+    "final08_v9_v10_training_under_5_91s": false,
+    "final08_v1_v10_training_under_5_91s": false
+  },
+  "whole_block_reference_diagnostics": {
+    "v10_vs_fp32_nrmse_raw": {
+      "worst": {
+        "nrmse_raw": 0.024648392781194538,
+        "edge": "db4",
+        "shape": [
+          8,
+          128,
+          3200,
+          3
+        ]
+      },
+      "cases_above_0_002": 15
+    },
+    "v10_vs_native_fp16_nrmse_raw": {
+      "worst": {
+        "nrmse_raw": 0.024666257201940524,
+        "edge": "db4",
+        "shape": [
+          8,
+          128,
+          3200,
+          3
+        ]
+      },
+      "cases_above_0_002": 7
+    },
+    "native_fp16_vs_fp32_nrmse_raw": {
+      "worst": {
+        "nrmse_raw": 0.016253085008026635,
+        "edge": "db2",
+        "shape": [
+          8,
+          32,
+          12800,
+          11
+        ]
+      },
+      "cases_above_0_002": 15
+    }
+  },
+  "patch_validation": {
+    "base_commit": "e6932c05c3d1406c922c6e66205ecafef89462bc",
+    "files": [
+      "bench/bench_applio_train_ab.py",
+      "build.sh",
+      "run-applio-hip.sh",
+      "src/applio_cast_fusion.py",
+      "src/applio_gemm_tuning.py",
+      "src/applio_hip_cpp.cpp",
+      "src/applio_hip_hook.py",
+      "src/hip_inject/sitecustomize.py",
+      "src/rdna2_applio_full.hip",
+      "src/v7_winograd_cpp.h",
+      "src/v9_coset_winograd_cpp.h",
+      "src/v9_policy.h",
+      "bench/bench_v10_crossover.py",
+      "bench/v10_cache_lifecycle_cpu.py",
+      "bench/v10_compare_shared_input.py",
+      "bench/v10_device_probe.cpp",
+      "bench/v10_guarded_job.py",
+      "bench/v10_harness_common.py",
+      "bench/v10_inference_audit.py",
+      "bench/v10_pipeline_abba.py",
+      "bench/v10_pipeline_hook_check.py",
+      "bench/v10_prepare_pipeline_inputs.py",
+      "bench/v10_prepare_runtime.py",
+      "bench/v10_profile_inference.py",
+      "bench/v10_resblock_diagnostic.py",
+      "bench/v10_run_preset.py",
+      "bench/v10_verify_build.py",
+      "bench/verify_v10_ops.py",
+      "src/v10_pipeline_hook.py",
+      "src/v10_policy.h",
+      "src/v10_resblock.hip",
+      "src/v10_resblock_cpp.h",
+      "src/v10_resblock_hook.py",
+      "src/v10_runtime.h",
+      "src/v10_runtime_cpp.h",
+      "src/v10_weight_cache.h",
+      "results/v10/assess_pipeline_quality.py"
+    ],
+    "tracked_files": 12,
+    "new_files": 25,
+    "patch_bytes": 246956,
+    "patch_sha256": "96c9bdf4552d0953fefea9974da0e5009520856d112761c4021cc2cc1acb4530",
+    "base_index_apply_check": true,
+    "current_tree_reverse_apply_check": true,
+    "whitespace_error_check": true,
+    "artifacts_unchanged": true,
+    "report_separate": "REPORT_APPLIO_V10.md is delivered separately; no patch self-hash cycle"
+  },
+  "report_bytes": 115130,
+  "report_sha256": "227326b8e7ecfdf56aa109b08ced51de796409fefb65aa1e5986543ba3638082",
+  "patch_bytes": 246956,
+  "patch_sha256": "96c9bdf4552d0953fefea9974da0e5009520856d112761c4021cc2cc1acb4530",
+  "post_task_vram_bytes": 17182720,
+  "post_task_vram_below_50_mib": true,
+  "performance_status": "5.91 s/epoch and 18 ms for 40 kHz 4 s Synthesizer remain MISS; see report for measured quality gates and reference scopes."
+}

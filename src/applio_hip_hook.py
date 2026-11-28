@@ -29,6 +29,7 @@ from pathlib import Path
 import sys
 import time
 from typing import Any
+import weakref
 
 from applio_gemm_tuning import (
     prepare_environment as _prepare_gemm_environment,
@@ -55,9 +56,23 @@ _MAT_BUF: dict[int, torch.Tensor] = {}
 _HITS: dict[str, int] = {}
 _IS_GFX1030_CACHE: dict[int, bool] = {}
 _FP16_W_CACHE: dict[int, tuple[torch.Tensor, torch.Tensor]] | None = None
+_IMPLICIT_ENV = os.environ.get("APPLIO_HIP_IMPLICIT", "0") == "1"
+_DW_MULTIR_ENV = os.environ.get("APPLIO_HIP_DW_MULTIR", "0") == "1"
 _WN_FUSED = os.environ.get("APPLIO_HIP_WN_FUSED", "0") == "1"
+_WN_ALL = os.environ.get("APPLIO_HIP_WN_ALL", "0") == "1"
 _CAST_FUSED = os.environ.get("APPLIO_HIP_CAST_FUSED", "0") == "1"
 _CPP_AUTOGRAD = os.environ.get("APPLIO_HIP_CPP_AUTOGRAD", "0") == "1"
+_ADAMW_ZIV = os.environ.get("APPLIO_HIP_ADAMW_ZIV", "0") == "1"
+_GCONV_V8 = os.environ.get("APPLIO_HIP_GCONV_V8", "0") == "1"
+_CONV_TRANSPOSE = os.environ.get("APPLIO_HIP_CONV_TRANSPOSE", "0") == "1"
+_C32_IMPLICIT = os.environ.get("APPLIO_HIP_C32_IMPLICIT", "0") == "1"
+_DW_V8 = os.environ.get("APPLIO_HIP_DW_V8", "0") == "1"
+_WINOGRAD = os.environ.get("APPLIO_HIP_WINOGRAD", "0") == "1"
+_WINOGRAD_Q11 = os.environ.get("APPLIO_HIP_WINOGRAD_Q11", "0") == "1"
+_WINOGRAD_UREUSE = os.environ.get("APPLIO_HIP_WINOGRAD_UREUSE", "0") == "1"
+_WINOGRAD_S3 = os.environ.get("APPLIO_HIP_WINOGRAD_S3", "0") == "1"
+_FUSED_UNSCALE_NORM = os.environ.get("APPLIO_HIP_FUSED_UNSCALE_NORM", "0") == "1"
+_LAST_FUSED_NORM_CACHE: tuple[tuple[Any, ...], tuple[int, ...], tuple[int, ...], torch.Tensor] | None = None
 _CAST_FUSION = None
 
 
@@ -138,7 +153,8 @@ def _is_gfx1030(dev_idx: int) -> bool:
     if dev_idx not in _IS_GFX1030_CACHE:
         try:
             arch = torch.cuda.get_device_properties(dev_idx).gcnArchName
-            _IS_GFX1030_CACHE[dev_idx] = arch.startswith("gfx1030")
+            _IS_GFX1030_CACHE[dev_idx] = arch.split(":")[0] in (("gfx1030", "gfx1031", "gfx1032")
+                if os.environ.get("APPLIO_HIP_V10", "0") == "1" else ("gfx1030",))
         except Exception:
             _IS_GFX1030_CACHE[dev_idx] = False
     return _IS_GFX1030_CACHE[dev_idx]
@@ -350,6 +366,8 @@ class DirectHIPExactAdamW(_ORIG_ADAMW):
             "t_p": torch.tensor([p.data_ptr() for p in ps], device=dev, dtype=torch.int64),
             "t_g": torch.zeros(len(ps), device=dev, dtype=torch.int64),
             "t_g_ring": [torch.zeros(len(ps), dtype=torch.int64, pin_memory=True) for _ in range(4)],
+            "t_g_events": [torch.cuda.Event(enable_timing=False) for _ in range(4)],
+            "t_g_ready": [False, False, False, False],
             "ring_idx": 0,
             "last_g_ptrs": None,
             "t_m": torch.tensor([m.data_ptr() for m in ms], device=dev, dtype=torch.int64),
@@ -365,6 +383,8 @@ class DirectHIPExactAdamW(_ORIG_ADAMW):
         return cache
 
     def zero_grad(self, set_to_none: bool = True):
+        global _LAST_FUSED_NORM_CACHE
+        _LAST_FUSED_NORM_CACHE = None
         # Strictly honor set_to_none contract (unused params with grad=None are skipped).
         if set_to_none:
             super().zero_grad(set_to_none=True)
@@ -376,6 +396,36 @@ class DirectHIPExactAdamW(_ORIG_ADAMW):
                     grads.append(p.grad)
         if grads:
             torch._foreach_zero_(grads)
+
+    def _sync_grad_ptrs(self, cache: dict[str, Any]) -> bool:
+        ps = cache["params"]
+        g_ptrs = []
+        has_any_grad = False
+        for p in ps:
+            g = p.grad
+            if g is None:
+                g_ptrs.append(0)
+            else:
+                has_any_grad = True
+                if not g.is_contiguous():
+                    g = g.contiguous()
+                    p.grad = g
+                g_ptrs.append(g.data_ptr())
+        if not has_any_grad:
+            return False
+        if g_ptrs != cache["last_g_ptrs"]:
+            ridx = cache["ring_idx"]
+            if cache["t_g_ready"][ridx]:
+                cache["t_g_events"][ridx].synchronize()
+            t_cpu = cache["t_g_ring"][ridx]
+            cache["ring_idx"] = (ridx + 1) & 3
+            t_cpu.copy_(torch.tensor(g_ptrs, dtype=torch.int64))
+            dev = cache["device"]
+            cache["t_g"].copy_(t_cpu, non_blocking=True)
+            cache["t_g_events"][ridx].record(torch.cuda.current_stream(dev))
+            cache["t_g_ready"][ridx] = True
+            cache["last_g_ptrs"] = g_ptrs
+        return True
 
     def _sync_steps_to_state(self):
         for cache in self._group_caches:
@@ -434,6 +484,8 @@ class DirectHIPExactAdamW(_ORIG_ADAMW):
 
     @torch.no_grad()
     def step(self, closure=None):
+        global _LAST_FUSED_NORM_CACHE
+        _LAST_FUSED_NORM_CACHE = None
         loss = None
         if closure is not None:
             with torch.enable_grad():
@@ -468,29 +520,8 @@ class DirectHIPExactAdamW(_ORIG_ADAMW):
                     if p.grad is not None:
                         p.grad.mul_(inv_scale)
 
-            # Update grad pointer array (ring-buffered pinned H2D only when ptrs change)
-            g_ptrs = []
-            has_any_grad = False
-            for p in ps:
-                g = p.grad
-                if g is None:
-                    g_ptrs.append(0)
-                else:
-                    has_any_grad = True
-                    if not g.is_contiguous():
-                        g = g.contiguous()
-                        p.grad = g
-                    g_ptrs.append(g.data_ptr())
-            if not has_any_grad:
+            if not self._sync_grad_ptrs(cache):
                 continue
-            if g_ptrs != cache["last_g_ptrs"]:
-                ridx = cache["ring_idx"]
-                t_cpu = cache["t_g_ring"][ridx]
-                cache["ring_idx"] = (ridx + 1) & 3
-                for idx_p, ptr_v in enumerate(g_ptrs):
-                    t_cpu[idx_p] = ptr_v
-                cache["t_g"].copy_(t_cpu, non_blocking=True)
-                cache["last_g_ptrs"] = g_ptrs
 
             b1, b2 = group["betas"]
             if cpp is not None:
@@ -527,6 +558,11 @@ class DirectHIPExactAdamW(_ORIG_ADAMW):
                 )
                 if rc != 0:
                     raise RuntimeError(f"rdna2_exact_adamw_chunked_launch failed rc={rc}")
+            if os.environ.get("APPLIO_HIP_V10", "0") == "1":
+                # Raw-pointer updates are invisible to Tensor version counters.
+                # Invalidate inference caches/autograd guards without a GPU sync;
+                # a found_inf skip conservatively invalidates the same metadata.
+                torch.autograd.graph.increment_version(ps)
         self._hip_steps += 1
         return loss
 
@@ -571,10 +607,19 @@ _MODE_ID = {"bgemm": 1, "hip": 2}
 _CPP_MODE_ID = {"bgemm": 1, "hip": 2, "nat": 3}
 
 
-def _cpp_autograd_eligible(plan):
-    # v08/v10 retain their Python/Triton callbacks and the original graph.
-    return (plan["fwd"] in _CPP_MODE_ID and plan["dx"] in _CPP_MODE_ID
-            and plan["dw"] in _CPP_MODE_ID)
+def _cpp_autograd_eligible(plan, x=None, w=None, bias=None):
+    # v08/v10 retain their Python/Triton callbacks when backward is required.
+    # Under no_grad / frozen forward-only calls, any _CPP_MODE_ID fwd can take C++ conv_forward_nograd!
+    if plan["fwd"] not in _CPP_MODE_ID:
+        return False
+    if plan["dx"] in _CPP_MODE_ID and plan["dw"] in _CPP_MODE_ID:
+        return True
+    if not torch.is_grad_enabled():
+        return True
+    if x is not None and w is not None:
+        if not (x.requires_grad or w.requires_grad or (bias is not None and bias.requires_grad)):
+            return True
+    return False
 
 
 def _cpp_conv_apply(kind, x, w, bias, S=1, D=1, P=0, G=1, plan=None):
@@ -587,8 +632,8 @@ def _cpp_conv_apply(kind, x, w, bias, S=1, D=1, P=0, G=1, plan=None):
         config = (kind, S, D, P, G, 2, 2, 2, 1)
     else:
         config = (kind, S, D, P, G, _CPP_MODE_ID[plan["fwd"]],
-                  _CPP_MODE_ID[plan["dx"]], _CPP_MODE_ID[plan["dw"]],
-                  plan["split_n" if kind == 2 else "split_t"])
+                  _CPP_MODE_ID.get(plan["dx"], 3), _CPP_MODE_ID.get(plan["dw"], 3),
+                  plan["split_n" if kind in (2, 4) else "split_t"])
     return _get_cpp().v7_conv_autograd(x, w, bias, shadow, config, _CAST_FUSED)
 
 
@@ -987,9 +1032,21 @@ def _select_conv1d_plan(B, CI, CO, TI, K, S, D, P, v08_dirs):
         if K == 3:
             return {"fwd": "hip", "dx": "hip", "dw": "hip", "split_t": 4}
     if CI == 64 and CO == 64 and T >= 512 and K in (11, 7, 3):
+        if _C32_IMPLICIT:
+            return {"fwd": "hip", "dx": "hip", "dw": "hip", "split_t": 4}
         return {"fwd": "hip" if K in (3, 7) else ("v08" if has_v08_fwd else "hip"),
                 "dx": "hip", "dw": "hip", "split_t": 4}
     if CI == 32 and CO == 32 and T >= 1024 and K in (11, 7, 3):
+        if _C32_IMPLICIT:
+            # Strict per-direction win-only policy:
+            # - K=3 training (v08 hit): v08 wins fwd (0.037ms vs 0.057ms) & dx (0.042ms vs 0.058ms)
+            # - K=11 training (v08 hit): v08 wins fwd (0.104ms vs 0.118ms), while v8 BM=32 wins dx (0.121ms vs 0.138ms, 1.14x)!
+            # - K=7 (all directions) & any arbitrary inference length T (v08 miss): v8 BM=32 wins both fwd & dx!
+            if K == 3 and has_v08_fwd and has_v08_dx:
+                return {"fwd": "v08", "dx": "v08", "dw": "hip", "split_t": 8}
+            if K == 11 and has_v08_fwd:
+                return {"fwd": "v08", "dx": "hip", "dw": "hip", "split_t": 4}
+            return {"fwd": "hip", "dx": "hip", "dw": "hip", "split_t": 8 if K == 3 else 4}
         return {"fwd": "v08" if has_v08_fwd else ("hip" if D > 1 else "nat"),
                 "dx": "v08" if has_v08_dx else ("hip" if D > 1 else "nat"),
                 "dw": "hip", "split_t": 8 if K == 3 else 4}
@@ -1009,12 +1066,98 @@ def _select_gconv1d_plan(B, CI, CO, TI, K, S, P, G):
         return None
     if (CI // G) != 4 or (CO // G) > 16 or K != 41 or S != 4 or P != 20:
         return None
+    if _GCONV_V8:
+        if G == 256 and CI == 1024 and CO == 1024:
+            return {"fwd": "hip", "dx": "hip", "dw": "hip", "split_t": 1}
+        if G == 4 and CI == 16 and CO == 64:
+            return {"fwd": "hip", "dx": "hip", "dw": "hip", "split_t": 10}
+        if G == 16 and CI == 64 and CO == 256:
+            return {"fwd": "hip", "dx": "hip", "dw": "hip", "split_t": 2}
+        if G == 64 and CI == 256 and CO == 1024:
+            return {"fwd": "hip", "dx": "hip", "dw": "hip", "split_t": 1}
     if G == 256 and CI == 1024 and CO == 1024:
         return {"fwd": "hip", "dx": "hip", "dw": "hip", "split_t": 1}
     if G == 4 and CI == 16 and CO == 64:
         return {"fwd": "nat", "dx": "hip", "dw": "hip", "split_t": 4}
     if G in (16, 64):
         return {"fwd": "nat", "dx": "hip", "dw": "nat", "split_t": 2}
+    return None
+
+
+class _HybridConvTranspose1d(torch.autograd.Function):
+    @staticmethod
+    def forward(ctx, x, w, bias, S, P, plan):
+        x, w, bias = _cast_at_conv_entry(ctx, x, w, bias)
+        ctx.save_for_backward(x, w)
+        ctx.S, ctx.P, ctx.plan = S, P, plan
+        ctx.has_bias = bias is not None
+        m_id = _MODE_ID.get(plan["fwd"], 0)
+        cpp = _get_cpp()
+        if cpp is not None and m_id:
+            return cpp.c1d_transpose_fwd(x, w, bias, S, P, m_id)
+        return F.conv_transpose1d(x, w, bias, stride=S, padding=P)
+
+    @staticmethod
+    @torch.autograd.function.once_differentiable
+    def backward(ctx, grad_output):
+        x, w = ctx.saved_tensors
+        dy = grad_output if grad_output.is_contiguous() else grad_output.contiguous()
+        S, P, plan = ctx.S, ctx.P, ctx.plan
+        need_x, need_w, need_b = ctx.needs_input_grad[:3]
+        need_b = need_b and ctx.has_bias
+        dx = dw = db = None
+
+        dx_impl = plan["dx"] if need_x else None
+        dw_impl = plan["dw"] if need_w else None
+        nat_x = dx_impl == "nat"
+        nat_w = dw_impl == "nat"
+        if nat_x or nat_w:
+            gx, gw, _ = torch.ops.aten.convolution_backward.default(
+                dy, x, w, None, [S], [P], [1], True, [0], 1, [nat_x, nat_w, False]
+            )
+            if nat_x:
+                dx = gx
+            if nat_w:
+                dw = gw
+
+        dx_m = _MODE_ID.get(dx_impl, 0)
+        dw_m = _MODE_ID.get(dw_impl, 0)
+        cpp = _get_cpp()
+        if cpp is not None and (dx_m or dw_m or need_b):
+            c_dx, c_dw, c_db = cpp.c1d_transpose_bwd(x, w, dy, S, P, dx_m, dw_m, need_b, plan["split_n"])
+            if dx_m:
+                dx = c_dx
+            if dw_m:
+                dw = c_dw
+            if need_b:
+                db = c_db
+                need_b = False
+        if need_b:
+            db = dy.sum((0, 2))
+        return (*_restore_conv_grads(ctx, dx, dw, db), None, None, None)
+
+
+def _select_conv_transpose1d_plan(B, CI, CO, TI, K, S, P):
+    if not _CONV_TRANSPOSE or B <= 0 or B > 65535 or CO > 65535 or CI > 65535 or S < 1 or S > 65535 or P < 0 or K < 1:
+        return None
+    TO = (TI - 1) * S - 2 * P + K
+    if TO <= 0 or B * max(TI, TO) > 200_000_000:
+        return None
+    # HiFi-GAN / NSF upsamplers (measured per-direction winners from bench_v8_ops_micro.py):
+    # Up 0: 512->256 K=16 S=10 P=3 (TI=32 -> TO=320): bgemm 3.02x fwd / 2.20x bwd
+    # Up 1: 256->128 K=16 S=10 P=3 (TI=320 -> TO=3200): bgemm 2.80x fwd / 2.58x bwd
+    # Up 2: 128->64  K=4  S=2  P=1 (TI=3200 -> TO=6400): bgemm fwd (0.113ms) + hip bwd (0.316ms, 3.33x)
+    # Up 3: 64->32   K=4  S=2  P=1 (TI=6400 -> TO=12800): bgemm fwd (0.095ms) + hip bwd (0.377ms, 7.32x!)
+    if K == 16 and S == 10 and P == 3 and ((CI == 512 and CO == 256) or (CI == 256 and CO == 128)):
+        return {"fwd": "bgemm", "dx": "bgemm", "dw": "bgemm", "split_n": 1}
+    if K == 4 and S == 2 and P == 1 and ((CI == 128 and CO == 64) or (CI == 64 and CO == 32)):
+        fwd_m = "bgemm" if (B * TI <= 65536) else "hip"
+        return {"fwd": fwd_m, "dx": "hip", "dw": "hip", "split_n": 8}
+    # Support arbitrary 20k/32k/48k RVC upsampler strides cleanly when requested
+    if 2 * P == K - S and CI >= 32 and CO >= 32:
+        if B * TI <= 4096:
+            return {"fwd": "bgemm", "dx": "bgemm", "dw": "bgemm", "split_n": 1}
+        return {"fwd": "hip", "dx": "hip", "dw": "hip", "split_n": 8}
     return None
 
 
@@ -1025,8 +1168,8 @@ def _select_conv2d_plan(B, CI, CO, H, Q, R, S, P, v10_entry):
     if CI == 128 and CO == 512 and R == 5 and S == 3:
         return {"fwd": "bgemm", "dx": "bgemm", "dw": "hip", "split_n": 8}
     if CI == 1024 and CO == 1024 and R == 5 and S == 1:
-        # At Q==11, MIOpen Winograd FWD is 0.44ms vs bgemm 0.58ms; keep nat there!
-        fwd_choice = "nat" if (B == 8 and Q == 11) else "bgemm"
+        # Preserve v7.0-rc1 behavior (`Q==11` fwd -> "nat") unless APPLIO_HIP_WINOGRAD_Q11=1!
+        fwd_choice = "bgemm" if ((_WINOGRAD and _WINOGRAD_Q11) or not (B == 8 and Q == 11)) else "nat"
         return {"fwd": fwd_choice, "dx": "bgemm", "dw": "bgemm", "split_n": 1}
     if CI == 32 and CO == 128 and R == 5 and S == 3:
         return {"fwd": "hip",
@@ -1052,7 +1195,12 @@ def _amp_dtypes_ok(x, w, bias) -> bool:
     return x.dtype in allowed and w.dtype in allowed and (bias is None or bias.dtype in allowed)
 
 
+_DIRECT_INSTALLED = False
+
 def install_direct_hip_conv():
+    global _DIRECT_INSTALLED
+    if _DIRECT_INSTALLED:
+        return
     _load_v08_v10_tables()
     _get_lib()  # eager load
     cpp = _get_cpp()  # eager load C++ shim
@@ -1060,8 +1208,12 @@ def install_direct_hip_conv():
         raise RuntimeError("APPLIO_HIP_CPP_AUTOGRAD requires rebuilding the C++ extension")
     if _WN_FUSED:
         _get_cast_fusion().install_weight_norm_shadow()
+    if os.environ.get("APPLIO_HIP_V9", "0") == "1":
+        import v9_weightnorm
+        v9_weightnorm.install()
     old_c1 = torch.nn.Conv1d._conv_forward
     old_c2 = torch.nn.Conv2d._conv_forward
+    old_ct1 = torch.nn.ConvTranspose1d.forward
 
     def hip_conv1d(module, x, w, bias):
         if (x.device.type != "cuda" or x.ndim != 3 or w.ndim != 3 or
@@ -1074,6 +1226,8 @@ def install_direct_hip_conv():
         G = module.groups
         B, CI, T = x.shape
         CO, _, K = w.shape
+        if B <= 0 or B > 65535 or CI > 65535 or CO > 65535 or G > 65535 or T <= 0:
+            return old_c1(module, x, w, bias)
         if G == 1:
             if K == 1 and S == 1 and P == 0 and CI >= 64 and CO >= 64 and (T > 1 or CO <= 2048):
                 tag = f"k1_{CI}_{CO}"
@@ -1086,7 +1240,7 @@ def install_direct_hip_conv():
             if plan is not None:
                 tag = f"c1d_{CI}_{CO}_K{K}_S{S}_D{D}"
                 _HITS[tag] = _HITS.get(tag, 0) + 1
-                if _CPP_AUTOGRAD and _cpp_autograd_eligible(plan):
+                if _CPP_AUTOGRAD and _cpp_autograd_eligible(plan, x, w, bias):
                     return _cpp_conv_apply(1, x, w, bias, S=S, D=D, P=P, plan=plan)
                 return _HybridConv1d.apply(*_cast_conv_inputs(x, w, bias), S, D, P, plan, v08_dirs)
         elif G > 1 and D == 1:
@@ -1108,6 +1262,8 @@ def install_direct_hip_conv():
             return old_c2(module, x, w, bias)
         B, CI, H, Q = x.shape
         CO, _, R, _ = w.shape
+        if B <= 0 or B > 65535 or CI > 65535 or CO > 65535 or H <= 0 or Q <= 0:
+            return old_c2(module, x, w, bias)
         S = module.stride[0]
         P = module.padding[0]
         v10_entry = _V10_BY_SHAPE.get(
@@ -1117,13 +1273,47 @@ def install_direct_hip_conv():
         if plan is not None:
             tag = f"c2d_{CI}_{CO}_K{R}_S{S}"
             _HITS[tag] = _HITS.get(tag, 0) + 1
-            if _CPP_AUTOGRAD and _cpp_autograd_eligible(plan):
+            if _CPP_AUTOGRAD and _cpp_autograd_eligible(plan, x, w, bias):
                 return _cpp_conv_apply(2, x, w, bias, S=S, P=P, plan=plan)
             return _HybridConv2dKx1.apply(*_cast_conv_inputs(x, w, bias), S, P, plan, v10_entry)
         return old_c2(module, x, w, bias)
 
+    def hip_conv_transpose1d(module, x, output_size=None):
+        if output_size is not None:
+            return old_ct1(module, x, output_size)
+        w = module.weight
+        bias = module.bias
+        if (x.device.type != "cuda" or x.ndim != 3 or w.ndim != 3 or
+                module.padding_mode != "zeros" or module.groups != 1 or
+                module.dilation != (1,) or module.output_padding != (0,) or
+                not isinstance(module.padding, tuple) or not isinstance(module.stride, tuple) or
+                not _is_gfx1030(x.device.index) or not _amp_dtypes_ok(x, w, bias)):
+            return old_ct1(module, x, output_size)
+        B, CI, TI = x.shape
+        W_CI, CO, K = w.shape
+        if W_CI != CI:
+            return old_ct1(module, x, output_size)
+        S = module.stride[0]
+        P = int(module.padding[0])
+        plan = _select_conv_transpose1d_plan(B, CI, CO, TI, K, S, P)
+        if plan is not None:
+            tag = f"ct1d_{CI}_{CO}_K{K}_S{S}"
+            _HITS[tag] = _HITS.get(tag, 0) + 1
+            if _CPP_AUTOGRAD and _cpp_autograd_eligible(plan):
+                return _cpp_conv_apply(4, x, w, bias, S=S, P=P, plan=plan)
+            return _HybridConvTranspose1d.apply(*_cast_conv_inputs(x, w, bias), S, P, plan)
+        return old_ct1(module, x, output_size)
+
     torch.nn.Conv1d._conv_forward = hip_conv1d
     torch.nn.Conv2d._conv_forward = hip_conv2d
+    if _CONV_TRANSPOSE:
+        torch.nn.ConvTranspose1d.forward = hip_conv_transpose1d
+    if os.environ.get("APPLIO_HIP_V10", "0") == "1":
+        from v10_resblock_hook import install_v10_resblock
+        from v10_pipeline_hook import install_lazy
+        install_v10_resblock()
+        install_lazy()
+    _DIRECT_INSTALLED = True
 
 
 def _has_spectral_norm(module: torch.nn.Module) -> bool:
@@ -1141,6 +1331,11 @@ def _has_spectral_norm(module: torch.nn.Module) -> bool:
 
 def install_d_wn_cache(batch16_d: bool = False):
     from rvc.lib.algorithm.discriminators import MultiPeriodDiscriminator
+    if os.environ.get("APPLIO_HIP_V9", "0") == "1":
+        from v9_weightnorm import batch_scope as wn_scope
+    else:
+        from contextlib import nullcontext
+        wn_scope = lambda module: nullcontext()
 
     orig = MultiPeriodDiscriminator.forward
 
@@ -1149,14 +1344,14 @@ def install_d_wn_cache(batch16_d: bool = False):
         global _FP16_W_CACHE
         if not self.training or self.checkpointing or _has_spectral_norm(self):
             return orig(self, y, y_hat)
-        first_p = next(self.parameters(), None)
-        d_req = first_p is not None and first_p.requires_grad
+        # Check ALL discriminator parameters so partial-freeze setups never treat MPD as fully frozen!
+        d_req = any(p.requires_grad for p in self.parameters())
         prev_cache = _FP16_W_CACHE
         # Enable FP16 weight cast cache ONLY in G-step (D frozen, d_req=False) so D-step keeps
         # independent FP16->FP32 cast nodes and accumulates real/fake dW strictly in FP32!
         _FP16_W_CACHE = {} if not d_req else None
         try:
-            with torch.nn.utils.parametrize.cached():
+            with wn_scope(self), torch.nn.utils.parametrize.cached():
                 if not d_req:
                     y_d_rs, y_d_gs, fmap_rs, fmap_gs = [], [], [], []
                     for d in self.discriminators:
@@ -1194,6 +1389,8 @@ def install_d_wn_cache(batch16_d: bool = False):
 def install_linear1_fix():
     from rvc.lib.algorithm.generators import hifigan_mrf, hifigan_nsf
 
+    v10_fma = (os.environ.get("APPLIO_HIP_V10") == "1"
+               and os.environ.get("APPLIO_HIP_V10_LINEAR1_FMA", "1") == "1")
     for mod in (hifigan_mrf, hifigan_nsf):
         cls = getattr(mod, "SourceModuleHnNSF", None)
         if cls is None:
@@ -1214,13 +1411,104 @@ def install_linear1_fix():
                     b = b.to(dtype=dt) if b is not None else None
                 else:
                     sine_wavs = sine_wavs.to(dtype=w.dtype)
-                merged = sine_wavs * w.view(1, 1, 1)
-                if b is not None:
-                    merged = merged + b.view(1, 1, 1)
+                if (v10_fma and not self.training and not torch.is_grad_enabled()
+                        and sine_wavs.is_cuda and sine_wavs.dtype == torch.float16
+                        and b is not None):
+                    # One opmath multiply-add retains native Linear(1,1)'s
+                    # Half output boundary; avoid an intermediate Half product.
+                    merged = torch.addcmul(b.view(1, 1, 1), sine_wavs, w.view(1, 1, 1))
+                    _HITS["v10_linear1_fma"] = _HITS.get("v10_linear1_fma", 0) + 1
+                else:
+                    merged = sine_wavs * w.view(1, 1, 1)
+                    if b is not None:
+                        merged = merged + b.view(1, 1, 1)
                 return self.l_tanh(merged), None, None
             return _orig(self, x, *args, **kwargs)
 
         cls.forward = fast_source_fwd
+
+
+def install_fused_unscale_gradnorm(train=None):
+    cpp = _get_cpp()
+    if cpp is None or not hasattr(cpp, "v8_fused_unscale_gradnorm"):
+        return
+
+    if not getattr(torch.amp.GradScaler, "_applio_v8_unscale_installed", False):
+        orig_unscale = torch.amp.GradScaler._unscale_grads_
+
+        @functools.wraps(orig_unscale)
+        def fused_unscale_grads(self, optimizer, inv_scale, found_inf, allow_fp16):
+            global _LAST_FUSED_NORM_CACHE
+            _LAST_FUSED_NORM_CACHE = None
+            if (isinstance(optimizer, DirectHIPExactAdamW) and optimizer._hip_eligible
+                    and len(optimizer.param_groups) == 1):
+                if len(optimizer._group_caches) < 1:
+                    optimizer._group_caches = [None]
+                cache = optimizer._group_caches[0]
+                if cache is None:
+                    cache = optimizer._init_group_cache(0, optimizer.param_groups[0])
+                if isinstance(cache, dict) and cache["total"] > 0:
+                    dev = cache["device"]
+                    active_grads = []
+                    eligible = True
+                    for p in cache["params"]:
+                        if not isinstance(p, torch.Tensor):
+                            eligible = False
+                            break
+                        g = p.grad
+                        if g is None:
+                            continue
+                        if g.is_sparse or g.device != dev or g.dtype != torch.float32:
+                            eligible = False
+                            break
+                        active_grads.append(g)
+                    if eligible and active_grads:
+                        inv_s_dev = inv_scale if inv_scale.device == dev else inv_scale.to(dev)
+                        fi_dev = found_inf.clone() if found_inf.device == dev else found_inf.to(dev)
+                        optimizer._sync_grad_ptrs(cache)
+                        # Re-fetch active grads after potential contiguity normalization in _sync_grad_ptrs
+                        active_grads = [p.grad for p in cache["params"] if p.grad is not None]
+                        norm_out = cpp.v8_fused_unscale_gradnorm(
+                            cache["t_g"], cache["t_sz"], cache["t_ctidx"], cache["t_cbase"],
+                            inv_s_dev, fi_dev, cache["n_chunks"]
+                        )
+                        torch.autograd.graph.increment_version(active_grads)
+                        wrefs = tuple(weakref.ref(g) for g in active_grads)
+                        ptrs = tuple(g.data_ptr() for g in active_grads)
+                        vers = tuple(g._version for g in active_grads)
+                        _LAST_FUSED_NORM_CACHE = (wrefs, ptrs, vers, norm_out)
+                        return {dev: fi_dev}
+            return orig_unscale(self, optimizer, inv_scale, found_inf, allow_fp16)
+
+        torch.amp.GradScaler._unscale_grads_ = fused_unscale_grads
+        torch.amp.GradScaler._applio_v8_unscale_installed = True
+
+    if train is not None and hasattr(train, "commons"):
+        orig_gn = train.commons.grad_norm
+
+        @functools.wraps(orig_gn)
+        def fast_grad_norm(parameters, norm_type=2.0):
+            global _LAST_FUSED_NORM_CACHE
+            cached = _LAST_FUSED_NORM_CACHE
+            _LAST_FUSED_NORM_CACHE = None
+            if cached is not None and norm_type == 2.0 and not isinstance(parameters, torch.Tensor):
+                wrefs_exp, ptrs_exp, vers_exp, norm_out = cached
+                grads = [p.grad for p in parameters if p.grad is not None]
+                if (len(grads) == len(ptrs_exp)
+                        and all(r() is g for r, g in zip(wrefs_exp, grads))
+                        and tuple(g.data_ptr() for g in grads) == ptrs_exp
+                        and tuple(g._version for g in grads) == vers_exp):
+                    return norm_out
+                return orig_gn(grads_or_params_fallback(grads), norm_type)
+            return orig_gn(parameters, norm_type)
+
+        def grads_or_params_fallback(grads):
+            class _Wrap:
+                def __init__(self, g):
+                    self.grad = g
+            return [_Wrap(g) for g in grads]
+
+        train.commons.grad_norm = fast_grad_norm
 
 
 # ============================================================================
@@ -1243,16 +1531,31 @@ def install(hooks):
         "pid": os.getpid(),
         "enable_hip": enable_hip,
         "enable_conv": enable_conv,
+        "enable_implicit": enable_conv and _IMPLICIT_ENV,
+        "enable_dw_multir": enable_conv and _DW_MULTIR_ENV,
         "enable_adamw": enable_adamw,
         "enable_dcache": enable_dcache,
         "enable_lin1": enable_lin1,
         "enable_wn_fused": enable_conv and _WN_FUSED,
+        "enable_wn_all": enable_conv and _WN_FUSED and _WN_ALL,
         "enable_cast_fused": enable_conv and _CAST_FUSED,
         "enable_cpp_autograd": enable_conv and _CPP_AUTOGRAD,
+        "enable_adamw_ziv": enable_adamw and _ADAMW_ZIV,
+        "enable_gconv_v8": enable_conv and _GCONV_V8,
+        "enable_conv_transpose": enable_conv and _CONV_TRANSPOSE,
+        "enable_c32_implicit": enable_conv and _C32_IMPLICIT,
+        "enable_dw_v8": enable_conv and _DW_V8,
+        "enable_winograd": enable_conv and _WINOGRAD,
+        "enable_winograd_q11": enable_conv and _WINOGRAD and _WINOGRAD_Q11,
+        "enable_winograd_ureuse": enable_conv and _WINOGRAD_UREUSE,
+        "enable_winograd_s3": enable_conv and _WINOGRAD_S3,
+        "enable_fused_unscale_norm": enable_adamw and _FUSED_UNSCALE_NORM,
         "cpp_shim_loaded": cpp_mod is not None,
         "hip_so_sha256": hashlib.sha256(SO_PATH.read_bytes()).hexdigest(),
         "cpp_so_sha256": hashlib.sha256(cpp_so_path.read_bytes()).hexdigest() if cpp_so_path and cpp_so_path.exists() else None,
         "hook_py_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "cast_fusion_py_sha256": hashlib.sha256((HIP_DIR / "applio_cast_fusion.py").read_bytes()).hexdigest(),
+        "gemm_tuning_py_sha256": hashlib.sha256((HIP_DIR / "applio_gemm_tuning.py").read_bytes()).hexdigest(),
         "epochs": [],
         "steps": [],
     }
@@ -1261,6 +1564,15 @@ def install(hooks):
 
     def write_state():
         state["gemm_tuning"] = _gemm_tuning_state() if enable_hip else {"installed": False, "requested": False}
+        if enable_hip and os.environ.get("APPLIO_HIP_V9", "0") == "1":
+            import v9_weightnorm
+            state["v9_weightnorm"] = v9_weightnorm.statistics()
+            state["v9_environment"] = {k: v for k, v in os.environ.items() if k.startswith("APPLIO_HIP_V9")}
+        if enable_hip and os.environ.get("APPLIO_HIP_V10", "0") == "1":
+            import v10_resblock_hook
+            state["v10_resblock"] = v10_resblock_hook.statistics()
+            state["v10_profile"] = cpp_mod.v10_profile()
+            state["v10_cache"] = cpp_mod.v10_cache_stats()
         p = out / "training_state.json"
         tmp = out / "training_state.tmp"
         tmp.write_text(json.dumps(state, indent=2, allow_nan=False))
@@ -1303,6 +1615,8 @@ def install(hooks):
             install_direct_hip_conv()
         if enable_adamw:
             torch.optim.AdamW = DirectHIPExactAdamW
+            if _FUSED_UNSCALE_NORM:
+                install_fused_unscale_gradnorm(train)
         if enable_dcache and not bool(getattr(train.config.model, "use_spectral_norm", False)):
             install_d_wn_cache(batch16_d=enable_dbatch16)
         if enable_lin1:

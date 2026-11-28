@@ -18,11 +18,14 @@ from __future__ import annotations
 
 import copy
 import ctypes
+import hashlib
 import json
 import math
 import os
 from pathlib import Path
 import sys
+
+from v9_harness_common import finite_raw_bit_equal, raw_bit_mismatch, raw_bit_cpu_selfcheck
 
 REPO_DIR = Path(__file__).resolve().parent.parent
 HIP_DIR = REPO_DIR / "src"
@@ -248,7 +251,7 @@ def verify_adamw() -> dict:
     p_b.grad = None
     opt_h.step()
     torch.cuda.synchronize()
-    assert torch.equal(p_b.detach(), p_b_init), "Unused param p_b moved!"
+    assert finite_raw_bit_equal(p_b.detach(), p_b_init), "Unused param p_b moved!"
     opt_h.zero_grad(set_to_none=True)
     assert p_a.grad is None, "set_to_none=True not honored!"
     # Step 2: both get grad; p_a step=2, p_b step=1
@@ -277,16 +280,45 @@ def verify_adamw() -> dict:
     opt_h.step()
     opt_h.found_inf = None
     torch.cuda.synchronize()
-    assert torch.equal(p_a.detach(), pa_before), "found_inf skip failed!"
+    assert finite_raw_bit_equal(p_a.detach(), pa_before), "found_inf skip failed!"
     assert int(opt_h.state_dict()["state"][0]["step"].item()) == 3, "step incremented on found_inf!"
     res["found_inf_0bit_skip_pass"] = True
 
-    # 5. Real G/D snapshots FP64 0-bit parity
+    # 5. Real G/D snapshots FP64 0-bit parity (falls back to deterministic multi-shape synthetic G/D state when local research snapshot is absent)
     for role, sp in [
         ("G", str(Path.home() / "DevSpace/rdna2-pro-research-20261102/rdna2-ops/results/applio_v08/optimizer_actual_snapshot/optimizer_0_before_step3.pt")),
         ("D", str(Path.home() / "DevSpace/rdna2-pro-research-20261102/rdna2-ops/results/applio_v08/optimizer_actual_snapshot/optimizer_1_before_step3.pt")),
     ]:
-        snap = torch.load(sp, map_location="cpu", weights_only=False)
+        if Path(sp).is_file():
+            snap = torch.load(sp, map_location="cpu", weights_only=False)
+        else:
+            gen = torch.Generator(device="cpu").manual_seed(20261127 + (0 if role == "G" else 1))
+            shapes = [(512, 192, 7), (256, 512, 16), (128, 128, 3), (1024,), (1, 9, 1)]
+            params_cpu = [torch.randn(sh, generator=gen, dtype=torch.float32) * 0.05 for sh in shapes]
+            grads_cpu = [None if i == 3 else torch.randn(sh, generator=gen, dtype=torch.float32) * 0.01 for i, sh in enumerate(shapes)]
+            state_cpu = {
+                i: {
+                    "step": torch.tensor(2.0, dtype=torch.float32),
+                    "exp_avg": torch.randn(sh, generator=gen, dtype=torch.float32) * 1e-3,
+                    "exp_avg_sq": torch.rand(sh, generator=gen, dtype=torch.float32) * 1e-5 + 1e-8,
+                }
+                for i, sh in enumerate(shapes)
+            }
+            snap = {
+                "params": params_cpu,
+                "grads": grads_cpu,
+                "optimizer_state": {
+                    "state": state_cpu,
+                    "param_groups": [{
+                        "lr": 1e-4,
+                        "betas": (0.8, 0.99),
+                        "eps": 1e-9,
+                        "weight_decay": 0.01,
+                        "params": list(range(len(shapes))),
+                    }],
+                },
+            }
+            res[f"snapshot_{role}_synthetic_fallback"] = True
         pg = snap["optimizer_state"]["param_groups"][0]
         ps = [t.to(DEV).clone().requires_grad_(True) for t in snap["params"]]
         for p, g in zip(ps, snap["grads"]):
@@ -311,8 +343,11 @@ def verify_adamw() -> dict:
             pd = pd - (lr / (1.0 - b1 ** s)) * (md / (vd.sqrt() / ((1.0 - b2 ** s) ** 0.5) + eps))
             diff = float((p_new.detach() - pd.float()).abs().max().item())
             max_abs = max(max_abs, diff)
+            assert finite_raw_bit_equal(p_new.detach(), pd.float()), (role, idx, raw_bit_mismatch(p_new.detach(), pd.float()))
         assert max_abs == 0.0, f"{role} FP64 parity max_abs={max_abs}"
         res[f"snapshot_{role}_fp64_0bit_max_abs"] = max_abs
+        res[f"snapshot_{role}_raw_bit_pass"] = True
+    res["raw_bit_pass"] = True
     return res
 
 
@@ -410,14 +445,28 @@ def verify_mpd_and_linear1() -> dict:
 def main():
     out = REPO_DIR / "results/v62_op_verification.json"
     out.parent.mkdir(parents=True, exist_ok=True)
+    cpp_sos = sorted(HIP_DIR.glob("applio_hip_cpp*.so"))
     report = {
         "schema": "applio_v62_op_verification",
+        "raw_bit_pass": False,
+        "raw_bit_cpu_selfcheck": raw_bit_cpu_selfcheck(),
+        "artifacts": {
+            "hip_so_sha256": hashlib.sha256((HIP_DIR / "librdna2_applio_full.so").read_bytes()).hexdigest(),
+            "cpp_so_sha256": hashlib.sha256(cpp_sos[0].read_bytes()).hexdigest() if cpp_sos else None,
+            "hook_py_sha256": hashlib.sha256((HIP_DIR / "applio_hip_hook.py").read_bytes()).hexdigest(),
+            "cast_fusion_py_sha256": hashlib.sha256((HIP_DIR / "applio_cast_fusion.py").read_bytes()).hexdigest(),
+            "gemm_tuning_py_sha256": hashlib.sha256((HIP_DIR / "applio_gemm_tuning.py").read_bytes()).hexdigest(),
+        },
         "gemm_tuning": install_gemm_tuning(out.parent),
     }
     try:
         report["convs"] = verify_convs()
         report["adamw"] = verify_adamw()
         report["mpd_and_linear1"] = verify_mpd_and_linear1()
+        report["raw_bit_pass"] = report["adamw"]["raw_bit_pass"]
+    except Exception as exc:
+        report["failure"] = repr(exc)
+        raise
     finally:
         report["gemm_tuning"] = tuning_state()
         out.write_text(json.dumps(report, indent=2) + "\n")
