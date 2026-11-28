@@ -1,6 +1,6 @@
 # Applio RDNA2 Direct HIP (`v6.2` – `v10` Universal + Flagship 커널 스위트)
 
-[English README](README.md) · [**순정 Applio 설치 가이드 (`INSTALL.md`)**](INSTALL.md) · [`v10` Coset 입력 재사용·전곡 추론 보고서](REPORT_APPLIO_V10.md) · [`v9` 5.91초/ep 학습 보고서](REPORT_APPLIO_V9.md) · [`v7` 수학·Winograd 상세 보고서](V7_MATH_REPORT.md) · [최적화 핸드오프](HANDOFF_FOR_GPT6PRO.md)
+[English README](README.md) · [**순정 Applio 설치 가이드 (`INSTALL.md`)**](INSTALL.md) · [`v10` Coset 입력 재사용·전곡 추론 보고서](REPORT_APPLIO_V10.md) · [`v9` 5.91초/ep 학습 보고서](REPORT_APPLIO_V9.md) · [`v7` 수학·Winograd 상세 보고서](V7_MATH_REPORT.md)
 
 **AMD RDNA2 (`gfx1030;gfx1031;gfx1032`, Linux ROCm 10)** 환경에서 **Applio RVC v2 (`32k`/`40k`/`48k` HiFi-GAN, FP16 AMP)** 학습과 가변 길이 전곡 음성 변환을 가속하는 **Direct HIP 커널 213종 (타깃별 fat binary, Wave32, `0 spills / 0 scratch / 0 warnings`) + PyTorch C++ 확장 Shim + Zero-sync FP64-accumulator AdamW + 가변 길이 `F(4,3)` Coset Winograd (`0`-오차 중첩 입력 재사용) + `F(4,5)` MPD Winograd + ResBlock C++ Autograd 융합 + 2-Tier Universal/Flagship 자동 런타임** 패키지입니다.
 

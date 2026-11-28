@@ -1,6 +1,6 @@
 # Applio RDNA2 Direct HIP (`v6.2` – `v10` Universal + Flagship Suite)
 
-[한국어 README](README.ko.md) · [**Vanilla Applio Install Guide (`INSTALL.md`)**](INSTALL.md) · [`v10` Coset Reuse & Full-Song Report](REPORT_APPLIO_V10.md) · [`v9` Sub-6s Training Report](REPORT_APPLIO_V9.md) · [`v7` Winograd Report (KO)](V7_MATH_REPORT.md) · [Optimization Handoff](HANDOFF_FOR_GPT6PRO.md)
+[한국어 README](README.ko.md) · [**Vanilla Applio Install Guide (`INSTALL.md`)**](INSTALL.md) · [`v10` Coset Reuse & Full-Song Report](REPORT_APPLIO_V10.md) · [`v9` Sub-6s Training Report](REPORT_APPLIO_V9.md) · [`v7` Winograd Report (KO)](V7_MATH_REPORT.md)
 
 Process-local custom **HIP kernel suite (`213` compiled kernels per target across `gfx1030;gfx1031;gfx1032` Wave32 fat binary, `0` VGPR/SGPR spills / `0` scratch / `0` warnings)** + **PyTorch C++ extension shim** + **zero-sync FP64-accumulator AdamW** + **arbitrary-length `F(4,3)` Coset 1D Winograd with `0`-diff overlapping input window reuse, `F(4,5)` MPD Winograd, ResBlock C++ autograd fusion, and 2-Tier Universal (`gfx103x`) / Flagship (`RX 6900 XT` 80-CU) runtime** for **Applio RVC v2 (`32k`/`40k`/`48k` HiFi-GAN, FP16 AMP)** training and full-song voice conversion on **AMD RDNA2 (`gfx1030`, Linux ROCm 10)**.
 

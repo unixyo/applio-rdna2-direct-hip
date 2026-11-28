@@ -12,7 +12,7 @@ Winograd 추가 전 6.680 대비 단독 실행은 0.424초, 정식 ABBA 후보 �
 
 대상은 Applio RVC 40k HiFi-GAN, batch_size=8, RX 6900 XT/gfx1030이다.
 실행 환경은 PyTorch 2.11.0+rocm10.0.0, HIP 7.15.26333, rocBLAS 5.6.0.8d1ae90e다.
-출발점은 사용자가 지정한 [HANDOFF_FOR_GPT6PRO.md](HANDOFF_FOR_GPT6PRO.md)와 로컬 연구 코퍼스다. 브랜치 생성 전에 읽은 핸드오프의 연결 자료를 포함하며, 실제 경로와 원시 프로파일 근거는 [코퍼스 기록](results/v7_corpus_findings.md)에 남겼다.
+출발점은 내부 작업용 `v7` 최적화 핸드오프와 로컬 연구 코퍼스다. 브랜치 생성 전에 읽은 핸드오프의 연결 자료를 포함하며, 실제 경로와 원시 프로파일 근거는 [코퍼스 기록](results/v7_corpus_findings.md)에 남겼다.
 사용자 지정 applio-lab의 추적 파일을 수정하지 않았고 GPU 작업은 직렬로 실행했다.
 
 | 단계 | Steady median s/ep | 6ep CLI wall s | 근거 |
@@ -193,7 +193,7 @@ C++ autograd의 초기 undefined Tensor 입력은 실제 device metadata 예외�
 MIOpen V4R1 forward와 HIP WRW53은 기존 코퍼스의 오류 사례 때문에 계속 비활성화했다.
 기존 solver84의 K3 dX 실패는 다른 문제이며 이번 커스텀 K5 Winograd의 실패 증거로 대신 쓰지 않았다.
 기존 B-prime ResBlock fusion의 수치 통과 뒤 청감 탈락도 유지한 제한이다. 해당 fusion은 켜지 않았다.
-근거는 [handoff](HANDOFF_FOR_GPT6PRO.md) 및 [코퍼스·외부감사 경로 기록](results/v7_corpus_findings.md)에 있다.
+근거는 내부 작업용 핸드오프 및 [코퍼스·외부감사 경로 기록](results/v7_corpus_findings.md)에 있다.
 
 ## 8. 프로파일 예산을 바로잡은 부분과 미구현 후보
 
